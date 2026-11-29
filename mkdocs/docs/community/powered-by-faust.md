@@ -272,6 +272,12 @@ An electric guitar app using physical modeling. Faust was used to implement its 
 
 ## Other projects
 
+### [faust-tx81z](https://sletz.github.io/faust-tx81z/web/)
+
+<div><a href="https://sletz.github.io/faust-tx81z/web/"><img width="60%" class="mx-auto d-block" src="img/faust-tx81z.jpg" alt="The TX81Z panel in the browser: LCD with the voice name, algorithm chart, four operator strips with knobs, envelope faders and curves, and a keyboard"></a> </div>
+
+[faust-tx81z](https://sletz.github.io/faust-tx81z/web/) by [Stéphane Letz](https://github.com/sletz) (GPL-3.0, [source](https://github.com/sletz/faust-tx81z)) ports the TX81Z example of the Cmajor toolkit, a 4-operator FM synthesizer with 8 algorithms, 8 waveshapes and 8 voices, to Faust. The voice in `dsp/tx81z.dsp` reproduces the Cmajor envelope state machine, oscillators and algorithm matrix sample for sample, and differential tests compare it with the original patch rendered by `cmaj render` on 111 cases. The project builds a JUCE plugin with `faust2juce` and a native editor, and a WebAssembly version compiled with faust-rs that runs the original Cmajor panel on the Faust engine. It also compares the CPU cost of the Cmajor and Faust engines in C++ and with their JIT compilers.
+
 ### [Fretwork](https://fretwork.eu)
 
 <div><a href="https://fretwork.eu"><img width="60%" class="mx-auto d-block" src="img/fretwork.jpg" alt="The Fretwork rack in the browser: audio source and player on the left, the NAM A2 neural amplifier with its model browser in the middle and the cabinet impulse response on the right"></a> </div>
