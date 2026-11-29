@@ -272,6 +272,12 @@ An electric guitar app using physical modeling. Faust was used to implement its 
 
 ## Other projects
 
+### [Fretwork](https://fretwork.eu)
+
+<div><a href="https://fretwork.eu"><img width="60%" class="mx-auto d-block" src="img/fretwork.jpg" alt="The Fretwork rack in the browser: audio source and player on the left, the NAM A2 neural amplifier with its model browser in the middle and the cabinet impulse response on the right"></a> </div>
+
+[Fretwork](https://fretwork.eu) by [Guillaume Besse](https://github.com/guillaumebesse) and Michel Buffa, one of the authors of [Web Audio Modules](#web-audio-modules) ([source](https://github.com/WebGuitarMBGB/NAM_A2_WAM)), is a guitar and bass rack that runs in the browser. It plays Neural Amp Modeler (NAM A2) amp captures and cabinet simulations through a chain of Web Audio Modules pedals, with backing tracks to play along with, and a studio for multitrack recording, undo and redo, processed mix export and instrument separation. About twenty-five of its pedals are Faust programs: fuzzes, overdrives and distortions (BigMuff, Kpp_fuzz, TS9, OverdriveRix), a tube amp, a Guitarix compressor, noise gates, wahs, phasers, a chorus, a thru-zero flanger, an octaver, pitch and frequency shifters, delays and the greyhole and kbverb reverbs. Each `.dsp` file is compiled to WebAssembly and loaded as a Web Audio Module with faustwasm, with faust-ui for the generic panels.
+
 ### [DigiPhrase '96](https://theguen.github.io/digiphrase96/)
 
 <div><a href="https://theguen.github.io/digiphrase96/"><img width="50%" class="mx-auto d-block" src="img/digiphrase-96.jpg" alt="DigiPhrase '96 interface with a waveform view, a seven-segment frame display, trim, loop, pitch and beat loop buttons, and a grid of 16 pads"></a> </div>
