@@ -32,6 +32,12 @@ To illustrate the global impact of Faust, a world map showcases all the signific
 
 The following sections provide a detailed list of commercial applications utilizing Faust.
 
+### [gAIn FX](https://gainfx.app)
+
+<div><a href="https://gainfx.app"><img width="60%" class="mx-auto d-block" src="img/gain-fx.jpg" alt="The gAIn FX live board: two rows of guitar pedals, from a noise gate and a wah to an amplifier, a cabinet, a delay and a reverb, wired between the guitar input and the output"></a> </div>
+
+gAIn FX by [Chris Reedy](https://creedysolutions.com/studio) at [CREEDYSOLUTIONS LLC](https://creedysolutions.com) is a guitar pedalboard for the Mac where the pedals are written in Faust. You describe a pedal in plain words, your own AI assistant writes the Faust code, and the app compiles it on the Mac with libfaust and LLVM, checks it five ways for safety, and runs it live under a MIDI footswitch. Players share their pedals, with the Faust source, in a community inside the app.
+
 ### [Valve Steam Deck](https://www.steamdeck.com)
 
 [Valve](https://www.valvesoftware.com)'s Steam Deck handheld gaming PC tunes its built-in speakers and microphone with Faust. The SteamOS package that holds the device's audio configuration ([public mirror of the repository](https://github.com/evlaV/valve-hardware-audio-processing)) contains Faust programs compiled to LV2 plugins with the faust-lv2 architecture and loaded in PipeWire filter chains: `valve_deck_speakers.dsp` for the speaker tuning, `valve_deck_microphone.dsp` for the microphone chain, and `valve_binaural.dsp`, a binaural hardware tuning meant for headphones or speakers close to the ears such as the Valve Index. They share a generic speaker-tuning library, written with the Faust standard libraries, with equalizers, band splitting and compression.
