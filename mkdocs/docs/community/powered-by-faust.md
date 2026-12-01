@@ -280,6 +280,8 @@ An electric guitar app using physical modeling. Faust was used to implement its 
 
 ### [Streetlight Symphony](https://streetlight-symphony.de/)
 
+<div><a href="https://streetlight-symphony.de/"><img width="60%" class="mx-auto d-block" src="img/streetlight-symphony.jpg" alt="Night map of the Wandsbek district of Hamburg with the live traffic lights glowing red and green at the crossroads"></a> </div>
+
 [Streetlight Symphony](https://streetlight-symphony.de/) by [Tassilo Winkelbauer](https://github.com/twinkelbauer) ([source](https://github.com/twinkelbauer/streetlight-symphony)) turns the live open data of Hamburg's roughly 20,000 traffic lights into music on a dark night map of the city. Every phase change of a light near the centre of the screen rings as a bell, a pluck or a bass note in a shared harmony, while car counts, light activity and the map position drive the knobs of a device rack, so that panning the map changes the mood. Three of its instruments are Faust programs compiled to WebAssembly with faustwasm and run as AudioWorklets beside Tone.js: `bass.dsp`, a saw voice through a resonant lowpass with a filter envelope; `bell.dsp`, banks of FM bells and soft plucks; and `plucks.dsp`, a Karplus-Strong string, a glassy FM bell and a bright FM chime, one for each kind of traffic light (cars, bikes and pedestrians). Each voice is spelled out with `par()` so that it gets its own frequency, gate, gain and pan.
 
 ### [Pulsar and Pulsar Dispersion](https://github.com/zzirblake/pulsar)
