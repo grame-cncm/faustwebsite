@@ -278,6 +278,50 @@ An electric guitar app using physical modeling. Faust was used to implement its 
 
 ## Other projects
 
+### [Streetlight Symphony](https://streetlight-symphony.de/)
+
+[Streetlight Symphony](https://streetlight-symphony.de/) by [Tassilo Winkelbauer](https://github.com/twinkelbauer) ([source](https://github.com/twinkelbauer/streetlight-symphony)) turns the live open data of Hamburg's roughly 20,000 traffic lights into music on a dark night map of the city. Every phase change of a light near the centre of the screen rings as a bell, a pluck or a bass note in a shared harmony, while car counts, light activity and the map position drive the knobs of a device rack, so that panning the map changes the mood. Three of its instruments are Faust programs compiled to WebAssembly with faustwasm and run as AudioWorklets beside Tone.js: `bass.dsp`, a saw voice through a resonant lowpass with a filter envelope; `bell.dsp`, banks of FM bells and soft plucks; and `plucks.dsp`, a Karplus-Strong string, a glassy FM bell and a bright FM chime, one for each kind of traffic light (cars, bikes and pedestrians). Each voice is spelled out with `par()` so that it gets its own frequency, gate, gain and pan.
+
+### [Pulsar and Pulsar Dispersion](https://github.com/zzirblake/pulsar)
+
+[Pulsar and Pulsar Dispersion](https://github.com/zzirblake/pulsar) by [Blake Corman](https://www.corman.io) (AGPL-3.0) are two audio plugins whose DSP is derived from the physics of pulsars, the rotating neutron stars whose beamed emission reaches us as a periodic pulse. Pulsar, the instrument, is a pulsar-synthesis engine in which a rotation clock sets the fundamental and a window clock shapes each emission, so that the duty cycle moves the sound from a click train to a sustained tone; it adds a drawable emission window, three detuned formant layers, random dropout, a 16-step gate and an orbital Doppler vibrato. Pulsar Dispersion smears transients into descending chirps with the 1/f² group delay that a radio pulse accrues crossing the interstellar plasma, with scatter, scintillation and a time-reversed pass that recompresses the chirps. Both are JUCE 8 plugins (VST3, AU and standalone) around a double-precision Faust core: Faust runs the audio-rate grain, source and scatter stages (`pulsar_06_15_a.dsp`, `pulsar_d2_source.dsp`, `pulsar_d2_scatter.dsp`), while the FFT dispersion and the Kepler solver of the vibrato run at block rate in C++.
+
+### [PhysModSynth](https://github.com/Linus62/PhysModSynth)
+
+<div><a href="https://github.com/Linus62/PhysModSynth"><img width="50%" class="mx-auto d-block" src="img/physmodsynth.jpg" alt="PhysModSynth plugin window: the violin resonator with its string display and knobs, body, stereo, chorus, delay and reverb sections, a signal scope and a keyboard"></a> </div>
+
+[PhysModSynth](https://github.com/Linus62/PhysModSynth) by [Linus62](https://github.com/Linus62) (AGPL-3.0) is a 16-voice physical modelling synthesizer, as a VST3 plugin and a standalone program, built for MPE controllers such as the Expressive E Osmose: pressure is the breath of the wind instruments and the bow speed of the violin. Each of its seven resonators is a Faust program in `dsp/`: a plucked or bowed waveguide string, a clarinet, a flute, a saxophone, a violin with bow friction in the feedback loop after Smith and the STK, a simplified trumpet, and a modal bar or bell with eight modes. The models are compiled by Faust into C++ for the JUCE plugin, and the plugin also embeds libfaust with LLVM to compile the user's own `.dsp` files at run time as new instruments, and shows their code and block diagram. The README says that the project was written with the AI assistant Claude.
+
+### [Sunsetter](https://github.com/jeremyclarkofficial/sunsetter)
+
+<div><a href="https://github.com/jeremyclarkofficial/sunsetter"><img width="60%" class="mx-auto d-block" src="img/sunsetter.jpg" alt="Sunsetter panel with four columns of Type, Pre-Delay, Size, Decay, Dry and Wet knobs and the three Harmonic knobs, here on the Basic Haunt preset"></a> </div>
+
+[Sunsetter](https://github.com/jeremyclarkofficial/sunsetter) by [Jeremy Clark (2182kHz)](https://github.com/jeremyclarkofficial) (AGPL-3.0) is a free multi-band reverb for macOS, as an Audio Unit and a VST3 plugin. It splits the audio into four bands at 200, 700 and 2000 Hz, gives each band its own reverb (room, plate, hall, lush or shimmer) with its own pre-delay, size, decay and mix, and sums the bands into a harmonic saturator. The whole DSP is one Faust program, `Sunsetter.dsp`, built on `re.jpverb` with `fi.lowpass` and `fi.highpass` crossovers, `de.fdelay` pre-delays, `ef.transpose` for the shimmer and a `ma.tanh` saturator; the JUCE wrapper reads the parameters, their ranges and their defaults from the `.dsp` file.
+
+### [Why Cry?](https://github.com/dataforte-audio/why-cry)
+
+<div><a href="https://github.com/dataforte-audio/why-cry"><img width="25%" class="mx-auto d-block" src="img/why-cry.jpg" alt="Why Cry? pedal face with its black treadle and the MODEL, RANGE, Q, LEVEL and MIX knobs"></a> </div>
+
+[Why Cry?](https://github.com/dataforte-audio/why-cry) by [Tristan Tarrant (Dataforte)](https://github.com/tristantarrant) (GPL-2.0-or-later) is a switchless inductor wah, as LV2 (with a MOD Devices modgui), VST3 and CLAP plugins and a standalone JACK app, played from a MIDI expression pedal: it engages when the treadle moves and returns to bypass when it is parked at the heel. It carries six traced circuits, among them the Vox V847, the Clyde McCoy, the Dunlop GCB-95 and the Colorsound wah. A Python script solves each circuit symbolically into a fifth-order transfer function of the treadle position; the wrapper evaluates it once per block and hands the coefficients of one biquad and three first-order sections to the Faust DSP, `src/whycry.dsp`.
+
+### [Fullbore](https://github.com/dataforte-audio/fullbore)
+
+<div><a href="https://github.com/dataforte-audio/fullbore"><img width="30%" class="mx-auto d-block" src="img/fullbore.jpg" alt="Fullbore blue pedal face with BOOST, DRIVE, TONE and VOLUME knobs, CLIP, MODE and ERA switches and two footswitches"></a> </div>
+
+[Fullbore](https://github.com/dataforte-audio/fullbore) by [Tristan Tarrant (Dataforte)](https://github.com/tristantarrant) (GPL-2.0-or-later) emulates the Fulltone Full-Drive 2 MOSFET overdrive (the 2009 revision, with a switch for the 2007 one) as LV2, VST3 and CLAP plugins and a standalone JACK app. It models the circuit traced from a real unit: the Tube Screamer-style clipping stage, the standard and MOSFET clippers solved as a circuit, the Comp Cut / Vintage / Flat Mids switch, the boost channel and the tone stack. The DSP is the Faust program `src/fullbore.dsp`, with transfer functions derived symbolically with sympy and generated into `src/fullbore_tf.lib`.
+
+### [Highness](https://github.com/dataforte-audio/highness)
+
+<div><a href="https://github.com/dataforte-audio/highness"><img width="30%" class="mx-auto d-block" src="img/highness.jpg" alt="Highness blue pedal face with LEVEL and GUITAR knobs and a bypass switch"></a> </div>
+
+[Highness](https://github.com/dataforte-audio/highness) by [Tristan Tarrant (Dataforte)](https://github.com/tristantarrant) (GPL-2.0-or-later) emulates the KAT TB Plush, a recreation of the 1980s Brian May treble booster, as LV2 (with a modgui), VST3 and CLAP plugins and a standalone JACK app. Its single BC239 transistor stage is solved per sample as a nonlinear circuit in the Faust program `src/highness.dsp`, with a fixed 20-iteration Newton loop on the transistor's node voltages, so that it compresses and clips asymmetrically when the guitar pushes it. A GUITAR control models the low input impedance that the booster presents to the pickups.
+
+### [Unfazed](https://github.com/dataforte-audio/unfazed)
+
+<div><a href="https://github.com/dataforte-audio/unfazed"><img width="30%" class="mx-auto d-block" src="img/unfazed.jpg" alt="Unfazed pedal face with SPEED and DEPTH knobs and a three-position REGEN switch"></a> </div>
+
+[Unfazed](https://github.com/dataforte-audio/unfazed) by [Tristan Tarrant (Dataforte)](https://github.com/tristantarrant) (GPL-2.0-or-later) emulates the MXR Phase 90 in its EVH90 form, a four-stage JFET phaser, as LV2, VST3 and CLAP plugins and a standalone JACK app, with depth and regen controls added to the single knob of the original. Written in Faust and built with [DPF](https://github.com/DISTRHO/DPF), it models the traced circuit rather than a generic phaser: the four all-pass stages with their JFETs as voltage-controlled resistors, the bias point, the exponential ramp and asymmetric duty cycle of the LFO, and the dry/wet mixer.
+
 ### [faust-tx81z](https://sletz.github.io/faust-tx81z/web/)
 
 <div><a href="https://sletz.github.io/faust-tx81z/web/"><img width="60%" class="mx-auto d-block" src="img/faust-tx81z.jpg" alt="The TX81Z panel in the browser: LCD with the voice name, algorithm chart, four operator strips with knobs, envelope faders and curves, and a keyboard"></a> </div>
@@ -314,11 +358,11 @@ An electric guitar app using physical modeling. Faust was used to implement its 
 
 [FM1 Mix](https://github.com/RichAldana/FM1-Studio) by [RichAldana](https://github.com/RichAldana) (GPL-3.0-only) is an Android app built around the M-VAVE FM-1 pocket FM synthesizer. It runs the FM-1 and its community firmwares in an emulator (the [fm1-emu](https://github.com/joakimeriksson/fm1-emu) core), mixes that emulated FM-1 with the USB audio of a real one plugged into the phone, and follows the real FM-1's MIDI clock. Around them it adds a mixer with EQ, a recorder and slicer, motion recording, and an XY performance pad with 26 effects. Nine of these effects (Moog filter, echo, two reverbs, phaser, flanger, overdrive, pitch shifter and a pumping compressor) are written in Faust in `native/fx/faust/` and compiled to C++, which the app's Rust audio engine calls through a small C interface.
 
-### [Iron Lung](https://github.com/tristantarrant/iron-lung)
+### [Iron Lung](https://github.com/dataforte-audio/iron-lung)
 
-<div><a href="https://github.com/tristantarrant/iron-lung"><img width="30%" class="mx-auto d-block" src="img/iron-lung.png" alt="Iron Lung pedal interface with LEVEL, TONE, ATTACK and SUSTAIN knobs and a 1986/later VCA switch"></a> </div>
+<div><a href="https://github.com/dataforte-audio/iron-lung"><img width="30%" class="mx-auto d-block" src="img/iron-lung.png" alt="Iron Lung pedal interface with LEVEL, TONE, ATTACK and SUSTAIN knobs and a 1986/later VCA switch"></a> </div>
 
-[Iron Lung](https://github.com/tristantarrant/iron-lung) by [Tristan Tarrant](https://github.com/tristantarrant) (GPL-2.0-or-later) is an LV2, VST3, CLAP and JACK emulation of the 1986 BOSS CS-3 Compression Sustainer, the first version with the NEC uPC1252H2 (dbx 1252) VCA. It models the circuit stage by stage from the service schematic: the input buffer, the current-mode VCA and its 8.8 kHz I/V pole, the active tone stage, the class-A output buffer, and the full-wave transistor rectifier of the feedback sidechain, whose 339 Hz highpass makes bass compress less than treble. A switch selects the original VCA or the later production part. The DSP is written in Faust in `src/ironlung.dsp` and built with [DPF](https://github.com/DISTRHO/DPF), with a scalable GUI and a MOD Devices modgui drawn from the same artwork.
+[Iron Lung](https://github.com/dataforte-audio/iron-lung) by [Tristan Tarrant](https://github.com/tristantarrant) (GPL-2.0-or-later) is an LV2, VST3, CLAP and JACK emulation of the 1986 BOSS CS-3 Compression Sustainer, the first version with the NEC uPC1252H2 (dbx 1252) VCA. It models the circuit stage by stage from the service schematic: the input buffer, the current-mode VCA and its 8.8 kHz I/V pole, the active tone stage, the class-A output buffer, and the full-wave transistor rectifier of the feedback sidechain, whose 339 Hz highpass makes bass compress less than treble. A switch selects the original VCA or the later production part. The DSP is written in Faust in `src/ironlung.dsp` and built with [DPF](https://github.com/DISTRHO/DPF), with a scalable GUI and a MOD Devices modgui drawn from the same artwork.
 
 ### [1176A](https://github.com/Slowbass/1176A)
 
@@ -362,23 +406,23 @@ An electric guitar app using physical modeling. Faust was used to implement its 
 
 [faust-gen-patches](https://sletz.github.io/faust-gen-patches/web/) by [Stéphane Letz](https://github.com/sletz) (MIT for the Faust programs and scripts, [source](https://github.com/sletz/faust-gen-patches)) ports 35 of Max Bruckert’s Max/MSP `gen~` patches to Faust, including reverbs, spatializers and synthesis models. The project compares each port sample by sample against Max’s C++ export. The examples run in Max through `faustgen~` and in the browser as WebAssembly.
 
-### [Coral Ensemble](https://github.com/tristantarrant/coral-ensemble)
+### [Coral Ensemble](https://github.com/dataforte-audio/coral-ensemble)
 
-<div><a href="https://github.com/tristantarrant/coral-ensemble"><img width="35%" class="mx-auto d-block" src="img/coral-ensemble.jpg" alt="Coral Ensemble chorus plugin with rate, depth, mix and model controls"></a> </div>
+<div><a href="https://github.com/dataforte-audio/coral-ensemble"><img width="35%" class="mx-auto d-block" src="img/coral-ensemble.jpg" alt="Coral Ensemble chorus plugin with rate, depth, mix and model controls"></a> </div>
 
-[Coral Ensemble](https://github.com/tristantarrant/coral-ensemble) by [Tristan Tarrant (Dataforte)](https://github.com/tristantarrant) (GPL-2.0-or-later) emulates the BOSS CE-2 and CE-2B chorus pedals as LV2, VST3 and CLAP plugins and as a standalone JACK app. Its Faust DSP, `coralensemble.dsp`, models the modulated bucket-brigade delay, the filters around it and the dry/wet mix.
+[Coral Ensemble](https://github.com/dataforte-audio/coral-ensemble) by [Tristan Tarrant (Dataforte)](https://github.com/tristantarrant) (GPL-2.0-or-later) emulates the BOSS CE-2 and CE-2B chorus pedals as LV2, VST3 and CLAP plugins and as a standalone JACK app. Its Faust DSP, `coralensemble.dsp`, models the modulated bucket-brigade delay, the filters around it and the dry/wet mix.
 
-### [BluesFuse Preamp](https://github.com/tristantarrant/bluesfuse-preamp)
+### [BluesFuse Preamp](https://github.com/dataforte-audio/bluesfuse-preamp)
 
-<div><a href="https://github.com/tristantarrant/bluesfuse-preamp"><img width="30%" class="mx-auto d-block" src="img/bluesfuse-preamp.jpg" alt="BluesFuse Preamp plugin with gain, tone, model and compression controls"></a> </div>
+<div><a href="https://github.com/dataforte-audio/bluesfuse-preamp"><img width="30%" class="mx-auto d-block" src="img/bluesfuse-preamp.jpg" alt="BluesFuse Preamp plugin with gain, tone, model and compression controls"></a> </div>
 
-[BluesFuse Preamp](https://github.com/tristantarrant/bluesfuse-preamp) by [Tristan Tarrant (Dataforte)](https://github.com/tristantarrant) (GPL-2.0-or-later) emulates five variants of the Xotic BB Preamp overdrive for LV2, VST3, CLAP and standalone JACK use. The Faust program `bluesfuse.dsp` implements the overdrive and tone shaping for the guitar and bass variants.
+[BluesFuse Preamp](https://github.com/dataforte-audio/bluesfuse-preamp) by [Tristan Tarrant (Dataforte)](https://github.com/tristantarrant) (GPL-2.0-or-later) emulates five variants of the Xotic BB Preamp overdrive for LV2, VST3, CLAP and standalone JACK use. The Faust program `bluesfuse.dsp` implements the overdrive and tone shaping for the guitar and bass variants.
 
-### [Eclectic Mistress](https://github.com/tristantarrant/eclectic-mistress)
+### [Eclectic Mistress](https://github.com/dataforte-audio/eclectic-mistress)
 
-<div><a href="https://github.com/tristantarrant/eclectic-mistress"><img width="35%" class="mx-auto d-block" src="img/eclectic-mistress.jpg" alt="Eclectic Mistress plugin with rate, range, color and filter matrix controls"></a> </div>
+<div><a href="https://github.com/dataforte-audio/eclectic-mistress"><img width="35%" class="mx-auto d-block" src="img/eclectic-mistress.jpg" alt="Eclectic Mistress plugin with rate, range, color and filter matrix controls"></a> </div>
 
-[Eclectic Mistress](https://github.com/tristantarrant/eclectic-mistress) by [Tristan Tarrant (Dataforte)](https://github.com/tristantarrant) (GPL-2.0-or-later) emulates the Electro-Harmonix Electric Mistress flanger as LV2, VST3 and CLAP plugins and as a standalone JACK app. Its Faust program `eclecticmistress.dsp` implements the modulated bucket-brigade delay, feedback and filter matrix mode.
+[Eclectic Mistress](https://github.com/dataforte-audio/eclectic-mistress) by [Tristan Tarrant (Dataforte)](https://github.com/tristantarrant) (GPL-2.0-or-later) emulates the Electro-Harmonix Electric Mistress flanger as LV2, VST3 and CLAP plugins and as a standalone JACK app. Its Faust program `eclecticmistress.dsp` implements the modulated bucket-brigade delay, feedback and filter matrix mode.
 
 ### [LA500A](https://github.com/Slowbass/LA500A)
 
