@@ -552,6 +552,8 @@ An electric guitar app using physical modeling. Faust was used to implement its 
 
 ### [keysynth](https://github.com/max31000/keysynth)
 
+<div><a href="https://github.com/max31000/keysynth"><img width="60%" class="mx-auto d-block" src="img/keysynth.jpg" alt="keysynth web interface: preset browser, a layer with its keyboard range, the Virtual Analog engine with oscillators, filter, envelopes and LFO, the rhythm bar and an on-screen keyboard"></a> </div>
+
 [keysynth](https://github.com/max31000/keysynth) by [Maxim V](https://github.com/max31000) (AGPL-3.0) is a software synthesizer for MIDI keyboards, with a C++ and JUCE engine and a web interface, for Windows and macOS: virtual analog, DX7-style FM, tonewheel and combo organs, electric piano, SFZ sampler and drum synth engines, effects, layers and splits. Its DSP plugins, written in Faust or C++, are reloaded while it plays: Faust plugins, such as a pluck, a Moog filter, a string machine and a tremolo, are compiled at run time with the LLVM backend of libfaust.
 
 ### [Aizana](https://github.com/OmniLightX/Aizana-DAW)
