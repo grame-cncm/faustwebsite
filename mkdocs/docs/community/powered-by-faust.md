@@ -278,6 +278,12 @@ An electric guitar app using physical modeling. Faust was used to implement its 
 
 ## Other projects
 
+### [Ferric](https://github.com/dataforte-audio/ferric)
+
+<div><a href="https://github.com/dataforte-audio/ferric"><img width="30%" class="mx-auto d-block" src="img/ferric.jpg" alt="Ferric pedal face with TAPE HEAD and MODE switches, TIME, WOW &amp; FLUTTER, TAPE AGE, MIX, REPEATS and SPRING knobs, four small trim knobs and a footswitch"></a> </div>
+
+[Ferric](https://github.com/dataforte-audio/ferric) by [Tristan Tarrant (Dataforte)](https://github.com/tristantarrant) (GPL-2.0-or-later) is a tape echo with three virtual tape machines (a fixed playback head, a multi-head pair and a sliding single head), each with three modes, as LV2 (with a modgui), VST3 and CLAP plugins and a standalone JACK app. It follows the controls and delay ranges of the Strymon El Capistan v2, with its own physical model of the tape channel. The Faust program `src/ferric.dsp` implements a variable-speed tape transport with fractional-delay playback heads, so that turning TIME glides in pitch like a tape machine, record and playback equalization, tape saturation and bias, a bandwidth loss that accumulates on every repeat, wow and flutter, crinkle, hiss, and a dispersive spring reverb.
+
 ### [Orbiters](https://plantasia.space)
 
 <div><a href="https://plantasia.space"><img width="60%" class="mx-auto d-block" src="img/orbiters.jpg" alt="Orbiter Studio: a track player feeding a reverb whose amount is mapped to the X axis of a Three.js world"></a> </div>
