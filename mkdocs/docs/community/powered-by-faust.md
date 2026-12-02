@@ -278,6 +278,18 @@ An electric guitar app using physical modeling. Faust was used to implement its 
 
 ## Other projects
 
+### [Orbiters](https://plantasia.space)
+
+<div><a href="https://plantasia.space"><img width="60%" class="mx-auto d-block" src="img/orbiters.jpg" alt="Orbiter Studio: a track player feeding a reverb whose amount is mapped to the X axis of a Three.js world"></a> </div>
+
+[Orbiters](https://plantasia.space) by [Plantasia Space](https://github.com/plantasia-space) (AGPL-3.0, [source](https://github.com/plantasia-space/orbiters), [documentation](https://docs.plantasia.space/docs/orbiters)) are playable audio scenes for the Plantasia Space worlds: an instrument or a track player, a rack of audio and MIDI effects, a Three.js world, and parameters mapped to touch, to a phone used as a sensor remote, to nine LFOs, to the keyboard or to MIDI, with a transport that stays in sync between players in live sessions. Its 58 modules are Faust programs compiled to WebAssembly with faustwasm and run as AudioWorklets: subtractive, FM, wavetable, analog and SID-style synthesizers, drum and percussion synths and a sampler, some thirty effects from filters and delays to a pitch shifter and a frequency shifter, and even the MIDI effects (arpeggiator, chord, step and drum sequencers). When a rack chains a note generator, MIDI effects and an instrument, the browser composes them into one Faust program and compiles it on the fly with libfaust, and the build also draws the block diagram of every module.
+
+### [Understudy](https://github.com/dataforte-audio/understudy)
+
+<div><a href="https://github.com/dataforte-audio/understudy"><img width="30%" class="mx-auto d-block" src="img/understudy.jpg" alt="Understudy brown pedal face with OCT 2, DIRECT and OCT 1 knobs, a CHECK LED and a footswitch"></a> </div>
+
+[Understudy](https://github.com/dataforte-audio/understudy) by [Tristan Tarrant (Dataforte)](https://github.com/tristantarrant) (GPL-2.0-or-later) emulates the 1982 BOSS OC-2 Octave as LV2 (with a modgui), VST3 and CLAP plugins and a standalone JACK app, mixing the direct signal with one and two octaves down. The Faust program `src/understudy.dsp` follows the service notes of the pedal: the octaves are not synthesized from a divided square wave, but come from a flip-flop that switches a JFET every second input cycle and flips the gain of a differential amplifier, so that the guitar signal itself is inverted every other cycle and keeps its harmonic shape, along with the monophonic tracking and its glitches on chords and on the lowest notes.
+
 ### [Streetlight Symphony](https://streetlight-symphony.de/)
 
 <div><a href="https://streetlight-symphony.de/"><img width="60%" class="mx-auto d-block" src="img/streetlight-symphony.jpg" alt="Night map of the Wandsbek district of Hamburg with the live traffic lights glowing red and green at the crossroads"></a> </div>
