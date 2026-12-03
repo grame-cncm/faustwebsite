@@ -278,6 +278,12 @@ An electric guitar app using physical modeling. Faust was used to implement its 
 
 ## Other projects
 
+### [faustwasm-webclap](https://faustwave.io/webclap)
+
+<div><a href="https://faustwave.io/webclap"><img width="60%" class="mx-auto d-block" src="img/faustwasm-webclap.jpg" alt="The Faust Keys example built as a WebCLAP plugin in the browser: a keyboard, then the bright, wave, echo amount and time controls generated from the Faust patch"></a> </div>
+
+[faustwasm-webclap](https://faustwave.io/webclap) by [Mani Weber](https://github.com/crafics) (MIT, [source](https://github.com/crafics/faustwasm-webclap)), who also makes [FaustWave](#faustwave), turns a Faust patch into a WebCLAP plugin: a single WebAssembly module without imports that speaks CLAP, packed as a `.wclap` file that plays in WebCLAP hosts on the web such as openDAW, and in native CLAP DAWs through a wclap bridge. The patch is compiled by libfaust through [faustwasm](https://github.com/grame-cncm/faustwasm), then merged by a small WebAssembly linker written in TypeScript with a `no_std` Rust adapter that implements the plugin's entry, ports, parameters, state, presets, notes and voices, so a plugin is made in the browser or by the FaustWave CLI with no toolchain. Polyphonic instruments follow faustwasm's poly DSP (`freq`/`gain`/`gate`, voice stealing), Faust's MIDI metadata and transport sync are mapped, soundfiles are carried in the module, and the tests render every case through both the plugin and faustwasm and expect no difference at all.
+
 ### [Ferric](https://github.com/dataforte-audio/ferric)
 
 <div><a href="https://github.com/dataforte-audio/ferric"><img width="30%" class="mx-auto d-block" src="img/ferric.jpg" alt="Ferric pedal face with TAPE HEAD and MODE switches, TIME, WOW &amp; FLUTTER, TAPE AGE, MIX, REPEATS and SPRING knobs, four small trim knobs and a footswitch"></a> </div>
