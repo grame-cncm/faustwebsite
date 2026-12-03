@@ -428,7 +428,6 @@ addMarker(59.9139, 10.7522, '<a href="#snd-rt">Snd-RT</a>, Oslo, Norway', blueIc
 addMarker(49.9929, 8.2473, '<a href="#pure-language">Pure Language</a>, Mainz, Germany', blueIcon);
 addMarker(37.7749, -122.4194, '<a href="#guitarix">Guitarix</a>, San Francisco, CA, USA', blueIcon);
 addMarker(37.7749, -122.4194, '<a href="#moforte-geoshred">moForte GeoShred</a>, San Francisco, CA, USA', blueIcon);
-addMarker(37.7749, -122.4194, '<a href="#moforte-powerstomp">moForte PowerStomp</a>, San Francisco, CA, USA', blueIcon);
 addMarker(37.7749, -122.4194, '<a href="#moforte-guitar">moForte Guitar</a>, San Francisco, CA, USA', blueIcon);
 addMarker(45.7640, 4.8357, '<a href="#faustworks">FaustWorks</a>, Lyon, France', blueIcon);
 addMarker(45.7640, 4.8357, '<a href="#faustlive">FaustLive</a>, Lyon, France', blueIcon);

@@ -1171,27 +1171,17 @@ This software uses libpd, Faust, [Open Stage Control](https://openstagecontrol.a
 
 [keysynth](https://github.com/max31000/keysynth) by [Maxim V](https://github.com/max31000) (AGPL-3.0) is a software synthesizer for MIDI keyboards, with a C++ and JUCE engine and a web interface, for Windows and macOS: virtual analog, DX7-style FM, tonewheel and combo organs, electric piano, SFZ sampler and drum synth engines, effects, layers and splits. Its DSP plugins, written in Faust or C++, are reloaded while it plays: Faust plugins, such as a pluck, a Moog filter, a string machine and a tremolo, are compiled at run time with the LLVM backend of libfaust.
 
-### moForte
+### [moForte GeoShred](http://www.moforte.com/)
 
-[moForte](http://www.moforte.com) makes iOS music apps whose sound engines are written in Faust.
+<a href="http://www.moforte.com/"><img class="mx-auto d-block" src="img/geo.jpg" alt="GeoShred playing grid with its controls"></a>
 
-#### [moForte GeoShred](http://www.moforte.com/)
+<span class="badge badge-success">Commercial</span> [moForte GeoShred](http://www.moforte.com/) by [moForte](http://www.moforte.com) is an iOS instrument that plays an electric guitar and other instruments through physical modeling. Faust was used to implement its sound synthesis and processing engine.
 
-<a href="http://www.moforte.com/"><img class="mx-auto d-block" src="img/geo.jpg" alt="Card image cap"></a>
+### [moForte Guitar](http://www.moforte.com/moforte-guitar-app/)
 
-<span class="badge badge-success">Commercial</span> An electric guitar app using physical modeling. Faust was used to implement its sound synthesis/processing engine.
+<a href="http://www.moforte.com/moforte-guitar-app/"><img class="mx-auto d-block" src="img/moforteg.jpg" alt="Three iPhone screens of moForte Guitar: strings, effects chain and song store"></a>
 
-#### [moForte Guitar](http://www.moforte.com/moforte-guitar-app/)
-
-<a href="http://www.moforte.com/moforte-guitar-app/"><img class="mx-auto d-block" src="img/moforteg.jpg"></a>
-
-<span class="badge badge-success">Commercial</span> An app that can be used as an electric guitar and whose sound synthesis engine is implemented in Faust.
-
-#### [moForte PowerStomp](http://www.moforte.com/powerstomp-fall-2016/)
-
-<a href="http://www.moforte.com/powerstomp-fall-2016/"><img class="mx-auto d-block" src="img/powerstomp.jpg"></a>
-
-An app implementing various guitar effects to be used on stage.
+<span class="badge badge-success">Commercial</span> [moForte Guitar](http://www.moforte.com/moforte-guitar-app/) by [moForte](http://www.moforte.com) is an iOS app played as an electric guitar, whose sound synthesis engine is implemented in Faust.
 
 ### [Moodscore](https://github.com/JavierBaal/Moodscore)
 
