@@ -32,6 +32,12 @@ To illustrate the global impact of Faust, a world map showcases all the signific
 
 The following sections provide a detailed list of commercial applications utilizing Faust.
 
+### [μcor (ucor)](https://ucor.net)
+
+<div><a href="https://ucor.net/blog/bench-5-faust-wavefolder/"><img width="60%" class="mx-auto d-block" src="img/ucor.jpg" alt="A μcor rack with the Wave Folder module built from a Faust block, its scope showing a folded saw, next to the First Voice synth and the Audio Output module, patched with cables"></a> </div>
+
+[μcor](https://ucor.net) by James Brine (Perth, Western Australia) is a modular synthesizer, guitar effects rig and multiplayer DAW that runs in the browser: more than 1,600 modules, neural amp heads, a multitrack recorder, live collaboration and a playable 3D studio view, built on the Web Audio API, AudioWorklet and WebAssembly. Four of its modules are written in Faust and compiled to WebAssembly, from the Faust libraries: Djembe (`pm.djembe`), Freeverb, Phaser and Zita Reverb, their `.dsp` sources published on its [open-source licences](https://ucor.net/licenses.html) page. Its Module Builder also has a Faust block, in which users write their own DSP in Faust: libfaust compiled to WebAssembly by [faustwasm](https://github.com/grame-cncm/faustwasm) compiles it in the browser, the compiled module runs in the audio thread, and the program's first eight controls become pins that knobs, CV and cables can drive. A [blog post](https://ucor.net/blog/bench-5-faust-wavefolder/) builds a wavefolder module this way from six lines of Faust.
+
 ### [gAIn FX](https://gainfx.app)
 
 <div><a href="https://gainfx.app"><img width="60%" class="mx-auto d-block" src="img/gain-fx.jpg" alt="The gAIn FX live board: two rows of guitar pedals, from a noise gate and a wah to an amplifier, a cabinet, a delay and a reverb, wired between the guitar input and the output"></a> </div>
