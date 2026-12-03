@@ -20,6 +20,38 @@ The page is `mkdocs/docs/community/powered-by-faust.md`, its screenshots are in
 `mkdocs/docs/js/map.js`. A project needs an entry on the page; a screenshot
 and a map marker are added whenever they are available.
 
+The page is a single page. After the introduction come a `## Featured` grid
+of cards, chosen by hand and not touched when adding projects, then the
+world map, then one `##` section per category, entries in alphabetical
+order inside each. The categories, in their order on the page:
+
+| section | what goes in it |
+| :--- | :--- |
+| `## Hardware and embedded` | pedals, Eurorack modules, synthesizers, boards, firmwares |
+| `## Plugins and effects` | audio effects: VST, AU, CLAP, LV2 plugins and effect apps |
+| `## Instruments and synthesizers` | synthesizers, physical models, drum machines, as plugins or apps |
+| `## Applications and DAWs` | DAWs, editors, players, trackers, streaming and utility apps |
+| `## Web and WebAssembly` | applications and libraries running Faust in the browser |
+| `## Live coding, languages and patchers` | Faust inside another environment: live-coding languages, Pd, Max, SuperCollider, VCV Rack, TouchDesigner, modular patchers |
+| `## Games, engines and XR` | game engines, games, retro consoles, virtual or mixed reality |
+| `## Developer tools and integrations` | compilers, architectures, bindings, IDE extensions, frameworks, DSP libraries |
+| `## AI-assisted Faust` | an AI model writes, repairs or generates the Faust code |
+| `## Music and art` | pieces, performances, installations, sonifications |
+| `## Research and academia` | research projects, papers, theses, scientific tools |
+| `## Education` | courses, tutorials, workshops, teaching apps |
+
+When a project fits several categories, the first that applies wins, in
+this order: AI (the AI writes Faust code; an AI that only drives parameters
+or a DAW does not count), Hardware, Games, Developer tools, Research,
+Education, Music and art, Live coding (Faust hosted in another environment,
+browser patchers included), Web, Applications, Instruments, Plugins and
+effects.
+
+The front matter of the page (`toc_depth: 2`) limits the sidebar table of
+contents to the categories (`mkdocs/theme/toc.html`); `js/pbf-filter.js`
+and `css/pbf.css` provide the filter field, the category chips and the
+Featured cards.
+
 ### 1. Find candidates with `faust-gh-search.sh`
 
 `faust-gh-search.sh` (installed in `/usr/local/bin`, not in this repository)
@@ -100,7 +132,16 @@ Read the README and look at the code. Keep a project only if:
   tool, piece or documented study. Leave out empty repositories, forks and
   mirrors, course exercises, templates with no content, scratch and test
   repositories;
-- it is not one of the official GRAME repositories.
+- it has a stable public page (repository, website, article);
+- it is not one of the official GRAME repositories (those already on the
+  page stay);
+- and it shows at least one of these signals: it is a product for sale; it
+  is published in a registry or a distribution (npm, crates.io, a
+  marketplace, AUR, MOD, patchstorage...); it has a paper, a thesis, a talk
+  (IFC, NIME, DAFx, ICMC...) or a piece performed in public; it has at least
+  10 stars or visible third-party use; or it is at least 3 months old and
+  was updated after its creation. A candidate that is too young waits for a
+  later run.
 
 When in doubt, list the candidate with the reason and let the maintainer
 decide.
@@ -117,8 +158,9 @@ decide.
 
 ### 5. Write the entry
 
-New entries go at the top of `## Other projects`; commercial products go in
-`## Commercial applications`. Follow the existing entries:
+A new entry goes in the `##` section of its category (see the table above),
+at its alphabetical place by heading, ignoring case and punctuation. Follow
+the existing entries:
 
 ```markdown
 ### [Project](https://project.example)
@@ -130,11 +172,22 @@ New entries go at the top of `## Other projects`; commercial products go in
 
 - One `###` heading per project; the map statistics count the `h3`/`h4`
   sections after the map, so do not add other headings there.
+- A product for sale starts its paragraph with the badge
+  `<span class="badge badge-success">Commercial</span> `. Never put the badge
+  in the heading: it would change the anchor.
+- Authors and series with three entries or more are grouped: a `###`
+  heading named after the author or the series (never the name of one of its
+  projects, or the two anchors collide), a paragraph that says once what the
+  projects share (author, license, formats, framework), then one `####` per
+  project, in alphabetical order. A new project of a grouped author goes into
+  its group as a `####`; the third project of an author creates the group,
+  which sits in the category of the author's main project. When two entries
+  are merged, redirect or delete their map markers.
 - The image block is omitted when there is no screenshot. The `width`
   (25% to 60%) fits the shape of the image; the `alt` text describes it.
 - One paragraph, in plain English, that says what the project is and then
-  what Faust does in it. Link to other entries of the page by their anchor
-  (`[HISE](#hise)`).
+  what Faust does in it, in about 120 words at most. Link to other entries
+  of the page by their anchor (`[HISE](#hise)`).
 
 ### 6. Screenshots
 
@@ -169,7 +222,8 @@ Run `make serve` and open
 <http://localhost:8000/community/powered-by-faust/>. Under the map, the
 project count must have grown by the number of new entries, and no line
 "Markers linking to a missing section" may appear. Check that every new
-image shows and every link works.
+image shows and every link works, and that the sidebar table of contents
+still lists only the categories.
 
 ### 9. Commit
 
@@ -178,3 +232,16 @@ One commit per batch, titled `Add N projects to Powered by Faust` (or `Add
 they were found (`faust-gh-search.sh` mode and window), how many screenshots
 and markers were added, and why the others have none. Commit only the page,
 its images and `map.js`.
+
+### 10. Dead links and the Archive section
+
+Check the links of the page about once a quarter, each URL once, gently:
+the GitHub repositories through `gh api repos/OWNER/NAME`, the other URLs
+with a HEAD request (a partial GET when HEAD fails), at most one request per
+second per server. A 403, 418 or 999 is usually bot protection, not a dead
+link. Update the URL of a renamed repository or a permanent redirect. When
+the main link of an entry is dead at two checks in a row and no new address
+can be found, move the entry to a `## Archive` section at the end of the
+page: one line with the name and a Wayback Machine link
+(`https://web.archive.org/web/*/URL`), no image, and delete its map marker.
+An archived or dormant repository is not a dead link.

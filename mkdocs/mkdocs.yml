@@ -41,6 +41,7 @@ site_dir: ../site
 
 extra_css:
    - css/pubs.css
+   - css/pbf.css
    - https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css
    - https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.4.1/MarkerCluster.css
    - https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.4.1/MarkerCluster.Default.css
@@ -50,6 +51,7 @@ extra_javascript:
    - https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js
    - https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.4.1/leaflet.markercluster.js
    - js/map.js
+   - js/pbf-filter.js
 
 extra:
     social:

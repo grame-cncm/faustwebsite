@@ -1,0 +1,10 @@
+.pbf-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0; }
+.pbf-chips .badge { font-size: .9rem; font-weight: 500; padding: .45em .8em; border: 1px solid #ddd; }
+.pbf-featured { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0 2rem; }
+.pbf-card { display: flex; flex-direction: column; border: 1px solid #e3e3e3; border-radius: 6px; padding: .6rem; color: inherit; background: #fff; }
+.pbf-card:hover { text-decoration: none; border-color: #2780e3; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.pbf-card img, .pbf-card .pbf-noimg { width: 100%; height: 110px; object-fit: cover; border-radius: 4px; background: #f1f3f5; margin-bottom: .5rem; }
+.pbf-card strong { font-size: 1rem; margin-bottom: .2rem; }
+.pbf-card span { font-size: .85rem; color: #555; line-height: 1.3; }
+#pbf-filter { max-width: 480px; }
+.pbf-hidden { display: none !important; }
