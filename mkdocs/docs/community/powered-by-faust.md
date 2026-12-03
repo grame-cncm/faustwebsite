@@ -284,6 +284,12 @@ An electric guitar app using physical modeling. Faust was used to implement its 
 
 ## Other projects
 
+### [Tinderbox](https://github.com/dataforte-audio/tinderbox)
+
+<div><a href="https://github.com/dataforte-audio/tinderbox"><img width="30%" class="mx-auto d-block" src="img/tinderbox.jpg" alt="Tinderbox pedal face with a Live Edit panel (TREM BOOST, PRE-DELAY, REV BOOST, ORDER), INTENSITY, MIX, DECAY, SPEED and COLOR knobs, TREMOLO and REVERB type switches, a TAP button and TREMOLO ON, BYPASS and REVERB ON footswitches"></a> </div>
+
+[Tinderbox](https://github.com/dataforte-audio/tinderbox) by [Tristan Tarrant (Dataforte)](https://github.com/tristantarrant) (GPL-2.0-or-later) is a tremolo and reverb pedal with three tremolo circuits and three reverbs, switchable independently, as LV2 (with a modgui), VST3 and CLAP plugins and a standalone JACK app built with DPF. It follows the controls and ranges of the Strymon Flint v2, with its own models of the circuits, and adds tap tempo, MIDI clock sync, true stereo and a reverb/tremolo order switch. The Faust program `src/tinderbox.dsp` implements a '61 harmonic tremolo (two bands modulated in antiphase), a '63 tube bias tremolo and a '65 neon-bulb photocell tremolo, and a '60s spring (dispersive allpass chain into damped combs), a '70s plate and a modulated '80s hall reverb.
+
 ### [Cheeky Ape](https://github.com/dataforte-audio/cheeky-ape)
 
 <div><a href="https://github.com/dataforte-audio/cheeky-ape"><img width="30%" class="mx-auto d-block" src="img/cheeky-ape.jpg" alt="Cheeky Ape green pedal face with a monkey badge, LEVEL, LOW, HIGH and GAIN knobs, an AMP/MIXER output switch and a footswitch"></a> </div>
