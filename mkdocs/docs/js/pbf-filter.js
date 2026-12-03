@@ -1,4 +1,5 @@
-// Prototype: filter the project sections of "Powered by Faust" by text.
+// "Powered by Faust": a permanent link next to every project heading, and a
+// text filter over the project sections.
 (function () {
     var input = document.getElementById('pbf-filter');
     var mapEl = document.getElementById('map');
@@ -6,6 +7,18 @@
     var root = mapEl.parentNode;
     var kids = Array.prototype.slice.call(root.children);
     var start = kids.indexOf(mapEl);
+    // Permanent links: the heading itself links to the project's site, so a
+    // small "#" after it gives the URL of the project on this page.
+    kids.slice(start + 1).forEach(function (h) {
+        if ((h.tagName !== 'H3' && h.tagName !== 'H4') || !h.id) return;
+        var a = document.createElement('a');
+        a.className = 'pbf-anchor';
+        a.href = '#' + h.id;
+        a.title = 'Link to this project';
+        a.setAttribute('aria-label', 'Link to this project');
+        a.textContent = '#';
+        h.appendChild(a);
+    });
     // Build sections: each h3/h4 with the nodes that follow it up to the next heading.
     var sections = [], h2s = [], cur = null, curH2 = null;
     for (var i = start + 1; i < kids.length; i++) {

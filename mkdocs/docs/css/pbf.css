@@ -8,3 +8,7 @@
 .pbf-card span { font-size: .85rem; color: #555; line-height: 1.3; }
 #pbf-filter { max-width: 480px; }
 .pbf-hidden { display: none !important; }
+.pbf-anchor { margin-left: .4em; font-size: .8em; color: #adb5bd; opacity: 0; text-decoration: none; }
+h3:hover > .pbf-anchor, h4:hover > .pbf-anchor, .pbf-anchor:focus { opacity: 1; }
+.pbf-anchor:hover { color: #2780e3; text-decoration: none; }
+@media (hover: none) { .pbf-anchor { opacity: .6; } }

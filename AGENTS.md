@@ -49,8 +49,9 @@ effects.
 
 The front matter of the page (`toc_depth: 2`) limits the sidebar table of
 contents to the categories (`mkdocs/theme/toc.html`); `js/pbf-filter.js`
-and `css/pbf.css` provide the filter field, the category chips and the
-Featured cards.
+and `css/pbf.css` provide the filter field, the category chips, the
+Featured cards and the `#` link shown next to each project heading, which
+gives the URL of the project on the page (`.../powered-by-faust/#anchor`).
 
 ### 1. Find candidates with `faust-gh-search.sh`
 
