@@ -26,19 +26,19 @@ Faust runs in commercial hardware and software, in open-source plugins and instr
 ## Featured
 
 <div class="pbf-featured">
-<a class="pbf-card" href="#valve-steam-deck"><div class="pbf-noimg"></div><strong>Valve Steam Deck</strong><span>Faust tunes the speakers and microphone of SteamOS, through PipeWire, on millions of handhelds.</span></a>
+<a class="pbf-card" href="#valve-steam-deck"><img src="img/steam-deck.jpg" alt="The Steam Deck seen from the front"><strong>Valve Steam Deck</strong><span>Faust tunes the speakers and microphone of SteamOS, through PipeWire, on millions of handhelds.</span></a>
 <a class="pbf-card" href="#expert-sleepers-disting-nt"><img src="img/distingNT.jpg" alt=""><strong>Expert Sleepers disting NT</strong><span>A best-selling Eurorack module with a Faust-to-plugin toolchain in its firmware.</span></a>
 <a class="pbf-card" href="#daisy-based-audio-boards"><img src="img/daisy.png" alt=""><strong>Electrosmith Daisy</strong><span>The reference embedded audio platform, with faust2daisy and a family of pedals built on it.</span></a>
 <a class="pbf-card" href="#bela"><img src="img/bela.jpg" alt=""><strong>Bela</strong><span>Ultra-low-latency maker platform used in research and instrument design worldwide.</span></a>
 <a class="pbf-card" href="#mod-audio"><img src="img/mod-audio.jpg" alt=""><strong>MOD Audio</strong><span>Guitar pedal ecosystem whose plugin builder accepts Faust.</span></a>
-<a class="pbf-card" href="#norns"><div class="pbf-noimg"></div><strong>monome norns</strong><span>The crone mixer's reverb and compressor of this community sound computer are Faust programs.</span></a>
+<a class="pbf-card" href="#norns"><img src="img/norns.jpg" alt="The grey norns sound computer"><strong>monome norns</strong><span>The crone mixer's reverb and compressor of this community sound computer are Faust programs.</span></a>
 <a class="pbf-card" href="#moforte-geoshred"><img src="img/geo.jpg" alt=""><strong>moForte GeoShred</strong><span>Award-winning physical-modeling instrument for iOS, its engine written in Faust.</span></a>
 <a class="pbf-card" href="#hise"><img src="img/faust_hise.png" alt=""><strong>HISE</strong><span>Widely used open-source instrument framework with Faust integrated in its DSP network.</span></a>
 <a class="pbf-card" href="#guitarix"><img src="img/guitarix.jpg" alt=""><strong>Guitarix</strong><span>The long-standing Linux guitar amp suite, its processing engine written in Faust.</span></a>
 <a class="pbf-card" href="#jacktrip"><img src="img/jacktrip.png" alt=""><strong>JackTrip</strong><span>Network music performance system; its compressor, limiter and reverb are Faust programs.</span></a>
 <a class="pbf-card" href="#sfizz"><img src="img/sfizz.png" alt=""><strong>sfizz</strong><span>SFZ sampler used across the open-source audio world, with Faust filters and effects.</span></a>
 <a class="pbf-card" href="#zrythm"><img src="img/zrythm.png" alt=""><strong>Zrythm</strong><span>Open-source DAW that ships Faust effects as LV2 plugins.</span></a>
-<a class="pbf-card" href="#supercollider-sc3-plugins"><div class="pbf-noimg"></div><strong>SuperCollider sc3-plugins</strong><span>The community UGen collection of SuperCollider includes Faust-generated reverbs and Ambisonics.</span></a>
+<a class="pbf-card" href="#supercollider-sc3-plugins"><img src="img/sc3-plugins.jpg" alt="Block diagram of the Greyhole reverb"><strong>SuperCollider sc3-plugins</strong><span>The community UGen collection of SuperCollider includes Faust-generated reverbs and Ambisonics.</span></a>
 <a class="pbf-card" href="#cor-ucor"><img src="img/ucor.jpg" alt=""><strong>μcor</strong><span>Browser modular studio with Faust modules and a Faust block compiled by faustwasm.</span></a>
 <a class="pbf-card" href="#gain-fx"><img src="img/gain-fx.jpg" alt=""><strong>gAIn FX</strong><span>Commercial Mac pedalboard where AI writes the pedals in Faust, compiled with libfaust.</span></a>
 </div>
@@ -276,6 +276,8 @@ Nemesis is multichannel dsp platform for eurorack. It can be [programmed with Fa
 
 ### [norns](https://monome.org/docs/norns/)
 
+<div><a href="https://monome.org/docs/norns/"><img width="50%" class="mx-auto d-block" src="img/norns.jpg" alt="The grey norns sound computer seen from the front: its screen, three keys and three encoders"></a> </div>
+
 <span class="badge badge-success">Commercial</span> [norns](https://github.com/monome/norns) by [monome](https://monome.org) (GPL-3.0) is a sound computer, built around a Raspberry Pi, that is "many sound instruments": scripts in Lua and DSP engines define its behavior, and it connects to grids, MIDI and other controllers. In its audio system, crone, the system mixer's Zita-Rev1 reverb and stereo compressor are Faust programs (`crone/dsp/ZitaReverb.dsp`, `StereoCompressor.dsp`), compiled to C++ with the Faust compiler and built into the mixer.
 
 ### [PUCA DSP](https://www.crowdsupply.com/ohmic/puca-dsp)
@@ -430,6 +432,10 @@ The internal sound is written in Faust, and is controlled directly by the signal
 [VADD](https://github.com/TedApel/VADD) by [Ted Apel](https://vud.org) and Jeffrey Johnson is a portable device that makes the infrasound of volcanoes audible in the field, built on a Teensy 3.6 with its audio shield, an infrasonic microphone and a small amplifier. The sonification is a Faust program compiled with `faust2teensy` into an object of the Teensy Audio Library: the microphone signal, below 20 Hz, is low-pass filtered, scaled, and used to modulate the frequency of a sine oscillator, and three band-stop filters then remove the unmodulated carrier, so that only the movements of the infrasound are heard. Two potentiometers set the carrier frequency and the modulation depth, and a third the volume. The device is described in a paper of the International Conference on Auditory Display (ICAD 2021), with a video.
 
 ### [Valve Steam Deck](https://www.steamdeck.com)
+
+<div><a href="https://www.steamdeck.com"><img width="60%" class="mx-auto d-block" src="img/steam-deck.jpg" alt="The Steam Deck seen from the front: the screen between the two thumbsticks, the D-pad, the trackpads and the face buttons"></a> </div>
+
+<p class="text-center text-muted small">Photo: Liam Dawe / GamingOnLinux, <a href="https://commons.wikimedia.org/wiki/File:Steam_Deck_(front).jpg">CC BY-SA 4.0</a></p>
 
 <span class="badge badge-success">Commercial</span> [Valve](https://www.valvesoftware.com)'s Steam Deck handheld gaming PC tunes its built-in speakers and microphone with Faust. The SteamOS package that holds the device's audio configuration ([public mirror of the repository](https://github.com/evlaV/valve-hardware-audio-processing)) contains Faust programs compiled to LV2 plugins with the faust-lv2 architecture and loaded in PipeWire filter chains: `valve_deck_speakers.dsp` for the speaker tuning, `valve_deck_microphone.dsp` for the microphone chain, and `valve_binaural.dsp`, a binaural hardware tuning meant for headphones or speakers close to the ears such as the Valve Index. They share a generic speaker-tuning library, written with the Faust standard libraries, with equalizers, band splitting and compression.
 
@@ -2102,6 +2108,8 @@ Snd-RT is the realtime extension for the sound editor SND and consists of two pa
 [Sonular](https://sonular.app) by [BenDS1984](https://github.com/BenDS1984) (GPL-3.0, [source](https://github.com/BenDS1984/sonular)) is a modular DAW that runs in the browser, online and, once installed as a Progressive Web App, offline: modules are patched together with cables, and arranging the result on a timeline is planned. The interface is written in Svelte and TypeScript, and the DSP in Faust, compiled to WebAssembly at build time and hosted by a single engine in an AudioWorklet, where modules that are not heard are not computed. The project is in early development: it has its first modules, and notes on writing a module in Faust. The same author's [Project X](https://github.com/BenDS1984/ProjectX) (GPL-3.0) is an Android synthesizer for tablets, also early, with two wavetable oscillators: its sound engine is a Faust program, `voice.dsp`, with audio output through Oboe and an interface in Jetpack Compose.
 
 ### [SuperCollider sc3-plugins](https://supercollider.github.io/sc3-plugins/)
+
+<div><a href="https://github.com/supercollider/sc3-plugins/tree/main/source/DEINDUGens"><img width="60%" class="mx-auto d-block" src="img/sc3-plugins.jpg" alt="Block diagram of the Greyhole reverb, drawn by the Faust compiler: three diffusers in series and two modulated feedback delay lines"></a> </div>
 
 [sc3-plugins](https://github.com/supercollider/sc3-plugins), the community collection of unit generators for [SuperCollider](https://supercollider.github.io), contains UGens generated by Faust with its SuperCollider architecture file. The JPverb and Greyhole reverbs (`DEINDUGens`) are compiled from Faust programs kept next to the generated C++. The `HOAUGens`, not built by default, are a set of higher-order Ambisonics UGens generated from Faust: encoders, decoders (including binaural), rotators, beamformers, mirrors and format converters, up to order 10.
 
