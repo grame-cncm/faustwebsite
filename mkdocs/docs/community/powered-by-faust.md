@@ -278,6 +278,12 @@ An electric guitar app using physical modeling. Faust was used to implement its 
 
 ## Other projects
 
+### [Cheeky Ape](https://github.com/dataforte-audio/cheeky-ape)
+
+<div><a href="https://github.com/dataforte-audio/cheeky-ape"><img width="30%" class="mx-auto d-block" src="img/cheeky-ape.jpg" alt="Cheeky Ape green pedal face with a monkey badge, LEVEL, LOW, HIGH and GAIN knobs, an AMP/MIXER output switch and a footswitch"></a> </div>
+
+[Cheeky Ape](https://github.com/dataforte-audio/cheeky-ape) by [Tristan Tarrant (Dataforte)](https://github.com/tristantarrant) (GPL-2.0-or-later) is a component-level emulation of the DigiTech Bad Monkey tube overdrive, as LV2 (with a modgui), VST3, CLAP and AU plugins and a standalone JACK app built with DPF. It models the J201 input follower, the Tube Screamer-derived diode-feedback clipper, the active treble cut/boost, the 107 Hz gyrator bass cut/boost, the audio-taper LEVEL pot and both of the pedal's outputs, the full-range AMP OUT and the cab-simulated MIXER OUT. The Faust program `src/cheekyape.dsp` holds the whole signal path, with a closed-form solution for the 1N4148 diode clipper, and its linear stages are generated with bilinear-transform coefficients into `cheekyape_tf.lib`.
+
 ### [faustwasm-webclap](https://faustwave.io/webclap)
 
 <div><a href="https://faustwave.io/webclap"><img width="60%" class="mx-auto d-block" src="img/faustwasm-webclap.jpg" alt="The Faust Keys example built as a WebCLAP plugin in the browser: a keyboard, then the bright, wave, echo amount and time controls generated from the Faust patch"></a> </div>
