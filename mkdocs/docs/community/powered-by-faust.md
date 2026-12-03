@@ -37,7 +37,7 @@ Faust runs in commercial hardware and software, in open-source plugins and instr
 <a class="pbf-card" href="#guitarix"><img src="img/guitarix.jpg" alt=""><strong>Guitarix</strong><span>The long-standing Linux guitar amp suite, its processing engine written in Faust.</span></a>
 <a class="pbf-card" href="#jacktrip"><img src="img/jacktrip.png" alt=""><strong>JackTrip</strong><span>Network music performance system; its compressor, limiter and reverb are Faust programs.</span></a>
 <a class="pbf-card" href="#sfizz"><img src="img/sfizz.png" alt=""><strong>sfizz</strong><span>SFZ sampler used across the open-source audio world, with Faust filters and effects.</span></a>
-<a class="pbf-card" href="#zrythm"><img src="img/zrythm.png" alt=""><strong>Zrythm</strong><span>Open-source DAW that ships Faust effects as LV2 plugins.</span></a>
+<a class="pbf-card" href="#zrythm"><img src="img/zrythm.png" alt=""><strong>Zrythm</strong><span>Open-source DAW whose built-in effects and synth are written in Faust.</span></a>
 <a class="pbf-card" href="#supercollider-sc3-plugins"><img src="img/sc3-plugins.jpg" alt="Block diagram of the Greyhole reverb"><strong>SuperCollider sc3-plugins</strong><span>The community UGen collection of SuperCollider includes Faust-generated reverbs and Ambisonics.</span></a>
 <a class="pbf-card" href="#cor-ucor"><img src="img/ucor.jpg" alt=""><strong>μcor</strong><span>Browser modular studio with Faust modules and a Faust block compiled by faustwasm.</span></a>
 <a class="pbf-card" href="#gain-fx"><img src="img/gain-fx.jpg" alt=""><strong>gAIn FX</strong><span>Commercial Mac pedalboard where AI writes the pedals in Faust, compiled with libfaust.</span></a>
@@ -1530,7 +1530,7 @@ Typebeat is a virtual groovebox that’s entirely keyboard-operated. Typebeat dr
 
 <div><a href="https://github.com/zrythm/zrythm"><img width="60%" class="mx-auto d-block" src="img/zrythm.png"></a>  </div>
 
-Zrythm is a digital audio workstation designed to be featureful and easy to use. It offers streamlined editing workflows with flexible tools, limitless automation capabilities, powerful mixing features, chord assistance and support for various plugin and file formats. A set of [Faust effects](https://github.com/zrythm/zrythm/tree/master/data/plugins) are compiled to [C++](https://github.com/zrythm/zrythm/tree/master/data/plugins/generated-cpp) and included in the application.
+Zrythm is a digital audio workstation designed to be featureful and easy to use. It offers streamlined editing workflows with flexible tools, limitless automation capabilities, powerful mixing features, chord assistance and support for various plugin and file formats. Its built-in plugins are [Faust programs](https://github.com/zrythm/zrythm/tree/master/data/plugins): a compressor, a distortion, a flanger, a gate, filters, a parametric equalizer, a limiter, a phaser, a delay, a wah, the zita_rev1 reverb and a small synthesizer. They are compiled to [C++](https://github.com/zrythm/zrythm/tree/master/data/plugins/generated-cpp) with an architecture file of Zrythm and linked into the application.
 
 ## Web and WebAssembly
 
