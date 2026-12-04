@@ -11,7 +11,7 @@ Faust runs in commercial hardware and software, in open-source plugins and instr
 <a class="badge badge-pill badge-light" href="#plugins-and-effects">Plugins and effects <span class="text-muted">88</span></a>
 <a class="badge badge-pill badge-light" href="#instruments-and-synthesizers">Instruments and synthesizers <span class="text-muted">50</span></a>
 <a class="badge badge-pill badge-light" href="#applications-and-daws">Applications and DAWs <span class="text-muted">29</span></a>
-<a class="badge badge-pill badge-light" href="#web-and-webassembly">Web and WebAssembly <span class="text-muted">38</span></a>
+<a class="badge badge-pill badge-light" href="#web-and-webassembly">Web and WebAssembly <span class="text-muted">39</span></a>
 <a class="badge badge-pill badge-light" href="#live-coding-languages-and-patchers">Live coding, languages and patchers <span class="text-muted">59</span></a>
 <a class="badge badge-pill badge-light" href="#games-engines-and-xr">Games, engines and XR <span class="text-muted">12</span></a>
 <a class="badge badge-pill badge-light" href="#developer-tools-and-integrations">Developer tools and integrations <span class="text-muted">47</span></a>
@@ -1666,6 +1666,12 @@ A virtual harpsichord based on Karplus-Strong string synthesis, implemented [in 
 <div><a href="https://github.com/Open-Cosmic-Software/nyxmix"><img width="60%" class="mx-auto d-block" src="img/nyxmix.jpg" alt="A NyxMix podcast session with host and music tracks, the mixer open and an agent's suggestion to accept or reject"></a> </div>
 
 [NyxMix](https://github.com/Open-Cosmic-Software/nyxmix) by [Open Cosmic Software](https://github.com/Open-Cosmic-Software) (MIT) is a multitrack audio editor in the browser, for people and AI agents together, started with `npx nyxmix`: editing, mixing with buses, sends and automation, restoration and a spectral editor, transcript-based editing of speech, loudness mastering and podcast delivery checks. An agent does everything the interface does, through an MCP server or a REST API, and each of its edits is labelled with its author, can be undone, or waits as a proposal that the user previews and accepts or rejects. The same audio graph plays in the browser's `AudioContext` and renders on the server in an `OfflineAudioContext`, so that what is heard is what is exported. Faust programs are one kind of its plugins: `POST /api/plugins/faust` compiles a `.dsp` with faustwasm and the Faust libraries, in a worker thread with a time limit, wraps the WebAssembly module in a self-contained AudioWorklet whose parameters come from the program's sliders, buttons and checkboxes, and installs it as a track effect that sounds the same in preview and export. A compressor, a stereo phaser and the `re.zita_rev1_stereo` reverb are given as examples.
+
+### [OpenMelodies SongMaker](https://openmelodies.ca/songmaker)
+
+<div><a href="https://openmelodies.ca/songmaker"><img width="60%" class="mx-auto d-block" src="img/openmelodies-songmaker.jpg" alt="The Faust Code Editor of SongMaker over the studio, with the default Faust synth: freq, gain and gate sliders, attack and release controls, an en.asr envelope and an os.sawtooth oscillator"></a> </div>
+
+[SongMaker](https://openmelodies.ca/songmaker) by [Alex Wang](https://openmelodies.ca/about) is the free web DAW of [OpenMelodies](https://openmelodies.ca), a browser music suite: piano roll, clip arranger, session view, score view, mixer with automation and more than 50 effects, soundfont, FM, wavetable and sampler instruments, and jam rooms where several people edit the same song live. Faust is built in as an instrument engine and as a track effect: the user writes a Faust program in the code editor, and SongMaker compiles it in the browser with faustwasm, as a polyphonic instrument driven by MIDI through its `freq`, `gain` and `gate` controls or as a mono effect, and turns the program's sliders into parameters that can be automated. Example programs include filters, a pluck and a pad.
 
 ### [Orbiters](https://plantasia.space)
 
