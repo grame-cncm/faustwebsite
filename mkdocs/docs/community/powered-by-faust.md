@@ -8,7 +8,7 @@ Faust runs in commercial hardware and software, in open-source plugins and instr
 
 <div class="pbf-chips">
 <a class="badge badge-pill badge-light" href="#hardware-and-embedded">Hardware and embedded <span class="text-muted">63</span></a>
-<a class="badge badge-pill badge-light" href="#plugins-and-effects">Plugins and effects <span class="text-muted">86</span></a>
+<a class="badge badge-pill badge-light" href="#plugins-and-effects">Plugins and effects <span class="text-muted">88</span></a>
 <a class="badge badge-pill badge-light" href="#instruments-and-synthesizers">Instruments and synthesizers <span class="text-muted">50</span></a>
 <a class="badge badge-pill badge-light" href="#applications-and-daws">Applications and DAWs <span class="text-muted">29</span></a>
 <a class="badge badge-pill badge-light" href="#web-and-webassembly">Web and WebAssembly <span class="text-muted">38</span></a>
@@ -551,6 +551,12 @@ XUiDesigner could now parse faust (.dsp) files and generate a full LV2 Bundle fo
 
 [BluesFuse Preamp](https://github.com/dataforte-audio/bluesfuse-preamp) emulates five variants of the Xotic BB Preamp overdrive. The Faust program `bluesfuse.dsp` implements the overdrive and tone shaping for the guitar and bass variants.
 
+#### [Caterwaul](https://github.com/dataforte-audio/caterwaul)
+
+<div><a href="https://github.com/dataforte-audio/caterwaul"><img width="25%" class="mx-auto d-block" src="img/caterwaul.jpg" alt="Caterwaul pedal face with a screen-print of Munch's The Scream at sunset, a MODEL dial from 1977 to 2002, DRIVE, TONE and LEVEL knobs and a footswitch"></a> </div>
+
+[Caterwaul](https://github.com/dataforte-audio/caterwaul) is nine overdrives of the Tube Screamer family in one plugin, with a modgui: the BOSS OD-1 of 1977, the Ibanez and Maxon TS-808, TS-9, Metal Screamer and TS-10, the Exar OD-1, the Turbo and Hot modes of the TS9DX and TS-7, and the 2002 Keeley mod. A MODEL dial switches the component set of the same diode-feedback clipper and active tone stack (gain leg, feedback network, diodes, tone capacitors and pot tapers), and the OD-1 has its own topology. The Faust program `src/caterwaul.dsp` solves the diode clipper per sample with Newton steps, and its linear stages are generated symbolically with sympy into `src/caterwaul_tf.lib`.
+
 #### [Cheeky Ape](https://github.com/dataforte-audio/cheeky-ape)
 
 <div><a href="https://github.com/dataforte-audio/cheeky-ape"><img width="30%" class="mx-auto d-block" src="img/cheeky-ape.jpg" alt="Cheeky Ape green pedal face with a monkey badge, LEVEL, LOW, HIGH and GAIN knobs, an AMP/MIXER output switch and a footswitch"></a> </div>
@@ -592,6 +598,12 @@ XUiDesigner could now parse faust (.dsp) files and generate a full LV2 Bundle fo
 <div><a href="https://github.com/dataforte-audio/iron-lung"><img width="30%" class="mx-auto d-block" src="img/iron-lung.png" alt="Iron Lung pedal interface with LEVEL, TONE, ATTACK and SUSTAIN knobs and a 1986/later VCA switch"></a> </div>
 
 [Iron Lung](https://github.com/dataforte-audio/iron-lung) emulates the 1986 BOSS CS-3 Compression Sustainer, the first version with the NEC uPC1252H2 (dbx 1252) VCA. It models the circuit stage by stage from the service schematic: the input buffer, the current-mode VCA and its 8.8 kHz I/V pole, the active tone stage, the class-A output buffer, and the full-wave transistor rectifier of the feedback sidechain, whose 339 Hz highpass makes bass compress less than treble. A switch selects the original VCA or the later production part. The DSP is written in Faust in `src/ironlung.dsp` and built with [DPF](https://github.com/DISTRHO/DPF), with a scalable GUI and a MOD Devices modgui drawn from the same artwork.
+
+#### [PaulsShoe](https://github.com/dataforte-audio/paulsshoe)
+
+<div><a href="https://github.com/dataforte-audio/paulsshoe"><img width="30%" class="mx-auto d-block" src="img/paulsshoe.jpg" alt="PaulsShoe plugin drawn as a wine tolex amp head with a cream sneaker on top, VOLUME, MID, DRIVE, TONE, SWEEP and PUSH knobs on a cream faceplate, and a footswitch on a wooden floor"></a> </div>
+
+[PaulsShoe](https://github.com/dataforte-audio/paulsshoe) emulates the JHS PG-14, the Paul Gilbert signature distortion, with a modgui. It models the two circuits the pedal combines: a ±15 dB parametric mid band sweepable from 400 Hz to 7.5 kHz (a Wien-bridge bandpass that the MID pot pans against the dry signal), into a three-stage J201 amp simulator on an 18 V rail with no clipping diodes. In the Faust program `src/paulsshoe.dsp`, the JFET stages are solved per sample from the square law, in closed form or with two Newton steps, and the linear stages are generated symbolically with sympy into `src/paulsshoe_tf.lib`.
 
 #### [Tinderbox](https://github.com/dataforte-audio/tinderbox)
 
