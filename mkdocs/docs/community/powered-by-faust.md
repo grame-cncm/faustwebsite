@@ -9,7 +9,7 @@ Faust runs in commercial hardware and software, in open-source plugins and instr
 <div class="pbf-chips">
 <a class="badge badge-pill badge-light" href="#hardware-and-embedded">Hardware and embedded <span class="text-muted">63</span></a>
 <a class="badge badge-pill badge-light" href="#plugins-and-effects">Plugins and effects <span class="text-muted">86</span></a>
-<a class="badge badge-pill badge-light" href="#instruments-and-synthesizers">Instruments and synthesizers <span class="text-muted">49</span></a>
+<a class="badge badge-pill badge-light" href="#instruments-and-synthesizers">Instruments and synthesizers <span class="text-muted">50</span></a>
 <a class="badge badge-pill badge-light" href="#applications-and-daws">Applications and DAWs <span class="text-muted">29</span></a>
 <a class="badge badge-pill badge-light" href="#web-and-webassembly">Web and WebAssembly <span class="text-muted">38</span></a>
 <a class="badge badge-pill badge-light" href="#live-coding-languages-and-patchers">Live coding, languages and patchers <span class="text-muted">59</span></a>
@@ -1104,6 +1104,12 @@ Drumvoice is a percussion instrument LV2 plugin. Drumvoice can also make lots of
 <div><a href="https://github.com/t2techno/Faug"><img width="60%" class="mx-auto d-block" src="img/faug.png"></a>  </div>
 
 A Minimoog Model D emulation with the DSP portion written in Faust and using [JUCE](https://www.juce.com) framework. Moog + Faust = Faug.
+
+### [faust-fablesynth](https://sletz.github.io/faust-fablesynth/web/)
+
+<div><a href="https://sletz.github.io/faust-fablesynth/web/"><img width="60%" class="mx-auto d-block" src="img/faust-fablesynth.jpg" alt="The EDIT page of the FableSynth WT-1 plugin: two wavetable oscillators drawn in perspective, the sub and noise, the filter response, amplitude and modulation envelopes, an LFO shape and a keyboard"></a> </div>
+
+[faust-fablesynth](https://sletz.github.io/faust-fablesynth/web/) by [Stéphane Letz](https://github.com/sletz) (AGPL-3.0, [source](https://github.com/sletz/faust-fablesynth)) ports the WT-1 wavetable synthesizer of [FableSynth](https://github.com/georgi/fablesynth) to Faust: two morphing wavetable oscillators with ten warp modes and unison, two filters, three envelopes, four LFOs, a 16-slot modulation matrix, an effect chain with an 8× oversampled drive, tape echo and reverbs, and the 69 factory presets. `dsp/fablesynth.dsp` is one voice and `dsp/effect.dsp` the effect chain. Both are compiled by faust-rs, and the voice wraps what a patch does not use in `ondemand`, so that it costs a few percent of a core. The port is compared with the original engine on every preset, and runs in the browser as WebAssembly and as a JUCE plugin.
 
 ### [FaustSynth](https://github.com/ZhiyuAlexZhang/FaustSynth)
 
