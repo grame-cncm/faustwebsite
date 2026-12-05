@@ -408,7 +408,6 @@ addMarker(52.5200, 13.4050, '<a href="#iplug2">iPlug2</a>, Berlin, Germany', blu
 addMarker(52.5200, 13.4050, '<a href="#pmix">pMix</a>, Berlin, Germany', blueIcon);
 addMarker(40.7128, -74.0060, '<a href="#temper-juce-plugin">Temper JUCE plugin</a>, New York, NY, USA', blueIcon); // Based on project information
 addMarker(45.1885, 5.7245, '<a href="#faust-mass-interaction">Faust Mass-Interaction</a>, Grenoble, France', blueIcon); // Based on project information
-addMarker(43.7102, 7.2620, '<a href="#dynamic-pedalboard">Dynamic PedalBoard</a>, Nice, France', blueIcon);
 addMarker(37.7749, -122.4194, '<a href="#sharc-dsp-board">SHARC DSP Board</a>, San Francisco, CA, USA', blueIcon);
 addMarker(37.4213, -122.1694, '<a href="#nuance">Nuance</a>, CCRMA, Stanford, CA, USA', blueIcon);
 addMarker(37.4213, -122.1694, '<a href="#the-plateaxe">The PlateAxe</a>, CCRMA, Stanford, CA, USA', blueIcon);
