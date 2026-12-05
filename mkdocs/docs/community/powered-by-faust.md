@@ -8,7 +8,7 @@ Faust runs in commercial hardware and software, in open-source plugins and instr
 
 <div class="pbf-chips">
 <a class="badge badge-pill badge-light" href="#hardware-and-embedded">Hardware and embedded <span class="text-muted">63</span></a>
-<a class="badge badge-pill badge-light" href="#plugins-and-effects">Plugins and effects <span class="text-muted">88</span></a>
+<a class="badge badge-pill badge-light" href="#plugins-and-effects">Plugins and effects <span class="text-muted">89</span></a>
 <a class="badge badge-pill badge-light" href="#instruments-and-synthesizers">Instruments and synthesizers <span class="text-muted">50</span></a>
 <a class="badge badge-pill badge-light" href="#applications-and-daws">Applications and DAWs <span class="text-muted">29</span></a>
 <a class="badge badge-pill badge-light" href="#web-and-webassembly">Web and WebAssembly <span class="text-muted">39</span></a>
@@ -75,6 +75,8 @@ A local development harness for building custom Schwung modules for the Ableton 
 
 ### [Ananas](https://github.com/hatchjaw/ananas-client)
 
+<div><a href="https://github.com/hatchjaw/ananas-client"><img width="45%" class="mx-auto d-block" src="img/ananas.jpg" alt="Teensy 4.1 board with audio adaptor and ribbon-cabled Ethernet jack, the networked audio client module"></a> </div>
+
 [Ananas](https://github.com/hatchjaw/ananas-client) by Tommy Rushton, author of [teensy-wfs](#teensy-wfs), is a lightweight system for time-sensitive networked audio (GPL-3.0): Teensy 4.1 boards with Ethernet and audio add-ons, synchronized to under a microsecond by the IEEE 1588 Precision Time Protocol over a wired network, and fed by an [audio server](https://github.com/hatchjaw/ananas-server) and DAW plugins. Audio processing on the boards can be written in Faust: a `faust2ananas` script compiles a Faust program to a class of the client's audio processor interface, and the distributed wave field synthesis module chains the network client with a Faust WFS program in which each board renders the sources for its own pair of loudspeakers.
 
 ### [Arduino Audio Tools](https://github.com/pschatzmann/arduino-audio-tools)
@@ -88,6 +90,8 @@ Some basic header-only C++ classes that can be used for Audio Processing provide
 <span class="badge badge-success">Commercial</span> Bela is a maker platform for creating beautifully responsive audio and interactive applications. Designed for artists, musicians, researchers and makers, Bela brings the power of ultra-low latency interactive audio and sensors to your digital projects. It can be [programmed with Faust](https://learn.bela.io/using-bela/languages/faust-experimental/).
 
 ### [Chameleon Studio](https://chameleon-studio-iota.vercel.app)
+
+<div><a href="https://chameleon-studio-iota.vercel.app"><img width="55%" class="mx-auto d-block" src="img/chameleon-studio.jpg" alt="Chameleon Studio in the browser: the Daisy Seed 3 pedal showing a Klon Centaur stage on its display with three knobs, four patches, and a signal chain of Klon Centaur, Tape Delay and Dattorro Plate Reverb"></a> </div>
 
 [Chameleon Studio](https://chameleon-studio-iota.vercel.app) by Allen Sulzen ([repository](https://github.com/allensulzen/chameleon-studio)) is a browser-based patch builder, Faust effect library and WebUSB firmware flasher for the Chameleon guitar and drum machine multi-effects pedal, built on the Electro-Smith Daisy Seed. Every effect is a mono Faust program: 269 of them, among which 31 written for the pedal, including a Klon Centaur model, and about 160 circuit simulations ported from [guitarix](https://github.com/brummer10/guitarix). A patch chains up to seven effects, three of whose parameters go to the pedal's knobs. The same Faust code is compiled in the browser with [faustwasm](https://github.com/grame-cncm/faustwasm) for the preview, read for its sliders to build the effect catalog, and compiled to C++ for libDaisy with Faust's Daisy architecture for the firmware, which the page flashes over WebUSB.
 
@@ -154,6 +158,8 @@ Processing effect is written in Faust programming language and compiled into C c
 
 ### [ESP32-S3 SuperMini Audio Kit](https://github.com/willbearfruits/esp32-s3-supermini-kit)
 
+<div><a href="https://github.com/willbearfruits/esp32-s3-supermini-kit"><img width="45%" class="mx-auto d-block" src="img/esp32-s3-supermini-audio-kit.jpg" alt="3D render of the Audio Kit S3 handheld in a translucent case, with joystick, OLED screen, rotary encoder, microphone, USB-C and line-out jack"></a> </div>
+
 [ESP32-S3 SuperMini Audio Kit](https://github.com/willbearfruits/esp32-s3-supermini-kit) (MIT) is an open-source, solderless, 3D-printable handheld built around the ESP32-S3 SuperMini, with a microphone, stereo line output, an OLED display, an encoder and a joystick, and an illustrated assembly guide. Its firmware applications include a step sequencer and sampler, a looper, and a Faust showcase that sends the microphone through seven Faust programs: Zita reverb, pitch shifter, wah, amp simulation, flanger, compressor and a pitch-following synth. The effects and the sequencer's synth voice are written in Faust and compiled to C++ classes for the chip.
 
 ### [ESP32 Wrover E/IE audio dev board](https://github.com/joelucedo/ESP32-Wrover-E_IE-audio-dev-board)
@@ -210,6 +216,8 @@ Convert Faust DSP files to KORG logue custom oscillators, using the [logue SDK](
 
 ### [MC-420](https://anentrypoint.github.io/mc-420/)
 
+<div><a href="https://anentrypoint.github.io/mc-420/"><img width="50%" class="mx-auto d-block" src="img/mc-420.jpg" alt="MC-420 performance screen with a grid of 20 loop slots (one recording), effect and engine buttons, input and output meters, tempo and CPU status"></a> </div>
+
 [MC-420](https://github.com/AnEntrypoint/mc-420) (MIT) is a right-to-repair live workstation for punch-in musicians, on a Raspberry Pi 4 running Alpine Linux and played from an APC Key 25 class grid controller: 20 loopers quantized with Ableton Link, a six-voice polyphonic pitch-lock, a modal-resonator synth, a granulator and swappable effects. Its DSP is Faust source rather than a firmware blob: the loop engine, the effects chain, the pitch-lock and the Resonode synth are `.dsp` files that a repair technician or a musician can open, change and recompile; only the granulator is C++. The user's own effect is an LV2 bundle dropped on the flash storage, which can be written in Faust too.
 
 ### metaSurface64 and metaFx
@@ -250,6 +258,8 @@ Projects around the M-VAVE FM-1 pocket FM synthesizer, whose community firmwares
 
 #### [FM1 Mix](https://github.com/RichAldana/FM1-Studio)
 
+<div><a href="https://github.com/RichAldana/FM1-Studio"><img width="45%" class="mx-auto d-block" src="img/fm1-mix.jpg" alt="FM1 Mix mixer page for the synthesizers, with channel strips for the emulated FM-1, the connected FM-1 and the master, each with three EQ knobs and a fader"></a> </div>
+
 [FM1 Mix](https://github.com/RichAldana/FM1-Studio) by [RichAldana](https://github.com/RichAldana) (GPL-3.0-only) is an Android app built around the M-VAVE FM-1 pocket FM synthesizer. It runs the FM-1 and its community firmwares in an emulator (the [fm1-emu](https://github.com/joakimeriksson/fm1-emu) core), mixes that emulated FM-1 with the USB audio of a real one plugged into the phone, and follows the real FM-1's MIDI clock. Around them it adds a mixer with EQ, a recorder and slicer, motion recording, and an XY performance pad with 26 effects. Nine of these effects (Moog filter, echo, two reverbs, phaser, flanger, overdrive, pitch shifter and a pumping compressor) are written in Faust in `native/fx/faust/` and compiled to C++, which the app's Rust audio engine calls through a small C interface.
 
 #### [KRUPP-NEURAL](https://github.com/CaptainChronosis/KRUPP-NEURAL)
@@ -259,6 +269,8 @@ Projects around the M-VAVE FM-1 pocket FM synthesizer, whose community firmwares
 [KRUPP-NEURAL](https://github.com/CaptainChronosis/KRUPP-NEURAL) by [CaptainChronosis](https://github.com/CaptainChronosis) is a neural synthesizer for the FM-1 that moves between struck, plucked and bowed timbres. Its Faust models in `lab/teacher/` generated reference sounds for training the neural engine that runs on the hardware.
 
 #### [Ripple](https://charlesvestal.github.io/fm1-ripple)
+
+<div><a href="https://charlesvestal.github.io/fm1-ripple"><img width="25%" class="mx-auto d-block" src="img/ripple.jpg" alt="Ripple euclid droplet on the FM-1 screen: three rings of dots with the hits larger, 4 in 16 kick pattern at 108 bpm"></a> </div>
 
 [Ripple](https://github.com/charlesvestal/fm1-ripple) by [Charles Vestal](https://charles.pizza) (MPL-2.0) is a firmware for the M-VAVE FM-1 synthesizer, inspired by monome's [norns](#norns). It runs droplets, instruments written in Lua, over currents, the sounds they play, written in Faust, Pure Data or C. In disk mode the FM-1 shows up as a USB drive: copying a droplet or a current onto it installs it, with nothing to reflash. The built-in currents written in Faust are a two-operator FM voice, a small feedback-delay reverb, a Karplus-Strong plucked string and a two-saw synth voice, and an emulator on the project's site runs a Faust current in the browser as it is written.
 
@@ -423,6 +435,8 @@ The internal sound is written in Faust, and is controlled directly by the signal
 
 ### [VADD: Volcano Auditory Display Device](https://github.com/TedApel/VADD)
 
+<div><a href="https://github.com/TedApel/VADD"><img width="45%" class="mx-auto d-block" src="img/vadd.jpg" alt="VADD infrasound sonification device: a clear weatherproof box with a loudspeaker and two control knobs over the Teensy electronics"></a> </div>
+
 [VADD](https://github.com/TedApel/VADD) by [Ted Apel](https://vud.org) and Jeffrey Johnson is a portable device that makes the infrasound of volcanoes audible in the field, built on a Teensy 3.6 with its audio shield, an infrasonic microphone and a small amplifier. The sonification is a Faust program compiled with `faust2teensy` into an object of the Teensy Audio Library: the microphone signal, below 20 Hz, is low-pass filtered, scaled, and used to modulate the frequency of a sine oscillator, and three band-stop filters then remove the unmodulated carrier, so that only the movements of the infrasound are heard. Two potentiometers set the carrier frequency and the modulation depth, and a third the volume. The device is described in a paper of the International Conference on Auditory Display (ICAD 2021), with a video.
 
 ### [Valve Steam Deck](https://www.steamdeck.com)
@@ -453,6 +467,8 @@ The new firmware could turn your Wingie2 into a self-contained instrument capabl
 
 ### [zoom-faust-fx](https://github.com/nealstewart/zoom-faust-fx)
 
+<div><a href="https://github.com/nealstewart/zoom-faust-fx"><img width="55%" class="mx-auto d-block" src="img/zoom-faust-fx.jpg" alt="FAUST FX pedalboard auditioner in the browser: a test synth with a TB-303 loop and a keyboard, the list of ZD2 effects, and the XA RVB reverb pedal in the signal chain"></a> </div>
+
 [zoom-faust-fx](https://github.com/nealstewart/zoom-faust-fx) by [Neal Stewart](https://github.com/nealstewart) (MIT) is a toolchain for writing custom effects for the Zoom MS-70CDR+ and compatible MultiStomp Plus pedals. It builds `.ZD2` effects from Faust sources, maps their controls to pedal parameters and includes a browser auditioner that runs the DSP in WebAssembly.
 
 ### [Zynthian platform](https://zynthian.org)
@@ -472,6 +488,8 @@ Audio effects: VST, AU, CLAP, LV2 plugins and standalone effect applications.
 <span class="badge badge-success">Commercial</span> Bring your mixes to life with 23Tape, a high-fidelity analog tape emulation designed for surgical control or wild, lo-fi destruction. Built in FAUST and powered by a deep DSP architecture, 23Tape goes beyond typical saturation plugins—offering a complete, dynamic simulation of magnetic tape behavior.
 
 ### [AFDN-reverb](https://github.com/nickgang/AFDN-reverb)
+
+<div><a href="https://github.com/nickgang/AFDN-reverb"><img width="45%" class="mx-auto d-block" src="img/afdn-reverb.jpg" alt="Block diagram of the Ambisonic feedback delay network: direct signal, early reflections with positive and negative rotations, late field on channel W, and wet/dry mix"></a> </div>
 
 (High-Order) Ambisonics Feedback Delay Network Reverb. Code is [developed in Faust](https://github.com/nickgang/AFDN-reverb/tree/master/Source/Faust) and Max.
 
@@ -543,11 +561,11 @@ XUiDesigner could now parse faust (.dsp) files and generate a full LV2 Bundle fo
 
 ### Dataforte pedal emulations
 
-[Tristan Tarrant (Dataforte)](https://github.com/tristantarrant) models classic guitar pedals component by component in Faust. Each pedal is released under GPL-2.0-or-later as LV2, VST3 and CLAP plugins and a standalone JACK app, several of them with a MOD Devices modgui, and its signal path is written in Faust.
+[Tristan Tarrant](https://github.com/tristantarrant) ([Dataforte](https://github.com/dataforte-audio)) models classic guitar pedals component by component in Faust. Each pedal is released under GPL-2.0-or-later as LV2, VST3 and CLAP plugins and a standalone JACK app, several of them with a MOD Devices modgui, and its signal path is written in Faust.
 
 #### [BluesFuse Preamp](https://github.com/dataforte-audio/bluesfuse-preamp)
 
-<div><a href="https://github.com/dataforte-audio/bluesfuse-preamp"><img width="30%" class="mx-auto d-block" src="img/bluesfuse-preamp.jpg" alt="BluesFuse Preamp plugin with gain, tone, model and compression controls"></a> </div>
+<div><a href="https://github.com/dataforte-audio/bluesfuse-preamp"><img width="25%" class="mx-auto d-block" src="img/bluesfuse-preamp.jpg" alt="BluesFuse Preamp plugin with gain, tone, model and compression controls"></a> </div>
 
 [BluesFuse Preamp](https://github.com/dataforte-audio/bluesfuse-preamp) emulates five variants of the Xotic BB Preamp overdrive. The Faust program `bluesfuse.dsp` implements the overdrive and tone shaping for the guitar and bass variants.
 
@@ -565,15 +583,15 @@ XUiDesigner could now parse faust (.dsp) files and generate a full LV2 Bundle fo
 
 #### [Coral Ensemble](https://github.com/dataforte-audio/coral-ensemble)
 
-<div><a href="https://github.com/dataforte-audio/coral-ensemble"><img width="35%" class="mx-auto d-block" src="img/coral-ensemble.jpg" alt="Coral Ensemble chorus plugin with rate, depth, mix and model controls"></a> </div>
+<div><a href="https://github.com/dataforte-audio/coral-ensemble"><img width="30%" class="mx-auto d-block" src="img/coral-ensemble.jpg" alt="Coral Ensemble pedal face drawn as a dawn coral reef with fish and shells, RATE and DEPTH knobs, MIX, MODE and STEREO knobs, a guitar/bass MODEL switch and a footswitch"></a> </div>
 
-[Coral Ensemble](https://github.com/dataforte-audio/coral-ensemble) emulates the BOSS CE-2 and CE-2B chorus pedals. Its Faust DSP, `coralensemble.dsp`, models the modulated bucket-brigade delay, the filters around it and the dry/wet mix.
+[Coral Ensemble](https://github.com/dataforte-audio/coral-ensemble) emulates the BOSS CE-2 chorus, with the component set of the CE-2B bass version as a model, the Standard, CE-1 Chorus and CE-1 Vibrato modes of the CE-2W, and a stereo output with the output schemes of the CE-2W, CE-1, CE-3 and DC-2. Its Faust program `src/coralensemble.dsp` models the bucket-brigade delay swept by a triangle LFO, the pre- and de-emphasis shelving and the Sallen-Key anti-aliasing filters around it, and the dry/wet mix.
 
 #### [Eclectic Mistress](https://github.com/dataforte-audio/eclectic-mistress)
 
-<div><a href="https://github.com/dataforte-audio/eclectic-mistress"><img width="35%" class="mx-auto d-block" src="img/eclectic-mistress.jpg" alt="Eclectic Mistress plugin with rate, range, color and filter matrix controls"></a> </div>
+<div><a href="https://github.com/dataforte-audio/eclectic-mistress"><img width="35%" class="mx-auto d-block" src="img/eclectic-mistress.jpg" alt="Eclectic Mistress pedal face with RATE, RANGE, COLOR and VOLUME knobs, a MONO/SPLIT/WIDE switch, a FLANGE/FILTER MATRIX switch, a MODEL selector, a MIX knob and a footswitch"></a> </div>
 
-[Eclectic Mistress](https://github.com/dataforte-audio/eclectic-mistress) emulates the Electro-Harmonix Electric Mistress flanger. Its Faust program `eclecticmistress.dsp` implements the modulated bucket-brigade delay, feedback and filter matrix mode.
+[Eclectic Mistress](https://github.com/dataforte-audio/eclectic-mistress) emulates the Electro-Harmonix Electric Mistress flanger family, mono in and stereo out: four analog versions (the 1976 18 V pedal, the 1979 mains-powered Deluxe, the 1981 9 V V6 and the 1999 reissue) and a modern mode that adds a chorus tap. Its Faust program `src/eclecticmistress.dsp` implements the bucket-brigade delay swept by the LFO, the feedback through the COLOR pot that gives the resonant flanging, and the filter matrix mode, with the delay ranges, LFO rates and feedback of each version.
 
 #### [Ferric](https://github.com/dataforte-audio/ferric)
 
@@ -589,7 +607,7 @@ XUiDesigner could now parse faust (.dsp) files and generate a full LV2 Bundle fo
 
 #### [Highness](https://github.com/dataforte-audio/highness)
 
-<div><a href="https://github.com/dataforte-audio/highness"><img width="30%" class="mx-auto d-block" src="img/highness.jpg" alt="Highness blue pedal face with LEVEL and GUITAR knobs and a bypass switch"></a> </div>
+<div><a href="https://github.com/dataforte-audio/highness"><img width="30%" class="mx-auto d-block" src="img/highness.jpg" alt="Highness pedal face with a crowned snowy peak under the northern lights, LEVEL and GUITAR knobs and a bypass switch"></a> </div>
 
 [Highness](https://github.com/dataforte-audio/highness) emulates the KAT TB Plush, a recreation of the 1980s Brian May treble booster, with a modgui. Its single BC239 transistor stage is solved per sample as a nonlinear circuit in the Faust program `src/highness.dsp`, with a fixed 20-iteration Newton loop on the transistor's node voltages, so that it compresses and clips asymmetrically when the guitar pushes it. A GUITAR control models the low input impedance that the booster presents to the pickups.
 
@@ -598,6 +616,12 @@ XUiDesigner could now parse faust (.dsp) files and generate a full LV2 Bundle fo
 <div><a href="https://github.com/dataforte-audio/iron-lung"><img width="30%" class="mx-auto d-block" src="img/iron-lung.png" alt="Iron Lung pedal interface with LEVEL, TONE, ATTACK and SUSTAIN knobs and a 1986/later VCA switch"></a> </div>
 
 [Iron Lung](https://github.com/dataforte-audio/iron-lung) emulates the 1986 BOSS CS-3 Compression Sustainer, the first version with the NEC uPC1252H2 (dbx 1252) VCA. It models the circuit stage by stage from the service schematic: the input buffer, the current-mode VCA and its 8.8 kHz I/V pole, the active tone stage, the class-A output buffer, and the full-wave transistor rectifier of the feedback sidechain, whose 339 Hz highpass makes bass compress less than treble. A switch selects the original VCA or the later production part. The DSP is written in Faust in `src/ironlung.dsp` and built with [DPF](https://github.com/DISTRHO/DPF), with a scalable GUI and a MOD Devices modgui drawn from the same artwork.
+
+#### [Lip Service](https://github.com/dataforte-audio/lip-service)
+
+<div><a href="https://github.com/dataforte-audio/lip-service"><img width="25%" class="mx-auto d-block" src="img/lip-service.jpg" alt="Lip Service talkbox pedal face with red lips around a VOWEL knob marked A, E, I, O, U, a talkbox tube, a VOC/REV/VOW mode switch, SPEED, SHIFT, SIBILANCE, MIX and LEVEL knobs and a footswitch"></a> </div>
+
+[Lip Service](https://github.com/dataforte-audio/lip-service) is a talkbox from two inputs, with a modgui: the guitar is the carrier and a microphone on the voice supplies the mouth. Instead of a formant filter swept by an LFO, it estimates the mouth's transfer function from the microphone, normalized so that its shape does not depend on loudness, and applies it to a 16-band filter bank on the guitar, with a sibilance path that adds high-passed noise for consonants and a closed-mouth low-pass when the microphone is silent. A REVERSE mode gives the classic robot voice, and a VOWEL mode morphs a cascade of four formant resonators through A, E, I, O, U from a knob or MIDI. The whole signal path is the Faust program `src/lipservice.dsp`.
 
 #### [PaulsShoe](https://github.com/dataforte-audio/paulsshoe)
 
@@ -699,6 +723,8 @@ It's a basic multi effects processor which follows a node based approach. Compon
 An audio plug-in for guitar effects whose sound processing engine is written in Faust.
 
 ### [GULA Plugins](https://github.com/steveb/gula-plugins)
+
+<div><a href="https://github.com/steveb/gula-plugins"><img width="25%" class="mx-auto d-block" src="img/gula-plugins.jpg" alt="MOD Devices pedal interface of the GULA Sweabed plugin with Freq A, Gain A, Freq B, Gain B and AB Sweep knobs and a footswitch"></a> </div>
 
 A collection of guitar effect LV2 plugins ([The Vibey](https://github.com/steveb/gula-plugins#the-vibey), [The Splits](https://github.com/steveb/gula-plugins#the-splits), [The Fades](https://github.com/steveb/gula-plugins#the-fades), [SSaP Tone](https://github.com/steveb/gula-plugins#ssap-tone), [Sweabed](https://github.com/steveb/gula-plugins#sweabed), [Pequed](https://github.com/steveb/gula-plugins#pequed), [Peak audio to CV](https://github.com/steveb/gula-plugins#peak-audio-to-cv), [LFO CV](https://github.com/steveb/gula-plugins#lfo-cv)) with [MOD Devices](https://www.moddevices.com) user interfaces.
 
@@ -1078,9 +1104,13 @@ A lookahead compressor/limiter that's soft as a lamb, written in Faust and Rust.
 
 #### [LazyLimiter](https://magnetophon.github.io/LazyLimiter/)
 
+<div><a href="https://magnetophon.github.io/LazyLimiter/"><img width="45%" class="mx-auto d-block" src="img/lazylimiter.jpg" alt="Plot of the LazyLimiter attack curve, gain from 0 to 1 rising steeply near the end for an attack percentage of 50"></a> </div>
+
 [LazyLimiter](https://github.com/magnetophon/LazyLimiter) (GPL-2.0) is a clean yet fast lookahead brick-wall limiter written in Faust. It starts fading down before each peak, with a fade between linear and strongly exponential, does not fade up if it must soon go down again, and has an elaborate automatic release that sets a musical trade-off between clean and loud, so that sine waves have no distortion even in the low bass. The price is heavy CPU use and 186 ms of latency by default.
 
 #### [VoiceOfFaust](https://magnetophon.github.io/VoiceOfFaust)
+
+<div><a href="https://magnetophon.github.io/VoiceOfFaust"><img width="50%" class="mx-auto d-block" src="img/voiceoffaust.jpg" alt="VoiceOfFaust window with the analyzer, FMvocoder synth parameters, input compression, multiband de-esser and routing knobs"></a> </div>
 
 [VoiceOfFaust](https://github.com/magnetophon/VoiceOfFaust) (AGPL-3.0) turns any monophonic sound into a synthesizer, preserving the pitch and spectral dynamics of the input; its author mostly uses it to turn a voice into a singing robot. Driven by an external pitch tracker, it offers seven synthesizer and two effect algorithms written in Faust: a channel vocoder with a super-saw that crossfades to a super-pulse and an elaborate feedback and distortion matrix around its filters, and vocoders built on oscillators with controllable formants, CZ resonant, PAF, FM and FOF, ported from Pure Data patches by Mike Moser-Booth and Miller Puckette and from code by Chris Chafe and Michael Jørgen Olsen, with a compressor/expander after Katja Vetter.
 
@@ -1562,9 +1592,13 @@ Acidwerk is an open source generative acid techno generator that lives in the we
 
 ### [Arcturus](https://arcturus.lef.fyi/)
 
+<div><a href="https://arcturus.lef.fyi/"><img width="55%" class="mx-auto d-block" src="img/arcturus.jpg" alt="Arcturus synthesizer in the browser with a wavetable display, oscillator knobs for wave, octave, tune, pulse width and sync, and page and preset buttons"></a> </div>
+
 [Arcturus](https://arcturus.lef.fyi/) by [Lef Filippakis](https://github.com/Lef-F) (MIT, [source](https://github.com/Lef-F/arcturus)) is a virtual analog synthesizer in the browser designed around Arturia hardware: the 16 encoders of a BeatStep set the synthesis parameters and its 16 pads select modules and programs, while a KeyStep or any MIDI keyboard plays the notes. It can also be played with the computer keyboard and the mouse alone. Inspired by the Prophet-5, Juno-106, JP-8000, Oberheim SEM and Buchla 208, its synthesizer and its effects are two Faust programs, compiled to WebAssembly and run in an AudioWorklet with 8-voice polyphony, with Web MIDI for the hardware and a soft takeover when programs are switched.
 
 ### [Constellation](https://ndray904.github.io/Constellation/)
+
+<div><a href="https://ndray904.github.io/Constellation/"><img width="55%" class="mx-auto d-block" src="img/constellation.jpg" alt="Constellation in the browser: the MASTER panel with volume, filter model and presets, above the PULSAR ribbon synth with VCO, LFO, VCF, envelope and chorus sections"></a> </div>
 
 [Constellation](https://ndray904.github.io/Constellation/) by [ndray904](https://github.com/ndray904) (MIT, [source](https://github.com/ndray904/Constellation)) is a page of three browser synthesizers modelled from the schematics that KORG published for its monotron ribbon synths: Pulsar from the monotron, Binary from the monotron DUO and Singularity from the monotron DELAY, which can be patched into one another, plus Nebula, a unit of fourteen Airwindows reverbs compiled from their C++. Each synthesizer is one Faust file, with a shared library for the circuits the schematics have in common, and every constant cites its schematic part or is marked as an estimate. The filter is the Korg 35 of `ve.korg35LPF` with a diode limiter in its resonance loop, and Moog ladder, Moog half ladder, Oberheim SEM and diode ladder filters can be chosen instead: the build compiles each synth once per filter with `faust2wasm-ts`, and the AudioWorklet crossfades between them. Offline tests check the tuning, the ribbon range, the echo times and self-oscillation.
 
@@ -1705,6 +1739,8 @@ React Web Audio Guitar Studio is an online real-time Web Audio based all-in-one 
 
 ### [Stellate](https://stellate.app)
 
+<div><a href="https://stellate.app"><img width="55%" class="mx-auto d-block" src="img/stellate.jpg" alt="Stellate in the browser: a globe centered on Rome for Gregorian chant in 600, above a list of genres with their date and city, and a transport bar"></a> </div>
+
 [Stellate](https://stellate.app) by [Aboard](https://github.com/aboard-io) ([source](https://github.com/aboard-io/stellate)) is a generative music instrument in the browser: 274 genres are points in a deterministic vector space, drawn as a star map, and a path drawn across the map plays the music of wherever it is, rendered live. The synthesis models of its engine, first written in Csound, were ported to Faust: the repository holds 96 `.dsp` files, for the drums, the basses, the other voices and the per-voice effects, precompiled to WebAssembly modules and checked voice by voice against the Csound engine.
 
 ### [Striso Studio](https://github.com/markmarijnissen/strisostudio)
@@ -1752,6 +1788,8 @@ Browser homages to the samplers and editors of the 90s by [theGuen](https://gith
 [unimcom](https://unimcom.materialize.fun) is an experimental, motion-modulated Faust DSP control surface: a buildless static PWA that turns an ambient Faust/WebAssembly DSP into a dense, tactile control surface for shaping drone states through presets, device-motion modulation, and shareable preset transfer codes. It exposes a 61-parameter control grid generated directly from the DSP's UI descriptor, with a monochrome, CRT/HUD-inspired interface.
 
 ### [Vici](https://dj.woundup.org/)
+
+<div><a href="https://dj.woundup.org/"><img width="55%" class="mx-auto d-block" src="img/vici.jpg" alt="Vici DJ app in the browser: two decks with hot cue pads, loops, sampler and smart effects, a mixer with gain, EQ and filter knobs, and a crossfader"></a> </div>
 
 [Vici](https://dj.woundup.org/) by [Ryan N](https://github.com/ryanncode) (AGPL-3.0, [source](https://github.com/ryanncode/vici)) is a dual-deck DJ auto-mixing application in the browser. It reads local music folders without uploading them, organizes playlists, and crossfades by itself from one track to the next when a track reaches its outro marker. Each deck has a 3-band EQ, a DJ filter, an FX unit (tape echo, FDN reverb, phaser, beat roll and dub siren), a pitch fader and tempo sync. The two decks are AudioWorklet nodes routed into a master DSP graph written in Faust and run with `@grame/faustwasm`.
 
@@ -1821,6 +1859,8 @@ The faustgen2~ object is a Faust external for Pd a.k.a. [Pure Data](http://msp.u
 This package provides a [Pd](http://puredata.info) abstraction mcp.pd (along with some helper abstractions and externals) which lets you control your [Faust](http://faust.grame.fr) instruments and effects more conveniently with control surfaces utilizing the Mackie Control Protocol (MCP).
 
 #### [pd-remote](https://github.com/agraef/pd-remote)
+
+<div><a href="https://github.com/agraef/pd-remote"><img width="45%" class="mx-auto d-block" src="img/pd-remote.jpg" alt="Pd patch window with a waveform array, a luatab object and the pd-remote abstraction used for live-coding remote control"></a> </div>
 
 This is a simplified and unified version of the Pd remote control helpers that I've been distributing with various Pd externals such as [pd-faust](https://github.com/agraef/pure-lang/tree/master/pd-faust) and [pd-lua](https://github.com/agraef/pd-lua) over the years. The present implementation will work with any of these and replaces the more specialized versions. It takes the form of a Pd abstraction pd-remote.pd and an accompanying pd-remote.el elisp file for Emacs.
 
@@ -1892,9 +1932,9 @@ Explore the dynamic integration of the Faust audio library within Cables in this
 
 This SuperCollider package makes it possible to create SuperCollider packages (Quarks) containing plugins written in Faust code. With this, you can distribute plugins written in Faust and make it easy for others to install, compile or uninstall them. It also contains some simple interfaces for the `faust` and `faust2sc.py` commands used behind the scenes.
 
-### [FaustScript](https://roomi-fields.github.io/faustscript/)
+### [FaustScript](https://roomi-fields.com/projects/faustscript/)
 
-[FaustScript](https://github.com/roomi-fields/faustscript) by [roomi-fields](https://www.roomi-fields.com) (MIT) is a live-coding language on top of Faust. In Faust a name is a macro, so no expression can point at an instance that is already running; FaustScript adds the two things live performance needs: naming one instance, and acting on it while it plays. `let lpf1 fi.lowpass(fc=800)` places one filter, which can then be rewired, bypassed, replaced with its memory kept, or removed. A FaustScript program computes nothing itself: it is translated into Faust, with sliders and their real bounds taken from the declarations of the Faust libraries, and Faust compiles it.
+FaustScript by [roomi-fields](https://www.roomi-fields.com) (MIT) is an experimental live-coding language on top of Faust. In Faust a name is a macro, so no expression can point at an instance that is already running; FaustScript adds the two things live performance needs: naming one instance, and acting on it while it plays. `let lpf1 fi.lowpass(fc=800)` places one filter, which can then be rewired, bypassed, replaced with its memory kept, or removed. A FaustScript program computes nothing itself: it is translated into Faust, with sliders and their real bounds taken from a catalogue of 1,172 modules of the Faust libraries, and Faust compiles it; recompiling one module takes about 35 ms with libfaust in WebAssembly.
 
 ### [Field 4](https://openendedgroup.com/field4)
 
@@ -2024,6 +2064,8 @@ A couple of YouTube videos [1](https://www.youtube.com/watch?v=1bIXcOFw4t0) and 
 
 ### [Oroboro Modular](https://www.oroboro.space)
 
+<div><a href="https://www.oroboro.space"><img width="55%" class="mx-auto d-block" src="img/oroboro-modular.jpg" alt="Oroboro Modular patch with clock, wavetable, LFO, ADSR, VCA, delay and plate reverb modules connected by cables, above an on-screen keyboard"></a> </div>
+
 [Oroboro Modular](https://www.oroboro.space) is a modular synthesizer plugin whose modules can be written in Faust. With its [SDK](https://github.com/OroboroModular/OroboroModularSDK) (MIT), a Faust module is a single `.dsp` file that the plugin compiles on the fly, or a compiled module built from a Faust file with `oromod faust build`; compiled modules can also come from Rust, C or VCV Rack 2 plugins. Among [Oroboro's own modules](https://github.com/OroboroModular/OroboroModularModules), the ping-pong delay is written in Faust.
 
 ### [ossia score](https://ossia.io)
@@ -2084,6 +2126,8 @@ Faust written DSP [can be used](https://sardine.raphaelforment.fr/configuration/
 
 ### [SC-HOA](https://github.com/florian-grond/SC-HOA)
 
+<div><a href="https://github.com/florian-grond/SC-HOA"><img width="55%" class="mx-auto d-block" src="img/sc-hoa.jpg" alt="Pyramid of the 36 spherical harmonics up to order 5 handled by SC-HOA, numbered 0 to 35"></a> </div>
+
 [SC-HOA](https://github.com/florian-grond/SC-HOA) by [Florian Grond](http://www.grond.at) (GPL-3.0) is a library of classes to encode, transform and decode higher-order Ambisonics in [SuperCollider](https://supercollider.github.io), up to order 5. It is built on the HOAUGens of [sc3-plugins](#supercollider-sc3-plugins), compiled from the Faust code of Pierre Lecomte's [ambitools](https://github.com/sekisushai/ambitools); its frontend classes select the right low-level UGen for the chosen order. It was developed at CIRMMT and includes soundfield recordings made with an Eigenmike.
 
 ### [SHCdyna](https://www.lisilog.com/en/shcdyna-en/)
@@ -2102,6 +2146,8 @@ Snd-RT is the realtime extension for the sound editor SND and consists of two pa
 - the RT Compiler - A compiler for a scheme-like programming language to generate realtime-safe code understood by the RT Engine.
 
 ### [Sonular](https://sonular.app)
+
+<div><a href="https://sonular.app"><img width="55%" class="mx-auto d-block" src="img/sonular.jpg" alt="Sonular in the browser with the Welcome! patch: sequencers, oscillators, VCAs, envelope, mixer, delay and reverb modules joined by cables, module browser on the left"></a> </div>
 
 [Sonular](https://sonular.app) by [BenDS1984](https://github.com/BenDS1984) (GPL-3.0, [source](https://github.com/BenDS1984/sonular)) is a modular DAW that runs in the browser, online and, once installed as a Progressive Web App, offline: modules are patched together with cables, and arranging the result on a timeline is planned. The interface is written in Svelte and TypeScript, and the DSP in Faust, compiled to WebAssembly at build time and hosted by a single engine in an AudioWorklet, where modules that are not heard are not computed. The project is in early development: it has its first modules, and notes on writing a module in Faust. The same author's [Project X](https://github.com/BenDS1984/ProjectX) (GPL-3.0) is an Android synthesizer for tablets, also early, with two wavetable oscillators: its sound engine is a Faust program, `voice.dsp`, with audio output through Oboe and an interface in Jetpack Compose.
 
@@ -2133,6 +2179,8 @@ Teasynth is a tool to make music with code in Javascript, [Faust](https://faust.
 TR8CK is an experimental DAW/tracker with Faust live coding via [faust2webaudio](https://github.com/grame-cncm/faust2webaudio) and UI powered by [SolidJS](https://www.solidjs.com).
 
 ### [VCV Prototype](https://github.com/VCVRack/VCV-Prototype)
+
+<div><a href="https://github.com/VCVRack/VCV-Prototype"><img width="25%" class="mx-auto d-block" src="img/vcv-prototype.jpg" alt="VCV Prototype module panel running rainbow.dsp with Faust, with six lights, knobs, switches, inputs and outputs"></a> </div>
 
 [VCV Prototype](https://github.com/VCVRack/VCV-Prototype) is the official scripting module of [VCV Rack](https://vcvrack.com): a panel with six inputs, outputs, knobs, lights and switches whose behavior is given by a script in JavaScript, Lua, Vult, Pure Data, SuperCollider or Faust. The Faust engine, contributed by GRAME, embeds libfaust with its interpreter backend: a `.dsp` file loaded in the module and edited in an external editor is recompiled each time it is saved. Metadata such as `[knob:N]`, `[switch:N]` or `[light_red:N]` connect the program's sliders, buttons and bargraphs to the panel, and a `rack.lib` library helps convert control voltages.
 
@@ -2196,6 +2244,8 @@ Faust in the [Godot](https://godotengine.org) game engine.
 
 #### [Faust2Godot](https://github.com/grame-cncm/Faust2Godot)
 
+<div><a href="https://github.com/grame-cncm/Faust2Godot"><img width="30%" class="mx-auto d-block" src="img/faust2godot.jpg" alt="Godot inspector of an AudioStreamPlayer3D whose stream is a Faust DSP, with Frequency, Gate and Volume controls"></a> </div>
+
 `faust2godot` is a command-line tool, distributed with Faust under `tools/faust2appls`, that converts a `.dsp` file into a ready-to-use Godot project: a statically compiled counterpart to [FaustGodot](#faustgodot) above, trading in-editor live editing for compiled performance. It supports polyphonic instruments (`-nvoices`) wired to MIDI, and effect chains (`-effect`) driven by MIDI or OSC, on Linux, macOS and Windows.
 
 #### [FaustGodot](https://github.com/grame-cncm/FaustGodot)
@@ -2203,6 +2253,8 @@ Faust in the [Godot](https://godotengine.org) game engine.
 A GDExtension that adds Faust as a live script type inside the Godot editor: DSP scripts are written and edited directly in Godot's script editor, with syntax highlighting, and JIT-compiled through Faust's LLVM backend. A Faust script can back an `AudioStreamPlayer` (as an `AudioStreamFaust` generator) or an `AudioEffect` (as an `AudioEffectFaust`), with parameters editable live from the editor or from other scripts, and MIDI support through a dedicated `MidiHandlerFaust` node. It targets real-time audio inside a game, not gameplay logic. See also [Faust2Godot](#faust2godot) below, its ahead-of-time-compiled counterpart.
 
 ### [Kiln](https://github.com/ALH477/kiln)
+
+<div><a href="https://github.com/ALH477/kiln"><img width="35%" class="mx-auto d-block" src="img/kiln.jpg" alt="Kiln engine test scene on the Nintendo 64: two lit red and green cubes with fog and a HUD panel reading lights 2, fog on"></a> </div>
 
 [Kiln](https://github.com/ALH477/kiln) by [Asher](https://demod.ltd) (MIT) is a Nix build system for Nintendo 64, Analogue 3D and ModRetro M64 software, with a pinned MIPS cross toolchain, libdragon and the Ares emulator. Its Faust bridge compiles a `.dsp` into a live voice for the console's VR4300 processor, mixed with the RSP mixer, or renders it offline into a VADPCM instrument. Its checks enforce the console's limits at build time: they fail when a Faust voice calls a libm function such as `tanhf` or `powf`, pointing to `ba.tabulate`, when a double-precision instruction reaches the ROM, or when a baked instrument is silent or clips.
 
@@ -2250,6 +2302,8 @@ AudioKit allows developers to quickly add professional audio functionality to iO
 
 ### [bitDSP](https://github.com/rottingsounds/bitDSP-faust)
 
+<div><a href="https://github.com/rottingsounds/bitDSP-faust"><img width="60%" class="mx-auto d-block" src="img/bitdsp.jpg" alt="Hand-drawn bitDSP diagram unfolding a recursive one-bit function over time into a chain of blocks processing three bits in parallel"></a> </div>
+
 [bitDSP](https://github.com/rottingsounds/bitDSP-faust) by Till Bovermann and [Dario Sanfilippo](https://www.dariosanfilippo.com) for the [rottingsounds](http://rottingsounds.org) project (MIT) is a set of Faust library functions to explore the artistic possibilities of bit-based algorithms. It handles 1-bit streams as integers, as bit buses or packed in 32-bit integers, and implements bit operations, delta-sigma modulation and more experimental approaches such as cellular automata, recursive Boolean networks and linear feedback shift registers. The paper _Creative use of bit-stream DSP in Faust_ was presented at the [IFC 2020](https://ifc20.sciencesconf.org/332745/20_BOVERMANN_SANFILIPPO_P_2.pdf).
 
 ### [CDP-wasm-suite](https://github.com/cdp-wasm-suite)
@@ -2286,6 +2340,8 @@ Using it, a list of project written with Faust developed by [Christopher Arndt](
 [faust2rnaa](https://github.com/tamlyn/faust2rnaa) by [Tamlyn Rhodes](http://tamlyn.org) compiles Faust `.dsp` files into a complete custom node package for [react-native-audio-api](https://github.com/software-mansion/react-native-audio-api), Software Mansion's audio library for React Native, with Expo CNG support. One file gives a package with one node, a directory or a list of files gives one package with several nodes, and the tool is tested in CI against the current version of the library.
 
 ### [faust2smartphone](https://github.com/RuolunWeng/faust2smartphone)
+
+<div><a href="https://github.com/RuolunWeng/faust2smartphone"><img width="50%" class="mx-auto d-block" src="img/faust2smartphone.jpg" alt="Hand playing an SHC smartphone instrument interface with A to F scene tabs and a green touch pad"></a> </div>
 
 faust2smartphone is a tool that generates complete iOS and Android mobile audio applications from Faust programs, bridging DSP design and interactive app development. It compiles Faust code into a C++ DSP engine, wraps it in a portable API, and produces edit-ready native projects for Xcode or Android Studio. Its architecture integrates real-time audio, UI control (MIDI/OSC), and smartphone sensors, with a notable “motion mode” enabling gesture-to-sound mapping directly in Faust. It allows rapid prototyping of fully customizable, sensor-aware mobile instruments and applications.
 
@@ -2618,6 +2674,8 @@ This project is a proof of concept : porting Max patches to Faust is not only po
 
 ### [Internet of Sounds 2026 performance](https://github.com/petersalomonsen/internet-of-sounds-2026-performance)
 
+<div><a href="https://github.com/petersalomonsen/internet-of-sounds-2026-performance"><img width="55%" class="mx-auto d-block" src="img/internet-of-sounds-2026.jpg" alt="Peter Salomonsen on stage at IS2 2026 beside a large screen showing the WebAssembly Music editor with code, a 3D keyboard and the agent chat panel"></a> </div>
+
 A piece by [Peter Salomonsen](https://github.com/petersalomonsen), composed on stage at the Internet of Sounds 2026 conference in Cannes with [WebAssembly Music](#webassembly-music), where the notes, the arrangement and the instruments are all code that compiles to WebAssembly in the page ([video](https://youtu.be/KmjlzGetLDo)). It started from an empty part at 90 BPM: takes played on a MIDI keyboard, and prompts to the studio agent of the browser DAW, which built the structure around them. Two more prompts after the show arranged the sections into a song of 74 bars. The piece received the Best Music Award of the 2026 IEEE International Workshop on the Musical Metaverse. Its instruments are written in Faust: physical models of waveguide strings, piano, flute, choir, brass and drums, first written in AssemblyScript and ported to Faust for this piece, each port compared sample by sample with its original.
 
 ### [Loomsong](https://github.com/hagopjay/x3d.music)
@@ -2629,6 +2687,8 @@ A piece by [Peter Salomonsen](https://github.com/petersalomonsen), composed on s
 Works of live electronics written or ported in Faust by Luca Spanedda and Dario Sanfilippo: complex adaptive systems, feedback and emergent behavior in the room.
 
 #### [Audible Ecosystemics n.2](https://github.com/LucaSpanedda/Audible-Ecosystemics-2)
+
+<div><a href="https://github.com/LucaSpanedda/Audible-Ecosystemics-2"><img width="55%" class="mx-auto d-block" src="img/audible-ecosystemics-2.jpg" alt="Signal-flow diagram of the Resample section of Audible Ecosystemics n.2: two microphone inputs, a looped memory buffer, sample readers, filters and delays feeding seven output signals"></a> </div>
 
 [Audible Ecosystemics n.2](https://github.com/LucaSpanedda/Audible-Ecosystemics-2) (Feedback Study, 2003) is a work of live electronics by Agostino Di Scipio, first realised in Kyma, ported to Faust by [Dario Sanfilippo](https://www.dariosanfilippo.com) and [Luca Spanedda](https://lucaspanedda.github.io/), the author of [RITI](#riti-room-is-the-instrument), on the composer's instructions (MIT for the code of the porting; the composition remains Di Scipio's). Four microphones listen to the room, and the system derives from their signals the control signals that drive its granulators, samplers and feedback paths, through five signal flows written as Faust functions with integrators, local-maximum detectors, feedback delays and Butterworth filters, and sends the result to six outputs. A library documents where the Faust code follows or departs from the Kyma original. This reference version includes corrections made with the composer in May 2025; it was played in L'Aquila and at EMS 2025 in Paris, and the porting is discussed in a paper of that conference. The score is available from the composer.
 
@@ -2659,6 +2719,8 @@ RITI: Room Is The Instrument by [Luca Spanedda](https://conservatoriosantacecili
 Reflex-in is a sound installation that uses brain-wave streams to create music composition within the Web environment in real time. The work incorporates various state-of-the-art Web technologies, including Web Audio, WebSocket, WebAssembly, and WebGL. The music generated from the algorithm - mapping brain wave signal to musical events - aims to produce a form of furniture music that is relaxing and meditative, possibly therapeutic. The synthesizer part is created from Faust DSP and the installation can be [tested here](https://fr0stbyter.github.io/jspatcher/dist/?projectZip=https://static.shren.site/reflex-in/project.zip&file=main.jspat&runtime=1).
 
 ### [Sentinelle](https://framagit.org/jeromeabel/sentinelle)
+
+<div><a href="https://framagit.org/jeromeabel/sentinelle"><img width="50%" class="mx-auto d-block" src="img/sentinelle.jpg" alt="Sentinelle installation in a bare concrete room: a robotic head on a tall black tripod projecting red laser lines across the ceiling and walls"></a> </div>
 
 [Sentinelle](https://jeromeabel.net/workshop/sentinelle/) is a sound and robotic art installation made by [Jérôme Abel](https://jeromeabel.net/). A robot-probe is placed in a dark place, a cellar. It scans its surroundings with two lasers. The reliefs of the old walls, their imperfections, mold, appear thanks to the perfectly straight lines of the lasers. Its movements are synchronized with a sound program. From these very simple visual and sound choreographies are born an imaginary on its functioning and the origin of its presence. The spectator observes in a mirror a robot which observes and testifies. Does it communicate with other systems? Does it send information? Its energy is precious, like a heartbeat or a breath, it works in a segmented way with periods of silence. Likewise, his movements are slow and relentless.
 
@@ -2721,6 +2783,8 @@ The project, developed by Matteo Olivo, was presented at [SMC 2022](https://smc2
 
 ### [ADAC](https://adac.readthedocs.io)
 
+<div><a href="https://adac.readthedocs.io"><img width="60%" class="mx-auto d-block" src="img/adac.jpg" alt="ADAC pipeline diagram: a differentiable PyTorch/FLAMO model is exported to a JSON intermediate representation, then to a Faust .dsp file targeting plugins, web, embedded and FPGA"></a> </div>
+
 [ADAC](https://github.com/cucuwritescode/adac) (Automatic Differentiable Audio Compilation, MIT, [paper](https://arxiv.org/abs/2606.21277)) by Facundo Franchino compiles audio processors designed and trained in differentiable frameworks such as [FLAMO](https://github.com/gdalsanto/flamo) into Faust code. It walks the model graph, extracts the delays, gains, matrices and filters into a JSON intermediate representation, and generates a Faust program, from which the Faust tools build plugins, web, embedded or FPGA versions. It can also republish the model to a running Faust plugin during training, so that the optimization can be heard as it runs, add macro controls such as RT60, dry/wet and pre-delay without touching the trained parameters, and compute a stability certificate for every feedback loop before export.
 
 ### [Ambisonics in KMH studios and Lilla salen](https://github.com/friskgit/kmh_ls)
@@ -2728,6 +2792,8 @@ The project, developed by Matteo Olivo, was presented at [SMC 2022](https://smc2
 The general idea behind using ambisonics for diffusing sounds in a space is to, in the first stage, encode an audio signal to a representation of a sound field - a B-format signal. This B-format signal is independent of whatever speaker array the signal will later be diffused on. In the second stage the B-format signal is decoded to the layout of a particular speaker array. In between these two stages a number of transformations may be applied, but the sound source specification may conveniently be specified in the encoder. The decoders are written in Faust.
 
 ### [A Technical Framework for Musical Biofeedback in Stroke Rehabilitation](https://arxiv.org/abs/2012.00323)
+
+<div><a href="https://arxiv.org/abs/2012.00323"><img width="55%" class="mx-auto d-block" src="img/stroke-biofeedback.jpg" alt="System schematic of the biofeedback framework: a person wearing wireless sensors on trunk and foot, whose data drive sensor processing, feedback strategy and music generation blocks that output sound"></a> </div>
 
 We here present work a generalized low-level technical framework aimed to provide musical biofeedback in post-stroke balance and gait rehabilitation, built by an iterative user-centered process. The framework comprises wireless wearable inertial sensors and a software interface developed using inexpensive and open-source tools. The interface enables layered and adjustable music synthesis, real-time control over biofeedback parameters in several training modes, and extensive supplementary functionality. JUCE and [FAUST](https://github.com/prithviKantanAAU) are used to create a versatile architecture for layered, yet computationally efficient real-time music synthesis.
 
@@ -2775,6 +2841,8 @@ The BVI was created for two major purposes: on the one hand, to find musical str
 
 ### [Cantor Digitalis](https://github.com/ChorusDigitalis/CantorDigitalis-faust)
 
+<div><a href="https://github.com/ChorusDigitalis/CantorDigitalis-faust"><img width="50%" class="mx-auto d-block" src="img/cantor-digitalis.jpg" alt="Bimanual control of Cantor Digitalis on a graphic tablet: one hand selects the vowel in a 2D vowel space, the other draws the pitch with a stylus along a keyboard-like strip"></a> </div>
+
 The Cantor Digitalis is a singing voice synthesiser controlled in real time by chironomy, i.e. by manual gesture, using interfaces such as a stylus or the fingers on a graphics tablet. More generally, it can be controlled using any MIDI interface. The synthesiser has been [reimplemented in Faust](https://github.com/ChorusDigitalis/CantorDigitalis-faust) by [Grégoire Locqueville](https://www.linkedin.com/in/grégoire-locqueville-8817a883) during his [PhD thesis](https://www.theses.fr/2022SORUS180).
 
 ### [Crossroad2Effects](https://github.com/SamKouteili/Crossroad2Effects)
@@ -2820,6 +2888,8 @@ Head over to the FAUST community page to see examples of a series of instruments
 ALS - Automatic Larsen Suppression algorithms implementing adaptive filtering through spectral centroid calculation, and adaptive frequency shifting through RMS calculation.
 
 ### [ForceHost](https://gitlab.com/ForceHost)
+
+<div><a href="https://gitlab.com/ForceHost"><img width="50%" class="mx-auto d-block" src="img/forcehost.jpg" alt="ForceHost architecture: Faust code compiled by faust2esp32 into ESP32 firmware that drives a 1-DoF force-feedback servo, serves a web GUI and connects to libmapper and an external synthesis environment"></a> </div>
 
 ForceHost: an open-source toolchain for generating firmware embedding the authoring and rendering of audio and force-feedback haptics, by Christian Frisson, Mathias Kirkegaard, Thomas Pietrzak, and Marcelo M. Wanderley presented at [Nime 2022](https://nime.pubpub.org/pub/jtdpakvp/release/1). The Faust compiler has been modified to support haptics.
 
@@ -2945,6 +3015,8 @@ A docker based DSP learning/Experimentation environment including:
 
 ### [Faust Pedal Kit](https://joe-heffer.github.io/faust-pedalkit/)
 
+<div><a href="https://joe-heffer.github.io/faust-pedalkit/"><img width="55%" class="mx-auto d-block" src="img/faust-pedal-kit.jpg" alt="Faust Pedal Kit effect designer in the browser: Input, Gain, Waveshaper, low-pass Filter and Output blocks wired in a chain, with Code and Export buttons"></a> </div>
+
 [Faust Pedal Kit](https://joe-heffer.github.io/faust-pedalkit/) by Joe Heffer ([repository](https://github.com/Joe-Heffer/faust-pedalkit), MIT) is a workshop for designing guitar and bass effects in Faust. Each effect is compiled to native Linux LV2, VST3 and CLAP plugins and checked by offline measurement tests, and the same Faust code runs in a [browser demo](https://joe-heffer.github.io/faust-pedalkit/demo/). Some effects are clean-room models of classic pedals, documented in circuit notes and used to calibrate the measurement tools; the others are original or circuit-inspired designs, such as a bass distortion that keeps the low band clean or an overdrive with a bias-shift control the original circuit lacks. Downloads with an installer are published. His [Stemma](https://github.com/Joe-Heffer/stemma) (MIT) is command-line tooling that lets an AI agent produce music from a written brief, with no DAW: among its renderers, Faust synthesizers are compiled with a C++ architecture of the project that plays each note of a part on its own instance, offline.
 
 ### [GameLAN](https://github.com/grame-cncm/GameLAN)
@@ -2969,9 +3041,13 @@ Most of the sound examples are written in Faust and run in the web pages. This g
 
 ### [Plucked, Struck, Blown](https://github.com/drishans/plucked-struck-blown)
 
+<div><a href="https://github.com/drishans/plucked-struck-blown"><img width="60%" class="mx-auto d-block" src="img/plucked-struck-blown.jpg" alt="Three spectrograms of a plucked string: the target recording, the resynthesized fit of the physical model, and the residual the model cannot reproduce"></a> </div>
+
 [Plucked, Struck, Blown](https://github.com/drishans/plucked-struck-blown) by [Drishan Sarkar](https://drishan.com) (MIT) is a set of three physical-modelling instruments written in Faust, about sixty lines each, and described in a series of [articles](https://drishan.com/writing/three-instruments-in-faust/): a plucked wire in extended Karplus-Strong, with a pick-position comb and three all-pass filters for dispersion, a struck bar made of a nine-mode modal bank with free-free ratios, and a blown pipe, a jet-bore waveguide after Perry Cook's slide flute. The `.dsp` files are compiled with faustwasm twice: in Node, to render from scored recipes the deterministic 24-bit pieces of the author's [sound gallery](https://audio.drishan.com), and as AudioWorklet modules of about 9 KB for a browser workbench served locally. Scripts measure the tuning and decay times of the models, and a last stage fits a bank of damped sinusoids to a recording of the bar on a GPU, by gradient descent, to recover its modes.
 
 ### [Synth School](https://github.com/eetu-n/synth-school)
+
+<div><a href="https://github.com/eetu-n/synth-school"><img width="55%" class="mx-auto d-block" src="img/synth-school.jpg" alt="Synth School lesson Adding more sines: the lesson text beside a Harmonic Range slider and an oscilloscope showing a sawtooth built from harmonics"></a> </div>
 
 [Synth School](https://github.com/eetu-n/synth-school) by [Eetu Närhi](https://github.com/eetu-n) ([source](https://github.com/eetu-n/synth-school)) is an interactive web platform for learning sound synthesis, built with SvelteKit: lessons and tutorials with playable demonstrations, and a modular learning path where modules are connected with patch cables. Its sound comes from thirteen Faust programs compiled to WebAssembly, among them a sine synthesizer, additive harmonics, a subtractive synthesizer, a filter demonstration, noise, a resampling oscillator and a master mixer.
 
