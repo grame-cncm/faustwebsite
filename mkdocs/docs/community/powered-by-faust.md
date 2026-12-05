@@ -2423,17 +2423,63 @@ FaustVst is a VST3 plugin that allows you to dynamically load/compile/edit Faust
 
 faust-vst by [Albert Gräf](https://github.com/agraef) provides a VST plugin architecture for the Faust programming language: the Faust architecture, [faustvst.cpp](https://github.com/grame-cncm/faust/blob/master-dev/architecture/faustvst.cpp), the [faust2faustvst](https://github.com/grame-cncm/faust/blob/master-dev/tools/faust2appls/faust2faustvst) helper script which provides a quick way to compile a plugin, a collection of sample plugins written in Faust, and a generic GNU Makefile for compiling and installing the plugins. Its original repository on Bitbucket is gone ([archived copy](http://web.archive.org/web/20220204210026/https://bitbucket.org/agraef/faust-vst)); the architecture and the script now ship with Faust.
 
-### [faustwasm-webclap](https://faustwave.io/webclap)
+### [FaustWave](https://faustwave.io)
+
+[FaustWave](https://faustwave.io) by [Mani Weber](https://github.com/crafics) is a web platform for instruments, effects and games written in Faust: each one plays on its page in the browser, and the plugins are downloaded as WebCLAP plugins (`.wclap`), built from their Faust patch by [faustwasm-webclap](#faustwasm-webclap), most of them with the `.dsp` file and its presets in the package under `src/`. Its [apps](https://faustwave.io/apps) are games played in the browser whose music is a Faust patch driven by the game, such as Warehouse, a techno night in a club played live by the FaustWave Performer, and the FaustWave Demo, a 3D game across five worlds. FaustWave also offers a command line tool (`faustwave build plugin tremolo.dsp`) and an IDE. The plugins and games below are a few examples from its [plugin catalogue](https://faustwave.io/plugins) and its [games](https://faustwave.io/apps?type=game).
+
+#### [Beat Ledge](https://faustwave.io/apps/beat-ledge)
+
+<div><a href="https://faustwave.io/apps/beat-ledge"><img width="55%" class="mx-auto d-block" src="img/beat-ledge.jpg" alt="The Beat Ledge cover: the runner crouched on a blue ledge over a glowing pink floor, under the title, with level bars along the bottom"></a> </div>
+
+[Beat Ledge](https://faustwave.io/apps/beat-ledge) (CC0) is a 3D jump-and-run played in the browser, where the music is the game: the beat runs at 133 BPM, a jump lasts exactly two beats, and every gate passed adds a layer to the track (hats, a clap, an arpeggio, its octave) up to a fanfare at the finish of each of its three levels. The whole soundtrack is one Faust patch.
+
+#### [Chime Garden](https://faustwave.io/apps/chime-garden)
+
+<div><a href="https://faustwave.io/apps/chime-garden"><img width="55%" class="mx-auto d-block" src="img/chime-garden.jpg" alt="Chime Garden in play: the figure walks into the gate of light, with glowing stones and trees around the garden at dusk"></a> </div>
+
+[Chime Garden](https://faustwave.io/apps/chime-garden) (CC0) is a small 3D walk through a garden at dusk: each of its five sleeping stones wakes when the player reaches it, rings the next tone of a scale, starts to glow and adds a voice to the drone under everything, until the song brought to the heart in the middle makes the whole garden ring. Its sound is one Faust patch, `GLADE.dsp`, played by the world's own events.
+
+#### [Copper Echo](https://faustwave.io/plugins/copper-echo)
+
+<div><a href="https://faustwave.io/plugins/copper-echo"><img width="35%" class="mx-auto d-block" src="img/copper-echo.jpg" alt="The Copper Echo plugin: time, feedback and mix knobs for the repeats, tone, wobble and spread knobs for the tape, and the echoes of a loop drawn as a line"></a> </div>
+
+[Copper Echo](https://faustwave.io/plugins/copper-echo) (CC0) is a warm stereo tape-style echo: a wobbling delay line whose repeats darken as they fade, with time, feedback and mix as big knobs, tone and wobble, stereo spread and an output meter. The whole effect is a Faust patch, played on its page and downloaded as a WebCLAP plugin with its source.
+
+#### [faustwasm-webclap](https://faustwave.io/webclap)
 
 <div><a href="https://faustwave.io/webclap"><img width="60%" class="mx-auto d-block" src="img/faustwasm-webclap.jpg" alt="The Faust Keys example built as a WebCLAP plugin in the browser: a keyboard, then the bright, wave, echo amount and time controls generated from the Faust patch"></a> </div>
 
-[faustwasm-webclap](https://faustwave.io/webclap) by [Mani Weber](https://github.com/crafics) (MIT, [source](https://github.com/crafics/faustwasm-webclap)), who also makes [FaustWave](#faustwave), turns a Faust patch into a WebCLAP plugin: a single WebAssembly module without imports that speaks CLAP, packed as a `.wclap` file that plays in WebCLAP hosts on the web such as openDAW, and in native CLAP DAWs through a wclap bridge. The patch is compiled by libfaust through [faustwasm](https://github.com/grame-cncm/faustwasm), then merged by a small WebAssembly linker written in TypeScript with a `no_std` Rust adapter that implements the plugin's entry, ports, parameters, state, presets, notes and voices, so a plugin is made in the browser or by the FaustWave CLI with no toolchain. Polyphonic instruments follow faustwasm's poly DSP (`freq`/`gain`/`gate`, voice stealing), Faust's MIDI metadata and transport sync are mapped, soundfiles are carried in the module, and the tests render every case through both the plugin and faustwasm and expect no difference at all.
+[faustwasm-webclap](https://faustwave.io/webclap) by [Mani Weber](https://github.com/crafics) (MIT, [source](https://github.com/crafics/faustwasm-webclap)) turns a Faust patch into a WebCLAP plugin: a single WebAssembly module without imports that speaks CLAP, packed as a `.wclap` file that plays in WebCLAP hosts on the web such as openDAW, and in native CLAP DAWs through a wclap bridge. The patch is compiled by libfaust through [faustwasm](https://github.com/grame-cncm/faustwasm), then merged by a small WebAssembly linker written in TypeScript with a `no_std` Rust adapter that implements the plugin's entry, ports, parameters, state, presets, notes and voices, so a plugin is made in the browser or by the FaustWave CLI with no toolchain. Polyphonic instruments follow faustwasm's poly DSP (`freq`/`gain`/`gate`, voice stealing), Faust's MIDI metadata and transport sync are mapped, soundfiles are carried in the module, and the tests render every case through both the plugin and faustwasm and expect no difference at all.
 
-### [FaustWave](https://faustwave.io)
+#### [FaustWave IDE](https://faustwave.io/ide)
 
-<div><a href="https://faustwave.io"><img width="55%" class="mx-auto d-block" src="img/faustwave.png"></a> </div>
+<div><a href="https://faustwave.io/ide"><img width="55%" class="mx-auto d-block" src="img/faustwave.png"></a> </div>
 
 <span class="badge badge-success">Commercial</span> [FaustWave IDE](https://www.youtube.com/watch?v=5pvUf7_hBiw) is a local-first audio DSP IDE built around Faust — a visual node graph and raw Faust source side by side, live audio through a shared master bus, a step sequencer, MIDI, a mixer with per-track FX, an on-device knowledge base, and a Hub for sharing patches, libraries and packs.
+
+#### [Lino Drum](https://faustwave.io/plugins/lino-drum)
+
+<div><a href="https://faustwave.io/plugins/lino-drum"><img width="50%" class="mx-auto d-block" src="img/lino-drum.jpg" alt="The Lino Drum plugin with the Four on the Floor preset: the sixteen-step pattern grid for eight drums and the accent, the last second meter, the play, room and out knobs, and the knobs of each drum"></a> </div>
+
+[Lino Drum](https://faustwave.io/plugins/lino-drum) (CC0) is a deep house drum kit with a sequencer of its own: eight drums on sixteen steps with accents, shuffle and presets, in time with the host's tempo and position, also played by the General MIDI keys, with a room, a stereo width and a meter of the last second. It uses no samples: the kick and the snare were rebuilt by spectral modeling from a reference recording, as damped sines and bands of noise that follow the measured envelopes, and the other drums are noise and sines shaped by hand. The whole kit is one Faust patch, with filters of `filters.lib`, `noises.lib` and the `zita_rev1_stereo` room of `reverbs.lib`.
+
+#### [Rosin Strobe](https://faustwave.io/plugins/rosin-strobe)
+
+<div><a href="https://faustwave.io/plugins/rosin-strobe"><img width="55%" class="mx-auto d-block" src="img/rosin-strobe.jpg" alt="The Rosin Strobe cover: the string drawn between the nut and the bridge, the bow across it, and the corner of its motion in slow motion"></a> </div>
+
+[Rosin Strobe](https://faustwave.io/plugins/rosin-strobe) (CC0) is a string that is bowed and plucked, with a stroboscope: its page draws the string swinging in slow motion exactly as the model computes it, the Helmholtz corner running between the bow and the nut. Bow pressure and position, speed, pluck, the size and wood of the body and eleven presets, from Slow Cello to Erhu Glide, shape the tone. The string is a Faust digital waveguide after Julius O. Smith's bowed-string model and the Synthesis ToolKit, with the `bowTable` friction curve of `physmodels.lib`, filters of `filters.lib` and the `zita_rev1_stereo` room of `reverbs.lib`.
+
+#### [Slate Prism](https://faustwave.io/plugins/slate-prism)
+
+<div><a href="https://faustwave.io/plugins/slate-prism"><img width="55%" class="mx-auto d-block" src="img/slate-prism.jpg" alt="The Slate Prism cover: the spectrum after compression and the threshold and gain knobs and gain reduction lines of the bite and air bands"></a> </div>
+
+[Slate Prism](https://faustwave.io/plugins/slate-prism) is a four-band compressor that shows what it does: the spectrum before and after, and the gain reduction of every band as a moving line. The low, body, bite and air bands each have a threshold and a gain; three movable crossovers, a shared ratio, attack and release, a squeeze that pushes all bands at once and a mix for parallel compression complete it. The band split, the four compressors and the analysis are written in Faust.
+
+#### [Songmouth](https://faustwave.io/plugins/songmouth)
+
+<div><a href="https://faustwave.io/plugins/songmouth"><img width="55%" class="mx-auto d-block" src="img/songmouth.jpg" alt="The Songmouth cover: the vocal tract view, from the throat to the lips, next to the name of the plugin"></a> </div>
+
+[Songmouth](https://faustwave.io/plugins/songmouth) (MIT) is a voice played by notes, a mouth that sings and speaks, with a picture of the 44 diameters of its vocal tract that moves as it sings. Two knobs move the tongue and with it the vowel, a constriction rounds the lips or makes a hiss, nasal opens the way through the nose, and tenseness goes from a whisper to a pressed voice. It is built on `pinktrombone.lib`, David Braun's Faust port of Neil Thapen's [Pink Trombone](https://dood.al/pinktrombone/).
 
 ### [FaustWorks](https://github.com/grame-cncm/faustworks)
 
