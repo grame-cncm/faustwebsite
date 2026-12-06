@@ -2504,7 +2504,7 @@ Hypercurve is a library allowing you to combine several curve algorithms into a 
 
 <a href="https://iplug2.github.io"><img width="70%" class="mx-auto d-block" src="img/iplug2.png"></a>
 
-iPlug 2 is a simple-to-use C++ framework for developing cross platform audio plug-ins/apps and targeting multiple plug-in APIs with the same minimalistic code, support for the Faust programming language, and the libfaust JIT compiler.
+[iPlug2](https://iplug2.github.io) by [Oli Larkin](https://olilarkin.com) and the iPlug 2 developers (zlib-style license, [source](https://github.com/iPlug2/iPlug2)) is a C++ framework for cross-platform audio plugins and apps, built for VST3, CLAP, AU, AUv3, AAX and the web from the same code. In Debug builds the libfaust interpreter compiles a plugin's Faust `.dsp` file at runtime and recompiles it whenever it is saved, parameters and interface included. In Release builds the `faust` compiler generates C++ at build time with the `IPlugFaust_arch.cpp` architecture, with no runtime dependency. The interpreter can also ship inside the plugin, on iOS and visionOS too.
 
 ### [juce_faustllvm](https://github.com/olilarkin/juce_faustllvm)
 
