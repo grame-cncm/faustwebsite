@@ -2512,7 +2512,11 @@ Hypercurve is a library allowing you to combine several curve algorithms into a 
 
 ### Karl Hiner
 
-[Karl Hiner](https://github.com/khiner)'s Faust editors and physical audio models of 3D objects.
+[Karl Hiner](https://github.com/khiner)'s Faust editors, physical audio models of 3D objects, and a converter of Ableton Live projects to Faust.
+
+#### [Ableton2DawDreamer](https://github.com/khiner/Ableton2DawDreamer)
+
+[Ableton2DawDreamer](https://github.com/khiner/Ableton2DawDreamer) (MIT) converts the Arrangement of an Ableton Live 12 Set (`.als`) into an editable [DawDreamer](#dawdreamer) project that renders without Live: an `arrangement.json` with the notes, device settings, levels, pans and sends, a `render.py` script and copies of the audio. Python schedules the MIDI, and Faust approximates Live's stock devices: about thirty `.dsp` programs and their libraries model the Operator and Drift synthesizers, Simpler and Drum Sampler, EQ Eight, Auto Filter, Compressor and Gate with sidechain, Delay, Chorus-Ensemble, Reverb, Saturator, Redux, Shifter and others, each run by DawDreamer's Faust processor.
 
 #### [FaustLens](https://github.com/khiner/faustlens)
 
