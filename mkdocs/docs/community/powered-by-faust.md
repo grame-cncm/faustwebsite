@@ -629,6 +629,12 @@ XUiDesigner could now parse faust (.dsp) files and generate a full LV2 Bundle fo
 
 [PaulsShoe](https://github.com/dataforte-audio/paulsshoe) emulates the JHS PG-14, the Paul Gilbert signature distortion, with a modgui. It models the two circuits the pedal combines: a ±15 dB parametric mid band sweepable from 400 Hz to 7.5 kHz (a Wien-bridge bandpass that the MID pot pans against the dry signal), into a three-stage J201 amp simulator on an 18 V rail with no clipping diodes. In the Faust program `src/paulsshoe.dsp`, the JFET stages are solved per sample from the square law, in closed form or with two Newton steps, and the linear stages are generated symbolically with sympy into `src/paulsshoe_tf.lib`.
 
+#### [Rodentia](https://github.com/dataforte-audio/rodentia)
+
+<div><a href="https://github.com/dataforte-audio/rodentia"><img width="30%" class="mx-auto d-block" src="img/rodentia.jpg" alt="Rodentia pedal face drawn as a brick sewer arch with a rat at the bottom, a six-position MODEL dial set to LM308 SILICON, DIST, FILTER and VOLUME knobs on a pipe and a footswitch"></a> </div>
+
+[Rodentia](https://github.com/dataforte-audio/rodentia) emulates six circuits of the Pro Co RAT op-amp distortion family, with a modgui, built with DPF: the original LM308 circuit, the OP07 RAT 2, the LED-clipping Turbo RAT, the germanium You Dirty RAT, and the silicon and MOSFET positions of the Fat RAT. It models the gain stage with its two-shelf gain leg, the AC-coupled diode clipper, the sweepable filter and the JFET output follower. In the Faust program `src/rodentia.dsp`, the clipper and the tone capacitor are solved together per sample with Newton steps and the follower in closed form, and the op-amp stage, with its finite bandwidth, is solved symbolically by nodal analysis into `src/rodentia_tf.lib`.
+
 #### [Tinderbox](https://github.com/dataforte-audio/tinderbox)
 
 <div><a href="https://github.com/dataforte-audio/tinderbox"><img width="30%" class="mx-auto d-block" src="img/tinderbox.jpg" alt="Tinderbox pedal face with a Live Edit panel (TREM BOOST, PRE-DELAY, REV BOOST, ORDER), INTENSITY, MIX, DECAY, SPEED and COLOR knobs, TREMOLO and REVERB type switches, a TAP button and TREMOLO ON, BYPASS and REVERB ON footswitches"></a> </div>

@@ -44,6 +44,7 @@ addMarker(45.7640, 4.8357, '<a href="https://www.grame.fr">Faust born in GRAME</
 addMarker(37.4213, -122.1694, '<a href="https://ccrma.stanford.edu">CCRMA</a>, Stanford University, CA, USA', redIcon);
 
 // Add project markers
+addMarker(42.8333, 12.8333, '<a href="#rodentia">Rodentia</a>, Italy', blueIcon);
 addMarker(47.6062, -122.3321, '<a href="#ableton2dawdreamer">Ableton2DawDreamer</a>, Seattle, WA, USA', blueIcon);
 addMarker(48.1351, 11.5820, '<a href="#beat-ledge">Beat Ledge</a>, Munich, Germany', blueIcon);
 addMarker(48.1351, 11.5820, '<a href="#chime-garden">Chime Garden</a>, Munich, Germany', blueIcon);
