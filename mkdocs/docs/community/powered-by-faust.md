@@ -2700,6 +2700,12 @@ Ambience is an endless generative ambient piece by [Xavier Godart](https://www.x
 
 [ambient.garden](https://ambient.garden/) is a musical landscape in a website, developed using [Teasynth](https://github.com/pac-dev/Teasynth) with these [Faust codes](https://github.com/pac-dev/AmbientGarden/tree/master/MusicSource). All the music in ambient.garden is generated from code. The music is then laid out in a landscape which can be explored, either interactively, or automatically when the autopilot is left on.
 
+### [browse-liminale](https://github.com/Leon-Focker/browse-liminale)
+
+<div><a href="https://liminale.leonfocker.de"><img width="60%" class="mx-auto d-block" src="img/browse-liminale.jpg" alt="Liminale web page: Start Liminale and Download buttons, seed number, rest frequency and occasional rain controls on a dark green panel, and an info text on the right"></a> </div>
+
+[browse-liminale](https://github.com/Leon-Focker/browse-liminale) by [Leon Focker](https://leonfocker.de/) (AGPL-3.0) runs his generative music system *Liminale*, made for background listening, in the browser at [liminale.leonfocker.de](https://liminale.leonfocker.de). The composition, written in Common Lisp and compiled to WebAssembly with ECL, picks the notes in exact frequency ratios, with no tuning system; a seed number makes each piece unique and repeatable, and controls set the rests and an occasional rain. The sound is made by seven Faust programs compiled with faustwasm: `pluck`, `guitar`, `gong`, `pad`, `noise` and `sine` instruments, each holding all its voices, and a `master` bus with compression (`co.FFcompressor_N_chan`), reverb (`re.jpverb`) and `tanh` clipping. The same graph renders in an `OfflineAudioContext` to download a sound file of any length.
+
 ### [enecho](https://github.com/alainbonardi/enecho)
 
 enecho by [Alain Bonardi](http://www.alainbonardi.net) (CICM, Paris 8 University; GPL-2.0) is Faust code written in 2022 for the preservation of the live electronics of *En Echo*, Philippe Manoury's piece for soprano and live electronics. `eCheapNoise.dsp` sends its input through four fractional delays (0, 9.3, 17.7 and 25 ms, `de.fdelay`) and multiplies each by an envelope read from a 512-sample noise wavetable at four inharmonic ratios of one frequency, mixed by sums and differences. `zeroCross.dsp` counts zero crossings (`ma.zc`) until it is cleared; the Max patch `zerocross.maxpat` uses it as `zeroCross~` to report the count. The repository also holds the piece's wavetables, converted for Faust in 2011.
