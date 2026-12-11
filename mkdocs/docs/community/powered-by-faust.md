@@ -1966,6 +1966,10 @@ HOA Library allows musicians and composers to synthesize, transform and render s
 
 s
 
+### [HyperDSP](https://github.com/myrqyry/hyperdsp)
+
+[HyperDSP](https://github.com/myrqyry/hyperdsp) by [myrQyry](https://github.com/myrqyry) (GPL-2.0) is a set of audio filters for [OBS Studio](https://obsproject.com), the streaming and recording software: microphone coloration, guitar pedals and amplifiers, convolution, clock sync, and an effect graph with a graphical Effect Builder that also hosts LADSPA, LV2 and CLAP plugins. Its *HyperDSP Faust (trusted DSP)* filter loads a local `.dsp` file and compiles it with the interpreter backend of libfaust, through the C API, when the settings change. Up to 64 controls declared in the Faust program become OBS properties, a mono program runs on each channel of the source, and a program that fails to compile leaves the last valid one running. A Csound and Cabbage filter works the same way.
+
 ### [INScore](https://inscore.grame.fr)
 
 <div><a href="https://inscore.grame.fr"><img width="70%" class="mx-auto d-block" src="img/inscore.jpg"></a>  </div>
