@@ -2052,6 +2052,12 @@ A couple of YouTube videos [1](https://www.youtube.com/watch?v=1bIXcOFw4t0) and 
 
 [Nodeaa](https://nodeaa.pages.dev) by [August](https://github.com/a200xeaf) (AGPL-3.0, [source](https://github.com/a200xeaf/nodeaa2)) is a modular digital audio workstation in the browser, after Pure Data and Max: nodes are connected by drag and drop, with documentation of each parameter in the interface. It was developed with an accompanying written report and a user survey, both in the repository. Several of its nodes are Faust programs precompiled to WebAssembly: a polyphonic synthesizer, a Karplus-Strong string, a low-pass filter, a delay, an amplifier and a gain.
 
+### [NyxMap](https://github.com/PixelStereo/NyxMap)
+
+<div><a href="https://github.com/PixelStereo/NyxMap"><img width="50%" class="mx-auto d-block" src="img/nyxmap.jpg" alt="NyxMap output view: color bars warped by corner pin, a warped plasma and a rainbow floor grid in perspective, above the GO, GO BACK, STOP and STOP ALL cue buttons"></a> </div>
+
+[NyxMap](https://github.com/PixelStereo/NyxMap) by [Pixel Stereo](http://pixelstereo.com) (AGPL-3.0-or-later, [documentation](https://pixelstereo.github.io/NyxMap/)) is a free instrument for macOS, Windows and Linux that combines projection mapping, live visuals, real-time 3D, pixel mapping over Art-Net, sound and show control, with cues fired on timecode, OSC, MIDI or a Stream Deck. Its sound is written in Faust, through the [pxs-faust](https://github.com/PixelStereo/pxs-faust) library: the NyxSynth instrument (`NyxSynth.dsp`) provides the FM, granular, white and pink noise and video sonification generators, and thirteen `.dsp` effects (filters, EQ, compressor, delay, reverb, chorus...) can be chained on every layer, all compiled to C++ with no Faust installation needed. With libfaust installed, its interpreter also loads the user's own `.dsp` effects, whose controls become parameters like any other in the show.
+
 ### [ObjectTalk](https://github.com/goossens/ObjectTalk)
 
 <div><a href="https://github.com/goossens/ObjectTalk"><img width="60%" class="mx-auto d-block" src="img/objecttalk.jpg" alt="The ObjectTalk audio editor: two oscillators, a noise source, a mixer, an envelope, a ladder filter, a phaser and a reverb wired together, with a MIDI keyboard input"></a> </div>
