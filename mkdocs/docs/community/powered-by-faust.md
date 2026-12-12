@@ -2419,6 +2419,10 @@ The following poster was presented at the [4th Annual International Symposium on
 
 [faust_min](https://github.com/shashankkhare/faust_min) (MIT) is a physical modeling synthesis plugin and sequencing engine for Flutter. It ships more than 50 instruments written in Faust and compiled to C++: guitars, pianos, saxophones and flutes, Indian instruments such as the sitar, sarod, santoor, bansuri, tanpura and tabla, Chinese ones such as the guzheng and erhu, singing bowls and synths. A mixer renders them on a thread pool, with tracks, mute and effects per track, and a sequencer plays plain-text scores written in Western notation, in sargam or in percussion strokes.
 
+### [faustprobe](https://github.com/grame-cncm/faustprobe)
+
+[faustprobe](https://github.com/grame-cncm/faustprobe) by [GRAME](https://www.grame.fr) is an offline probe for Faust programs: it compiles a program, sets its controls from the command line, renders it as a host does (blocks cut at each scheduled control change or note, polyphony as in `poly-dsp.h`), and prints samples, statistics, sweeps, sound descriptors, BS.1770 loudness, frequency responses (refused when the program is not linear and time-invariant), comparisons and timings, with the exit status as the verdict. It exists in three implementations with the same options and output: in [faust-rs](https://github.com/grame-cncm/faust-rs) with Cranelift, in C++ on libfaust and LLVM in the Faust sources ([`tools/faustprobe`](https://github.com/grame-cncm/faust/tree/master-dev/tools/faustprobe)), and in TypeScript on faustwasm ([`@grame/faustprobe`](https://www.npmjs.com/package/@grame/faustprobe) on npm, MIT), which also runs in the browser and measures for the [Faust agent kit](#faust-agent-kit).
+
 ### [FaustPy](https://github.com/marcecj/faust_python)
 
 <a href="https://github.com/marcecj/faust_python"><img class="mx-auto d-block" src="img/python.jpg"></a>
@@ -2655,6 +2659,10 @@ Projects where an AI model writes, repairs or generates the Faust code.
 <div><a href="https://dspclaw.vercel.app/"><img width="60%" class="mx-auto d-block" src="img/dspclaw.jpg" alt="DSPCLAW: the sessions, the knobs of a synthesizer generated from Faust code, and the chat panel of the agent"></a> </div>
 
 [DSPCLAW](https://dspclaw.vercel.app/) by [Li Xian](https://lmaxwell.github.io) (MIT, [source](https://github.com/lmaxwell/dspclaw)) is a Faust programming environment with an embedded AI agent, in the browser and as an Electron application for macOS and Windows. Synthesizers and effects are described in natural language; the agent, driven by OpenAI, Anthropic, Moonshot or any compatible model, reads, writes and compiles the Faust code with `@grame/faustwasm`, and the program appears as a VST-style control surface with radial knobs and grouping, played from a MIDI controller or the computer keyboard, or fed with a WAV loop to test an effect.
+
+### [Faust agent kit](https://github.com/grame-cncm/faust-agent-kit)
+
+The [Faust agent kit](https://github.com/grame-cncm/faust-agent-kit) by [GRAME](https://www.grame.fr) (MIT) gives coding agents such as Claude Code, Codex, Cursor or Gemini CLI the tools to check the Faust code they write instead of trusting their memory. It is an MCP server and command-line tool, [`@grame/faust-mcp`](https://www.npmjs.com/package/@grame/faust-mcp) on npm, three skills (writing and checking Faust, looking up the libraries, exporting to a target) and a Claude Code plugin. The agent compiles with [faustwasm](https://github.com/grame-cncm/faustwasm) and reads the exact error, renders offline and measures the sound with [faustprobe](#faustprobe), gets a frequency response, draws the block diagram and searches the documented library functions with their licenses, with no native Faust install. The [Using LLMs](https://faustdoc.grame.fr/manual/llm/) page of the manual describes it.
 
 ### [gAIn FX](https://gainfx.app)
 
