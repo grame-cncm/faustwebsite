@@ -82,6 +82,13 @@ extra:
             To try code without installing anything, use the Faust Web IDE
             (https://faustide.grame.fr). The source of the compiler is at
             https://github.com/grame-cncm/faust.
+
+            Coding agents that write Faust can check their code with the Faust agent
+            kit, the MCP server and command line `npx -y @grame/faust-mcp`
+            (https://github.com/grame-cncm/faust-agent-kit): compile and read the exact
+            error, render offline and measure, frequency response, block diagrams,
+            library lookup, with no native Faust install. See also
+            https://faustdoc.grame.fr/manual/llm/.
         notes:
             'https://faustdoc.grame.fr/manual/quick-start/': first steps with the language and the online IDE
             'https://faustdoc.grame.fr': manual, syntax, compiler options, architectures, tutorials and examples (llms.txt at https://faustdoc.grame.fr/llms.txt)
