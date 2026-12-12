@@ -53,7 +53,53 @@ extra_javascript:
    - js/map.js
    - js/pbf-filter.js
 
+hooks:
+    - hooks/llms.py
+
 extra:
+    # llms.txt, llms-full.txt and Markdown pages for LLMs and agents (hooks/llms.py)
+    llms:
+        url: https://faust.grame.fr
+        summary: >-
+            Faust (Functional Audio Stream) is a functional programming language for
+            real-time audio signal processing and synthesis, developed at GRAME-CNCM. The
+            Faust compiler translates a block-diagram program into C++, C, Rust, Cmajor,
+            LLVM IR, WebAssembly and other targets, and architecture files wrap it into
+            plugins, standalone applications, embedded firmware and web pages.
+        details: |
+            This site is the hub of the Faust project: downloads, community, the
+            projects that use Faust, publications and news. Each page is also available
+            in Markdown at the address listed below; `llms-full.txt` holds them all.
+
+            The language itself is documented on two other sites, each with its own
+            `llms.txt`:
+
+            - Faust documentation (manual, syntax, compiler, architectures, tutorials,
+              examples): https://faustdoc.grame.fr/llms.txt
+            - Faust libraries (reference of the standard library, `stdfaust.lib`):
+              https://faustlibraries.grame.fr/llms.txt
+
+            To try code without installing anything, use the Faust Web IDE
+            (https://faustide.grame.fr). The source of the compiler is at
+            https://github.com/grame-cncm/faust.
+        notes:
+            'https://faustdoc.grame.fr/manual/quick-start/': first steps with the language and the online IDE
+            'https://faustdoc.grame.fr': manual, syntax, compiler options, architectures, tutorials and examples (llms.txt at https://faustdoc.grame.fr/llms.txt)
+            'https://faustlibraries.grame.fr': reference of the standard libraries (llms.txt at https://faustlibraries.grame.fr/llms.txt)
+            'https://faustide.grame.fr': online editor and compiler, with export to many targets
+            'https://faustplayground.grame.fr': graphical environment to assemble Faust modules in the browser
+            'https://fausteditor.grame.fr': lightweight online editor
+            index.md: what Faust is, how to get started, the tools, and links to the manual and the libraries
+            community/consortium.md: the Faust consortium of companies and institutions that support the project
+            community/bugs.md: where to report bugs in Faust and its tools (GitHub issues of each repository)
+            community/press.md: press articles about Faust
+            community/sponsors.md: sponsors and funders of the Faust project
+            community/powered-by-faust.md: catalogue of the projects that use Faust (plugins, instruments, hardware, web, research, AI-assisted projects), by category
+            community/publications.md: 'publications about Faust; the page loads its list from HAL, also readable as JSON: https://api.archives-ouvertes.fr/search/FAUST?wt=json&rows=2000&fl=title_s,authFullName_s,publicationDateY_i,uri_s&sort=publicationDateY_i%20desc'
+            community/news.md: news of the Faust project up to 2018
+        optional: [Projects, community/news.md, community/press.md, community/sponsors.md, community/logos.md]
+        full_exclude: [community/news.md]
+
     social:
         - type: github
           link: https://github.com/grame-cncm/faust

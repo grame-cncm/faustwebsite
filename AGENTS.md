@@ -12,6 +12,11 @@ mkdocs. Rules for coding agents (and humans in a hurry).
   Do not commit, push or download files without an explicit request.
 - Preview with `make serve` (mkdocs on <http://localhost:8000>, reloaded on
   every change).
+- The hook `mkdocs/hooks/llms.py` writes, at each build, `llms.txt`,
+  `llms-full.txt` and a Markdown copy of every page (`<page>/index.md`) for
+  LLMs and coding agents. Its settings (summary, notes, optional entries) are
+  under `extra: llms:` in `mkdocs/mkdocs.yml`; update a note there when a page
+  changes its purpose. The same hook runs on faustdoc.grame.fr.
 
 ## Adding projects to "Powered by Faust"
 
