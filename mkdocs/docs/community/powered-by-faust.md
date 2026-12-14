@@ -186,6 +186,12 @@ The eurorack-blocks project allows to develop your own custom Eurorack module fo
 
 <span class="badge badge-success">Commercial</span> Microcosmos is a small open-source electronic board, developed by ​Faselunare (Italy), aimed at prototyping electronic musical instruments and learning electronics, microcontroller programming and audio DSP, and programmable with Faust. A demo video of the project can be [seen here](https://www.youtube.com/watch?v=bsdKUMoJwOM). The project has been [presented at ADC21](https://www.youtube.com/watch?v=lvg6iM8aBaY).
 
+### [faust2zd2](https://nealstewart.github.io/faust2zd2/)
+
+<div><a href="https://nealstewart.github.io/faust2zd2/"><img width="55%" class="mx-auto d-block" src="img/faust2zd2.jpg" alt="FAUST FX pedalboard auditioner in the browser: a test synth with a TB-303 loop and a keyboard, the list of ZD2 effects, and the XA RVB reverb pedal in the signal chain"></a> </div>
+
+[faust2zd2](https://nealstewart.github.io/faust2zd2/) (formerly zoom-faust-fx) by [Neal Stewart](https://github.com/nealstewart) (MIT, [source](https://github.com/nealstewart/faust2zd2)) is a toolchain for writing custom effects for the Zoom MS-70CDR+ and compatible MultiStomp Plus pedals, built on [stomphacks](https://github.com/thammer/stomphacks). It compiles Faust `.dsp` effects into `.ZD2` modules, maps their controls to pedal knobs from slider metadata, checks audio, aliasing and DSP load, and installs the effects over USB-MIDI. It ships 52 effects verified on the hardware, a browser auditioner that runs them in WebAssembly, and a local Studio to write, hear and transfer an effect.
+
 ### [faustilogue](https://github.com/nick8325/faustilogue)
 
 faustilogue by [Nick Smallbone](https://smallbone.se/) (no license stated) converts Faust programs into custom oscillators for KORG's minilogue xd, prologue and NTS-1 (nutekt digital), built with the [logue SDK](https://www.korg.com/fr/products/synthesizers/minilogue_xd/sdk.php). Its Python script `faust2logue` runs the Faust compiler with its own architecture file, `src/logue.arch`, and a replacement math file (`-fm src/fastmath.cpp`), reads the JSON description of the program and maps sliders by their label: `freq`, `gate`, `velocity` and `key` follow the played note, `shape` and `shiftshape` the synthesizer's knobs, `param1` to `param6` its oscillator parameters. It also writes the `manifest.json` for the chosen platform. The `examples` folder has about a dozen programs, among them FM, Karplus-Strong, djembe, harpsichord and piano.
@@ -464,12 +470,6 @@ The new firmware could turn your Wingie2 into a self-contained instrument capabl
 <div><a href="https://www.mengqimusic.com/wingie2-introduction"><img width="30%" class="mx-auto d-block" src="img/Wingie2.png"></a>  </div>
 
 <span class="badge badge-success">Commercial</span> [Wingie2](https://www.mengqimusic.com/wingie2-introduction) is a handheld stereo resonator that you can use as a development platform, and can be [programmed with Faust](https://github.com/mengqimusic/Wingie2).
-
-### [zoom-faust-fx](https://github.com/nealstewart/zoom-faust-fx)
-
-<div><a href="https://github.com/nealstewart/zoom-faust-fx"><img width="55%" class="mx-auto d-block" src="img/zoom-faust-fx.jpg" alt="FAUST FX pedalboard auditioner in the browser: a test synth with a TB-303 loop and a keyboard, the list of ZD2 effects, and the XA RVB reverb pedal in the signal chain"></a> </div>
-
-[zoom-faust-fx](https://github.com/nealstewart/zoom-faust-fx) by [Neal Stewart](https://github.com/nealstewart) (MIT) is a toolchain for writing custom effects for the Zoom MS-70CDR+ and compatible MultiStomp Plus pedals. It builds `.ZD2` effects from Faust sources, maps their controls to pedal parameters and includes a browser auditioner that runs the DSP in WebAssembly.
 
 ### [Zynthian platform](https://zynthian.org)
 
