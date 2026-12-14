@@ -292,6 +292,10 @@ Nemesis by [Arev Imer](https://arevemreimer.com) is a multichannel DSP platform 
 
 <span class="badge badge-success">Commercial</span> [norns](https://github.com/monome/norns) by [monome](https://monome.org) (GPL-3.0) is a sound computer, built around a Raspberry Pi, that is "many sound instruments": scripts in Lua and DSP engines define its behavior, and it connects to grids, MIDI and other controllers. In its audio system, crone, the system mixer's Zita-Rev1 reverb and stereo compressor are Faust programs (`crone/dsp/ZitaReverb.dsp`, `StereoCompressor.dsp`), compiled to C++ with the Faust compiler and built into the mixer.
 
+### [open-sharc-toolchain](https://github.com/labeth/open-sharc-toolchain)
+
+[open-sharc-toolchain](https://github.com/labeth/open-sharc-toolchain) by [labeth](https://github.com/labeth) (GPL-3.0 for the tools, MIT for the code they put in a program) is an open-source compiler toolchain for the Analog Devices SHARC DSPs found in effects processors, mixers and synthesizers (ADSP-2146x and SHARC+ ADSP-2156x), written in Rust from the public manuals: C compiler, assembler, linker, boot-stream builder, simulator and verification tools. A Faust program is one more input to `sharc-build`: a new Faust backend, `faust -lang sir`, writes the toolchain's intermediate representation instead of C and passes on what Faust knows (non-overlapping buffers, ring-buffer delay lines, values that change only on events) so the SHARC backend can make faster code. It also checks the licenses of the Faust library functions a program uses.
+
 ### [PUCA DSP](https://www.crowdsupply.com/ohmic/puca-dsp)
 
 <a href="https://www.crowdsupply.com/ohmic/puca-dsp"><img width="60%" class="mx-auto d-block" src="img/pico-dsp.png"></a>
