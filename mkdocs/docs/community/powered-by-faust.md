@@ -2340,6 +2340,10 @@ The Ambisonic Decoder Toolbox is a collection of MATLAB and GNU Octave functions
 
 The [legendary CDP](https://www.composersdesktop.com/) - hundreds of esoteric spectral, granular and waveset programs for offline audio processing - ported to run in node.js, as a plug-in, in Ableton Live and [in the browser](https://cdp-wasm-suite.github.io) with a retro node graph interface. Integrates the Faust compiler, for custom DSP development.
 
+### [cordova-plugin-faust](https://gitlab.com/orbe-public/cordova-plugin-faust)
+
+[cordova-plugin-faust](https://gitlab.com/orbe-public/cordova-plugin-faust) by [Orbe](https://gitlab.com/orbe-public) (MIT) is a Cordova plugin that runs Faust programs inside hybrid mobile apps written in JavaScript, for iOS (Android is planned). The app opens an audio session with its sample rate and buffer size, then creates monophonic or polyphonic DSPs from Faust bitcode files (`.fbc`, run by the Faust interpreter), starts and stops them, sets their parameters, sends them notes and sets a global output gain. The plugin ships the Faust architecture files it builds on.
+
 ### [DawDreamer](https://github.com/DBraun/DawDreamer/)
 
 <a href="https://github.com/DBraun/DawDreamer/"><img width="80%" class="mx-auto d-block" src="img/dawdreamer.png"></a>
