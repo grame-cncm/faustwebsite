@@ -8,14 +8,14 @@ Faust runs in commercial hardware and software, in open-source plugins and instr
 
 <div class="pbf-chips">
 <a class="badge badge-pill badge-light" href="#hardware-and-embedded">Hardware and embedded <span class="text-muted">63</span></a>
-<a class="badge badge-pill badge-light" href="#plugins-and-effects">Plugins and effects <span class="text-muted">89</span></a>
+<a class="badge badge-pill badge-light" href="#plugins-and-effects">Plugins and effects <span class="text-muted">88</span></a>
 <a class="badge badge-pill badge-light" href="#instruments-and-synthesizers">Instruments and synthesizers <span class="text-muted">50</span></a>
 <a class="badge badge-pill badge-light" href="#applications-and-daws">Applications and DAWs <span class="text-muted">29</span></a>
-<a class="badge badge-pill badge-light" href="#web-and-webassembly">Web and WebAssembly <span class="text-muted">38</span></a>
-<a class="badge badge-pill badge-light" href="#live-coding-languages-and-patchers">Live coding, languages and patchers <span class="text-muted">59</span></a>
-<a class="badge badge-pill badge-light" href="#games-engines-and-xr">Games, engines and XR <span class="text-muted">12</span></a>
-<a class="badge badge-pill badge-light" href="#developer-tools-and-integrations">Developer tools and integrations <span class="text-muted">47</span></a>
-<a class="badge badge-pill badge-light" href="#ai-assisted-faust">AI-assisted Faust <span class="text-muted">11</span></a>
+<a class="badge badge-pill badge-light" href="#web-and-webassembly">Web and WebAssembly <span class="text-muted">39</span></a>
+<a class="badge badge-pill badge-light" href="#live-coding-languages-and-patchers">Live coding, languages and patchers <span class="text-muted">63</span></a>
+<a class="badge badge-pill badge-light" href="#games-engines-and-xr">Games, engines and XR <span class="text-muted">13</span></a>
+<a class="badge badge-pill badge-light" href="#developer-tools-and-integrations">Developer tools and integrations <span class="text-muted">58</span></a>
+<a class="badge badge-pill badge-light" href="#ai-assisted-faust">AI-assisted Faust <span class="text-muted">12</span></a>
 <a class="badge badge-pill badge-light" href="#music-and-art">Music and art <span class="text-muted">19</span></a>
 <a class="badge badge-pill badge-light" href="#research-and-academia">Research and academia <span class="text-muted">31</span></a>
 <a class="badge badge-pill badge-light" href="#education">Education <span class="text-muted">10</span></a>
@@ -1703,6 +1703,12 @@ A virtual harpsichord based on Karplus-Strong string synthesis, implemented [in 
 
 [modalsynth](https://modalsynth.mofei.me/) by [Mofei Li](https://github.com/MofeiL1) ([source](https://github.com/MofeiL1/modalsynth)) is a browser playground for the parametric modal resonator of SoundEngineVR, the author's sound engine for virtual reality: seven material parameters are tweaked in real time, a pair of resonator banks coupled by cross-damping is auditioned, and presets are saved in the browser. The resonator is a single Faust program of about 300 lines, `modal-resonator.dsp`, compiled to WebAssembly for this page and to native libraries for Windows, macOS and Android for the Unity and Quest 3 version, so the web and VR demos play the same algorithm.
 
+### [musicality.computer](https://musicality.computer)
+
+<div><a href="https://musicality.computer/sitar/string"><img width="60%" class="mx-auto d-block" src="img/musicality-computer.jpg" alt="The sitar string page of musicality.computer: presets, spectrogram and waveform of the sounding strings on the left, the points of the string over the curved bridge on the right"></a> </div>
+
+[musicality.computer](https://musicality.computer) by [Paul M. Christian](https://github.com/meta-meta) ([source](https://github.com/meta-meta/musicality.computer)) is a web application for music theory and practice: ear training, chords, exercises for the Lumatone keyboard, spiral spectrograms. Two of its pages are Faust instruments that run in an AudioWorklet with faustwasm. The [sitar string](https://musicality.computer/sitar/string) is a physical model after a 2012 paper by S. Siddiq: a waveguide with a cascade of allpass filters for dispersion, and a finite-difference segment over the flat bridge, whose contacts make the buzz of the sitar, for up to 20 strings on a shared body. The [theremin voice](https://musicality.computer/theremin/voice) shows, stage by stage, the Faust voice in development for the author's [mixed reality theremin](#the-theremin-reborn-in-mixed-reality).
+
 ### [NyxMix](https://github.com/Open-Cosmic-Software/nyxmix)
 
 <div><a href="https://github.com/Open-Cosmic-Software/nyxmix"><img width="60%" class="mx-auto d-block" src="img/nyxmix.jpg" alt="A NyxMix podcast session with host and music tracks, the mixer open and an agent's suggestion to accept or reject"></a> </div>
@@ -2090,6 +2096,28 @@ A couple of YouTube videos [1](https://www.youtube.com/watch?v=1bIXcOFw4t0) and 
 
 Ossia score is a sequencer for audio-visual artists, designed to enable the creation of interactive shows, museum installations, intermedia digital artworks, interactive music and more in an intuitive user interface. Faust can be used to [create advanced audio processes](https://ossia.io/score/about.html). A demo video of the Faust integration can be [seen here](https://www.youtube.com/watch?time_continue=1&v=yvTjJMrFxR0&feature=emb_logo).
 
+### Peter Salomonsen
+
+[Peter Salomonsen](https://petersalomonsen.com) makes music as code in the browser: WebAssembly Music, his live-coding environment, and pieces composed or remastered with it.
+
+#### [Internet of Sounds 2026 performance](https://github.com/petersalomonsen/internet-of-sounds-2026-performance)
+
+<div><a href="https://github.com/petersalomonsen/internet-of-sounds-2026-performance"><img width="55%" class="mx-auto d-block" src="img/internet-of-sounds-2026.jpg" alt="Peter Salomonsen on stage at IS2 2026 beside a large screen showing the WebAssembly Music editor with code, a 3D keyboard and the agent chat panel"></a> </div>
+
+A piece by [Peter Salomonsen](https://github.com/petersalomonsen), composed on stage at the Internet of Sounds 2026 conference in Cannes with [WebAssembly Music](#webassembly-music), where the notes, the arrangement and the instruments are all code that compiles to WebAssembly in the page ([video](https://youtu.be/KmjlzGetLDo)). It started from an empty part at 90 BPM: takes played on a MIDI keyboard, and prompts to the studio agent of the browser DAW, which built the structure around them. Two more prompts after the show arranged the sections into a song of 74 bars. The piece received the Best Music Award of the 2026 IEEE International Workshop on the Musical Metaverse. Its instruments are written in Faust: physical models of waveguide strings, piano, flute, choir, brass and drums, first written in AssemblyScript and ported to Faust for this piece, each port compared sample by sample with its original.
+
+#### [The Lost Amiga Tunes](https://github.com/petersalomonsen/lost-amiga-tunes)
+
+<div><a href="https://github.com/petersalomonsen/lost-amiga-tunes"><img width="60%" class="mx-auto d-block" src="img/lost-amiga-tunes.jpg" alt="The track Bølger mot klippen open in WebAssembly Music: its samples and ProTracker patterns as code on the left, the mix with the Faust stereo, exciter and room effects on the right"></a> </div>
+
+[The Lost Amiga Tunes](https://distrokid.com/hyperfollow/petersalomonsen/the-lost-amiga-tunes) by [Peter Salomonsen](https://petersalomonsen.com) (code MIT, music all rights reserved, [source](https://github.com/petersalomonsen/lost-amiga-tunes)) is an album released in December 2026: eleven ProTracker modules written on the Amiga in the early 1990s, most of them for _Gravity Warrior_, a game that was never released. Each track is the original module data as code, played by a ProTracker engine compiled to WebAssembly, and the album can be [played and edited live](https://webassemblymusic.pages.dev/?gitrepo=lost-amiga-tunes&remote=https://webassemblymusic.pages.dev/gitproxy/github.com/petersalomonsen/lost-amiga-tunes.git) in the browser. Every mix goes through three Faust effects transpiled to AssemblyScript: `amigastereo.dsp` narrows the hard left and right panning of the Amiga, `amigaair.dsp` is a harmonic exciter that gives the 8-bit samples a synthesized top end, and `amigaroom.dsp` adds a room with the Zita-Rev1 reverb.
+
+#### [WebAssembly Music](https://webassemblymusic.pages.dev/)
+
+<div><a href="https://github.com/petersalomonsen/javascriptmusic"><img width="60%" class="mx-auto d-block" src="img/javascriptmusic.jpg" alt="WebAssembly Music in the browser: a Faust organ program in the editor, and the studio agent's conversation that wrote it"></a> </div>
+
+[WebAssembly Music](https://github.com/petersalomonsen/javascriptmusic) by [Peter Salomonsen](https://petersalomonsen.com) (GPL-3.0) is a live-coding environment for music that runs entirely in the browser, synthesizing in WebAssembly with instruments written in AssemblyScript. Instruments can also be written in Faust: `faust2as` turns Faust physical models into AssemblyScript voices for its MIDI synthesizer, from the C output of the Faust compiler, and in the browser the app transpiles Faust code to AssemblyScript with faust-rs compiled to WebAssembly. A studio agent can author Faust instruments from a sentence and fold them into a song, and projects are git repositories that can be pushed to GitHub. The [IFC 2026](https://webassemblymusic.pages.dev/?gitrepo=ifc2026-faust2as.gitfactory.testnet) talk projects load directly in the app.
+
 ### [phausto](https://github.com/lucretiomsp/phausto)
 
 <div><a href="https://github.com/lucretiomsp/phausto"><img width="45%" class="mx-auto d-block" src="img/pharo.png"></a> </div>
@@ -2206,12 +2234,6 @@ TR8CK by [bigmistqke](https://github.com/bigmistqke) (no license stated) is an e
 
 [Verdandi](https://eugenschott.de/verdandi/) (GPL-3.0, [source](https://github.com/ha1dcre/verdandi)) is an unofficial port of [norns](#norns) to macOS: the community's norns scripts, engines, softcut and the maiden editor run unchanged in a window that shows the device, as a standalone app and as an AUv3 plugin in a DAW track, with virtual or real grids, arcs and MIDI devices, and a builder that makes scripts from blocks without Lua. Like norns, its audio system, crone, runs Faust programs in the mixer: the EQ section, the stereo compressor and the Zita-Rev1 reverb.
 
-### [WebAssembly Music](https://webassemblymusic.pages.dev/)
-
-<div><a href="https://github.com/petersalomonsen/javascriptmusic"><img width="60%" class="mx-auto d-block" src="img/javascriptmusic.jpg" alt="WebAssembly Music in the browser: a Faust organ program in the editor, and the studio agent's conversation that wrote it"></a> </div>
-
-[WebAssembly Music](https://github.com/petersalomonsen/javascriptmusic) by [Peter Salomonsen](https://petersalomonsen.com) (GPL-3.0) is a live-coding environment for music that runs entirely in the browser, synthesizing in WebAssembly with instruments written in AssemblyScript. Instruments can also be written in Faust: `faust2as` turns Faust physical models into AssemblyScript voices for its MIDI synthesizer, from the C output of the Faust compiler, and in the browser the app transpiles Faust code to AssemblyScript with faust-rs compiled to WebAssembly. A studio agent can author Faust instruments from a sentence and fold them into a song, and projects are git repositories that can be pushed to GitHub. The [IFC 2026](https://webassemblymusic.pages.dev/?gitrepo=ifc2026-faust2as.gitfactory.testnet) talk projects load directly in the app.
-
 ### [Weft Loom](https://weftloom.dev)
 
 <div><a href="https://weftloom.dev"><img width="60%" class="mx-auto d-block" src="img/weftloom.jpg" alt="The Weft Loom window while a song plays: the sounds on the left, the song laid out bar by bar and a drum grid in the middle, the song's Strudel code on the right"></a> </div>
@@ -2298,7 +2320,7 @@ Synthspace is the ultimate virtual synthesizer. It combines the familiarity of r
 
 <div><a href="https://www.meta.com/fr-fr/experiences/theremin/29752287957695971/"><img width="60%" class="mx-auto d-block" src="img/theremin.jpg"></a> </div>
 
-Put on your headset, flip the switch, and play. A real instrument floats before you — responsive, expressive, and endlessly tunable. Adjust with intuitive knobs. Turn knobs from a distance: point your controller, pull the trigger, then turn your controller or pull out radially and orbit for more precision. The audio is synthesized using Faust via [faust2unity](https://github.com/grame-cncm/faust/tree/master-dev/architecture/unity).
+Put on your headset, flip the switch, and play. A real instrument floats before you — responsive, expressive, and endlessly tunable. Adjust with intuitive knobs. Turn knobs from a distance: point your controller, pull the trigger, then turn your controller or pull out radially and orbit for more precision. The audio is synthesized using Faust via [faust2unity](https://github.com/grame-cncm/faust/tree/master-dev/architecture/unity). It is by the author of [musicality.computer](#musicalitycomputer).
 
 ## Developer tools and integrations
 
@@ -2767,12 +2789,6 @@ This project is a proof of concept : porting Max patches to Faust is not only po
 <div><a href="https://s-e-a-m.github.io/fc1969lais/"><img width="50%" class="mx-auto d-block" src="img/i-am-sitting-in-a-room.jpg" alt="The window of the stereo version: the start checkboxes, the input channel selector, the input meters and the pre-section controls"></a> </div>
 
 [I am sitting in a room](https://s-e-a-m.github.io/fc1969lais/) by [SEAM](https://github.com/s-e-a-m), the group of the [SEAM Faust libraries](#seam-faust-libraries-and-seam-ltm) (GPL-3.0, [source](https://github.com/s-e-a-m/fc1969lais)), is a realisation in Faust of Alvin Lucier's 1969 piece, in which a recorded voice is played back into the room and recorded again, over and over, until the resonances of the room replace the speech. Lucier gave only instructions, with the equipment of his time; this software is designed for the live electronic interpretation of the score. It comes in three versions, `1969lais.dsp`, `1969lais_LR.dsp` for stereo and `1969lais_WXYZ.dsp` for first-order Ambisonics, and runs in the browser on its project page.
-
-### [Internet of Sounds 2026 performance](https://github.com/petersalomonsen/internet-of-sounds-2026-performance)
-
-<div><a href="https://github.com/petersalomonsen/internet-of-sounds-2026-performance"><img width="55%" class="mx-auto d-block" src="img/internet-of-sounds-2026.jpg" alt="Peter Salomonsen on stage at IS2 2026 beside a large screen showing the WebAssembly Music editor with code, a 3D keyboard and the agent chat panel"></a> </div>
-
-A piece by [Peter Salomonsen](https://github.com/petersalomonsen), composed on stage at the Internet of Sounds 2026 conference in Cannes with [WebAssembly Music](#webassembly-music), where the notes, the arrangement and the instruments are all code that compiles to WebAssembly in the page ([video](https://youtu.be/KmjlzGetLDo)). It started from an empty part at 90 BPM: takes played on a MIDI keyboard, and prompts to the studio agent of the browser DAW, which built the structure around them. Two more prompts after the show arranged the sections into a song of 74 bars. The piece received the Best Music Award of the 2026 IEEE International Workshop on the Musical Metaverse. Its instruments are written in Faust: physical models of waveguide strings, piano, flute, choir, brass and drums, first written in AssemblyScript and ported to Faust for this piece, each port compared sample by sample with its original.
 
 ### [Loomsong](https://github.com/hagopjay/x3d.music)
 
