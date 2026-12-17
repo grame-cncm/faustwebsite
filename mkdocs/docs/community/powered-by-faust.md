@@ -2302,6 +2302,12 @@ A GDExtension that adds Faust as a live script type inside the Godot editor: DSP
 
 [Kiln](https://github.com/ALH477/kiln) by [Asher](https://demod.ltd) (MIT) is a Nix build system for Nintendo 64, Analogue 3D and ModRetro M64 software, with a pinned MIPS cross toolchain, libdragon and the Ares emulator. Its Faust bridge compiles a `.dsp` into a live voice for the console's VR4300 processor, mixed with the RSP mixer, or renders it offline into a VADPCM instrument. Its checks enforce the console's limits at build time: they fail when a Faust voice calls a libm function such as `tanhf` or `powf`, pointing to `ba.tabulate`, when a double-precision instruction reaches the ROM, or when a baked instrument is silent or clips.
 
+### [MaxDoF](https://github.com/cortl0/MaxDoF)
+
+<div><a href="https://github.com/cortl0/MaxDoF"><img width="60%" class="mx-auto d-block" src="img/maxdof.jpg" alt="MaxDoF in-game view: a checkered tunnel seen in first person, with the frame rate, position, direction and velocity readouts on the left"></a> </div>
+
+[MaxDoF](https://github.com/cortl0/MaxDoF) by [Ilya Shishkin](https://github.com/cortl0) (AGPL-3.0) is a first-person space shooter with six degrees of freedom and realistic physics, built on Jolt Physics and OGRE-Next, with releases for Windows and Linux. Every sound of the game is synthesized in Faust, with no samples: five `.dsp` files model the thruster gas jet with its valve click, explosions, the launch tick, struck metal barrels (a bank of `fi.resonbp` modes) and a generative 124 BPM soundtrack. CMake compiles them to C++ classes at build time, and the game plays them as voices spatialized by its own binaural HRTF renderer.
+
 ### [pbrAudioShaders](https://github.com/Malcom3D/pbrAudioShaders)
 
 [pbrAudioShaders](https://github.com/Malcom3D/pbrAudioShaders) by [Malcom3D](https://github.com/Malcom3D) (GPL-3.0-or-later) explores sound for rigid-body simulations, including impacts, scraping and sliding. It uses Faust’s physical-modeling tools to derive modal models from 3D meshes and integrates Faust DSP into its C++ sound renderer.
