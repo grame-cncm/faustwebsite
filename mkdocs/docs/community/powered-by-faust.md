@@ -186,12 +186,6 @@ The eurorack-blocks project allows to develop your own custom Eurorack module fo
 
 <span class="badge badge-success">Commercial</span> Microcosmos is a small open-source electronic board, developed by ​Faselunare (Italy), aimed at prototyping electronic musical instruments and learning electronics, microcontroller programming and audio DSP, and programmable with Faust. A demo video of the project can be [seen here](https://www.youtube.com/watch?v=bsdKUMoJwOM). The project has been [presented at ADC21](https://www.youtube.com/watch?v=lvg6iM8aBaY).
 
-### [faust2zd2](https://nealstewart.github.io/faust2zd2/)
-
-<div><a href="https://nealstewart.github.io/faust2zd2/"><img width="55%" class="mx-auto d-block" src="img/faust2zd2.jpg" alt="FAUST FX pedalboard auditioner in the browser: a test synth with a TB-303 loop and a keyboard, the list of ZD2 effects, and the XA RVB reverb pedal in the signal chain"></a> </div>
-
-[faust2zd2](https://nealstewart.github.io/faust2zd2/) (formerly zoom-faust-fx) by [Neal Stewart](https://github.com/nealstewart) (MIT, [source](https://github.com/nealstewart/faust2zd2)) is a toolchain for writing custom effects for the Zoom MS-70CDR+ and compatible MultiStomp Plus pedals, built on [stomphacks](https://github.com/thammer/stomphacks). It compiles Faust `.dsp` effects into `.ZD2` modules, maps their controls to pedal knobs from slider metadata, checks audio, aliasing and DSP load, and installs the effects over USB-MIDI. It ships 52 effects verified on the hardware and a browser auditioner that runs them in WebAssembly, compiled from their Faust-generated C. Its online Studio compiles the `.dsp` being written in the page with [faustwasm](https://github.com/grame-cncm/faustwasm), plays it in an AudioWorklet and runs automated checks before the effect is built and transferred to the pedal.
-
 ### [faustilogue](https://github.com/nick8325/faustilogue)
 
 faustilogue by [Nick Smallbone](https://smallbone.se/) (no license stated) converts Faust programs into custom oscillators for KORG's minilogue xd, prologue and NTS-1 (nutekt digital), built with the [logue SDK](https://www.korg.com/fr/products/synthesizers/minilogue_xd/sdk.php). Its Python script `faust2logue` runs the Faust compiler with its own architecture file, `src/logue.arch`, and a replacement math file (`-fm src/fastmath.cpp`), reads the JSON description of the program and maps sliders by their label: `freq`, `gate`, `velocity` and `key` follow the played note, `shape` and `shiftshape` the synthesizer's knobs, `param1` to `param6` its oscillator parameters. It also writes the `manifest.json` for the chosen platform. The `examples` folder has about a dozen programs, among them FM, Karplus-Strong, djembe, harpsichord and piano.
@@ -279,6 +273,24 @@ Projects around the M-VAVE FM-1 pocket FM synthesizer, whose community firmwares
 <div><a href="https://charlesvestal.github.io/fm1-ripple"><img width="25%" class="mx-auto d-block" src="img/ripple.jpg" alt="Ripple euclid droplet on the FM-1 screen: three rings of dots with the hits larger, 4 in 16 kick pattern at 108 bpm"></a> </div>
 
 [Ripple](https://github.com/charlesvestal/fm1-ripple) by [Charles Vestal](https://charles.pizza) (MPL-2.0) is a firmware for the M-VAVE FM-1 synthesizer, inspired by monome's [norns](#norns). It runs droplets, instruments written in Lua, over currents, the sounds they play, written in Faust, Pure Data or C. In disk mode the FM-1 shows up as a USB drive: copying a droplet or a current onto it installs it, with nothing to reflash. The built-in currents written in Faust are a two-operator FM voice, a small feedback-delay reverb, a Karplus-Strong plucked string and a two-saw synth voice, and an emulator on the project's site runs a Faust current in the browser as it is written.
+
+### Neal Stewart
+
+[Neal Stewart](https://github.com/nealstewart)'s tools and effects for the Zoom MS-70CDR+ and compatible MultiStomp Plus pedals: effects written in Faust are compiled to the pedals' `.ZD2` modules, tried in the browser in WebAssembly, and built as a desktop VST3 plugin from the same `.dsp` files.
+
+#### [faust2zd2](https://nealstewart.github.io/faust2zd2/)
+
+<div><a href="https://nealstewart.github.io/faust2zd2/"><img width="55%" class="mx-auto d-block" src="img/faust2zd2.jpg" alt="FAUST FX pedalboard auditioner in the browser: a test synth with a TB-303 loop and a keyboard, the list of ZD2 effects, and the XA RVB reverb pedal in the signal chain"></a> </div>
+
+[faust2zd2](https://nealstewart.github.io/faust2zd2/) (formerly zoom-faust-fx, MIT, [source](https://github.com/nealstewart/faust2zd2)) is a toolchain for writing custom effects for the pedals, built on [stomphacks](https://github.com/thammer/stomphacks). It compiles Faust `.dsp` effects into `.ZD2` modules, maps their controls to pedal knobs from slider metadata, checks audio, aliasing and DSP load, and installs the effects over USB-MIDI. Its `pedal.lib` gives the effects their pedal helpers, covered by 4 reference examples, and a browser auditioner runs the effects in WebAssembly, compiled from their Faust-generated C. Its online Studio compiles the `.dsp` being written in the page with [faustwasm](https://github.com/grame-cncm/faustwasm), plays it in an AudioWorklet and runs automated checks before the effect is built and transferred to the pedal.
+
+#### [faust2zd22vst](https://github.com/nealstewart/faust2zd22vst)
+
+[faust2zd22vst](https://github.com/nealstewart/faust2zd22vst) is a command-line tool that compiles a folder of [faust2zd2](#faust2zd2) effects into one native VST3 plugin with JUCE. It reads each `<name>/<name>.dsp`, its `zd2_*` and `declare` metadata and its slider tags, and builds a pedal-like editor with an effect browser, input and output gain with headroom meters, 1x, 2x or 4x oversampling reported to the host as latency, and a footswitch bar. A shadowing `pedal_config.lib` gives the desktop builds eight times the delay buffers of the pedal, without touching the hardware builds.
+
+#### [hverv_effects](https://github.com/nealstewart/hverv_effects)
+
+[hverv_effects](https://github.com/nealstewart/hverv_effects) (HvervEffects) is a collection of 60 effects written in Faust in 6 categories (dynamics, filter, modulation, SFX, delay and reverb), many of them emulating vintage digital hardware: the PS1, SNES, Sega CD and Mega Drive sound chips, 90s samplers, failing codecs and scratched CDs. Each effect is one `.dsp` built on [faust2zd2](#faust2zd2)'s `pedal.lib` and its own `hverv.lib`, compiled to `.ZD2` modules tested on the MS-70CDR+, to a [browser auditioner](https://nealstewart.github.io/hverv_effects/), and with [faust2zd22vst](#faust2zd22vst) to a single VST3 plugin for macOS and Windows, published in its releases.
 
 ### [Nemesis](https://github.com/modularev/Nemesis)
 
