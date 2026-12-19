@@ -2766,6 +2766,12 @@ Almost every built-in effect in the FX bank is written in Faust and compiled to 
 
 [SOTA DAW](https://github.com/Ezekeiel32/sotadaw) by [Yeheskel Maor](https://tzpe-portfolio.netlify.app) (GPL-3.0) is a digital audio workstation for Linux, Windows and macOS with a producer agent built in: driven by Claude, GPT or OpenRouter models through MCP tools, it writes arrangements, mixes, renders and measures its own work, and proposes each change as a git commit that the user accepts or rejects. The engine is written in C++20 on Tracktion Engine and JUCE, and its instruments and effects are Faust programs: 134 `.dsp` files ship with it, from acid basses and drum machines to FM keys, banjo, erhu and duduk, compressors, delays and filters, compiled ahead of time to C++ by a script that calls `faust -lang cpp`. An instrument the agent writes is compiled when the song loads, by the interpreter backend of libfaust, and the compile errors are fed back to the agent until it builds. The first public beta was released in November 2026.
 
+### [SuperJam](https://github.com/levtechs/superjam)
+
+<div><a href="https://github.com/levtechs/superjam"><img width="60%" class="mx-auto d-block" src="img/superjam.jpg" alt="SuperJam playing a song: the timeline of sections and parts, the effect blocks, the mixer and the log of what the agent changed"></a> </div>
+
+[SuperJam](https://github.com/levtechs/superjam) by [Lev Smolsky](https://github.com/levtechs) (no licence chosen yet) is an experimental Mac app, written in Rust, for a guitarist who wants to make songs: it listens while you play, keeps the phrases you mark, finds their tempo, key and chords, and adds drums and bass. An AI agent (Claude Code, opencode or any MCP client) does the studio work asked in plain words, and writes new effects as Faust programs. The faustwasm compiler turns each one into a WebAssembly module that the app runs with wasmtime, and its JSON gives the controls and the licences of the library functions used, so a block that pulls in a GPL function carries a warning. The built-in effects (drive, delay, chorus, compressor, gate...) and the eleven synths (808, FM piano, supersaw, wobble...) are Faust programs too.
+
 ### [Synthesizer-synthesizer](https://gitlab.com/dhuck/synthesis-synthesis)
 
 This is a dual-course project for CS378 NLP and CS393P. The goal is to use language model guided program synthesis to synthesize Faust DSP code to ... automatically program synthesizers. Not guaranteed to work. In the slightest.
