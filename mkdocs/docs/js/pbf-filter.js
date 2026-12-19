@@ -1,5 +1,5 @@
-// "Powered by Faust": a permanent link next to every project heading, and a
-// text filter over the project sections.
+// "Powered by Faust": a permanent link next to every project heading, a
+// text filter over the project sections and a "Commercial only" button.
 (function () {
     var input = document.getElementById('pbf-filter');
     var mapEl = document.getElementById('map');
@@ -33,19 +33,69 @@
         }
         if (cur) cur.nodes.push(n); else if (curH2) curH2.desc.push(n);
     }
-    sections.forEach(function (s) { s.text = s.nodes.map(function (n) { return n.textContent; }).join(' ').toLowerCase(); });
-    input.addEventListener('input', function () {
-        var q = input.value.trim().toLowerCase();
-        sections.forEach(function (s) { s.match = !q || s.text.indexOf(q) >= 0; });
-        sections.forEach(function (s) { if (s.level === 'H3' && s.children.length) s.match = s.match || s.children.some(function (c) { return c.match; }); });
-        sections.forEach(function (s) {
-            var show = s.match || (s.parent && s.parent.match && s.parent.text.indexOf(q) >= 0 && !s.parent.children.some(function (c) { return c.text.indexOf(q) >= 0; }));
-            s.nodes.forEach(function (n) { n.classList.toggle('pbf-hidden', !show); });
-        });
-        h2s.forEach(function (h) {
-            if (!h.items.length) return;
-            var any = h.items.some(function (s) { return !s.nodes[0].classList.contains('pbf-hidden'); });
-            [h.el].concat(h.desc).forEach(function (n) { n.classList.toggle('pbf-hidden', !any); });
+    sections.forEach(function (s) {
+        s.text = s.nodes.map(function (n) { return n.textContent; }).join(' ').toLowerCase();
+        s.commercial = s.nodes.some(function (n) {
+            return Array.prototype.some.call(n.querySelectorAll('.badge-success'), function (b) { return b.textContent.trim() === 'Commercial'; });
         });
     });
+    // A project of a group is commercial when it carries the badge or when
+    // the paragraph of its group does.
+    function isCommercial(s) { return s.commercial || !!(s.parent && s.parent.commercial); }
+    // "Commercial only" button: keeps the projects that carry the badge,
+    // together with the text filter.
+    var button = document.getElementById('pbf-commercial');
+    var leaves = sections.filter(function (s) { return !s.children.length; });
+    if (button) {
+        var count = button.querySelector('.pbf-count');
+        if (count) count.textContent = leaves.filter(isCommercial).length;
+    }
+    function commercialOnly() { return !!button && button.getAttribute('aria-pressed') === 'true'; }
+    function apply() {
+        var q = input.value.trim().toLowerCase();
+        var com = commercialOnly();
+        sections.forEach(function (s) { s.textMatch = !q || s.text.indexOf(q) >= 0; });
+        sections.forEach(function (s) {
+            if (s.children.length) return;
+            var p = s.parent;
+            // A query that matches the paragraph of a group, and none of its
+            // projects, shows the whole group.
+            var byGroup = p && p.textMatch && q && !p.children.some(function (c) { return c.textMatch; });
+            s.show = (!com || isCommercial(s)) && (s.textMatch || !!byGroup);
+        });
+        sections.forEach(function (s) { if (s.children.length) s.show = s.children.some(function (c) { return c.show; }); });
+        sections.forEach(function (s) {
+            s.nodes.forEach(function (n) { n.classList.toggle('pbf-hidden', !s.show); });
+            s.el.classList.toggle('pbf-commercial', com && s.show && isCommercial(s));
+        });
+        h2s.forEach(function (h) {
+            // A section without projects (Archive) has nothing commercial.
+            var any = h.items.length ? h.items.some(function (s) { return s.show; }) : !com;
+            [h.el].concat(h.desc).forEach(function (n) { n.classList.toggle('pbf-hidden', !any); });
+        });
+    }
+    input.addEventListener('input', apply);
+    if (button) {
+        button.addEventListener('click', function () {
+            var on = !commercialOnly();
+            button.setAttribute('aria-pressed', on ? 'true' : 'false');
+            button.classList.toggle('active', on);
+            // Keep the choice in the URL (?commercial), so the list can be shared.
+            if (window.history && history.replaceState) {
+                var url = new URL(window.location.href);
+                if (on) url.searchParams.set('commercial', ''); else url.searchParams.delete('commercial');
+                history.replaceState(null, '', url.pathname + url.search.replace('commercial=', 'commercial') + url.hash);
+            }
+            apply();
+            // The list starts below the Featured cards and the map: go to it.
+            if (on && scroll) {
+                var first = h2s.filter(function (h) { return !h.el.classList.contains('pbf-hidden'); })[0];
+                if (first) first.el.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+        // Opened with ?commercial: turn the button on, without scrolling the page.
+        var scroll = false;
+        if (new URLSearchParams(window.location.search).has('commercial')) button.click();
+        scroll = true;
+    }
 })();

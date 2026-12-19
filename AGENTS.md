@@ -57,6 +57,11 @@ contents to the categories (`mkdocs/theme/toc.html`); `js/pbf-filter.js`
 and `css/pbf.css` provide the filter field, the category chips, the
 Featured cards and the `#` link shown next to each project heading, which
 gives the URL of the project on the page (`.../powered-by-faust/#anchor`).
+The "Commercial only" button next to the filter field keeps the entries
+whose paragraph (or whose group's paragraph) carries the `Commercial`
+badge, marks their headings with a green bar, and can be opened directly
+with `.../powered-by-faust/?commercial`: the badge must stay a
+`<span class="badge badge-success">Commercial</span>` for it to work.
 
 ### 1. Find candidates with `faust-gh-search.sh`
 

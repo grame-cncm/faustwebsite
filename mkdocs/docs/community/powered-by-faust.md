@@ -21,7 +21,7 @@ Faust runs in commercial hardware and software, in open-source plugins and instr
 <a class="badge badge-pill badge-light" href="#education">Education <span class="text-muted">10</span></a>
 </div>
 
-<p><input id="pbf-filter" class="form-control" type="search" placeholder="Filter the projects: name, author, platform, library…"></p>
+<div class="pbf-filterbar"><input id="pbf-filter" class="form-control" type="search" placeholder="Filter the projects: name, author, platform, library…"><button id="pbf-commercial" class="btn btn-outline-success" type="button" aria-pressed="false">Commercial only <span class="badge badge-light pbf-count"></span></button></div>
 
 ## Featured
 
