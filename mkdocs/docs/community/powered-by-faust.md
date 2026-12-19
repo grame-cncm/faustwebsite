@@ -811,11 +811,11 @@ Every processor is a Faust program: a loudness leveler following BS.1770, limite
 
 Yet another look-ahead limiter code in Faust. The novel aspect of this limiter is that it uses N cascaded one-pole filters for amplitude profiling, which improves smoothness in the first to N-1 order derivatives and reduces total harmonic distortion. This design uses four cascaded one-pole lowpass filters, following the cut-off correction formula (8.9) found in [Zavalishin 2012].
 
-### [LR_Delay](https://github.com/butchwarns/LR_Delay)
+### [LR_Delay](https://github.com/stoeckley/LR_Delay)
 
-<div><a href="https://github.com/butchwarns/LR_Delay"><img width="20%" class="mx-auto d-block" src="img/LR_Delay.jpg"></a>  </div>
+<div><a href="https://github.com/stoeckley/LR_Delay"><img width="20%" class="mx-auto d-block" src="img/LR_Delay.jpg" alt="The LR_Delay plugin window: volume, drive and width knobs, and pairs of left and right knobs for dry/wet, feedback, delay time and the low-pass and high-pass cutoffs"></a>  </div>
 
-A stereo delay plugin which emphasizes free (non beat-synced) controls for the individual channels. Built with Faust and JUCE.
+LR_Delay by [Butch Warns](https://butchwarns.de) (GPL-3.0) is a stereo delay plugin which emphasizes free (non beat-synced) controls for the individual channels, with a width control between dual mono and stereo and tone shaping in the feedback loop. The DSP is written almost entirely in Faust (`delay.dsp`, with internal oversampling) and compiled to C++ for a JUCE plugin (VST3, AU). The original repository was deleted in 2026: the link points to a [full copy](https://github.com/stoeckley/LR_Delay) of it, with its history, kept by another GitHub user ([archived copy](http://web.archive.org/web/20230128011652/https://github.com/butchwarns/LR_Delay) of the original).
 
 ### master_me and podcast tools
 
