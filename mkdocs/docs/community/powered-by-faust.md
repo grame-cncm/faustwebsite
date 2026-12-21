@@ -1580,7 +1580,7 @@ Studiox-switcher is an input switcher and silence detector for JACK. It can swit
 
 ### [Suhina](https://suhina.org)
 
-<div><a href="https://suhina.org"><img width="80%" class="mx-auto d-block" src="img/suhina.jpg" alt="The Suhina launcher, with MIDI and audio clips above the mixer channels and the device chains"></a> </div>
+<div><a href="https://suhina.org"><img width="80%" class="mx-auto d-block" src="img/suhina.jpg" alt="The Suhina launcher, with its browser, MIDI, guitar and audio tracks, return tracks and mixer"></a> </div>
 
 [Suhina](https://suhina.org) by the [Suhina developers](https://github.com/suhina-daw) (GPL-3.0, [source](https://github.com/suhina-daw/suhina-daw)) is an open-source clip-launching DAW written in Rust for Windows, macOS and Linux, with a launcher and an arrangement timeline, built-in instruments and effects, sandboxed CLAP, VST3 and VST2 hosting, and an MCP interface for AI agents. Instruments and effects can be written in Faust: a `.dsp` file dropped on a track or added from File › Add Faust device… becomes a device, compiled by faust-rs with its Cranelift JIT in the out-of-process plugin host. The Faust controls become the device's parameters and panel, with automation; a program that declares `role "instrument"` plays the track's notes with up to 32 voices, velocity and per-note MPE expression. The source opens in an editor inside the app, and a subset of the Faust libraries ships with it.
 
