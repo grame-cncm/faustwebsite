@@ -1554,6 +1554,10 @@ Radium is a music editor with a new type of interface. It includes a Faust audio
 
 [ShallowGroove](https://github.com/zmk5566/shallowgroove) by [Zhengyang Kenny Ma](https://zmk5566.github.io/) (MIT, [source](https://github.com/zmk5566/shallowgroove)) is a DAW for macOS and Windows built on the idea that everything is a plugin, the DAW included. It records and edits MIDI in a piano roll, launches clips and scenes in a session view, arranges them on a timeline, and can be played from HexBlocks, the author's hexagonal hardware modules of knobs, buttons and sensors; an optional DeepSeek assistant edits notes, arranges clips and helps write patches. Its instruments and effects are Faust programs (the voices of the _Daisy Bell_ and _Korobeiniki_ examples, and a chorus, compressor, delay, EQ, filter, reverb and saturator), compiled with faustwasm: a device's DSP panel opens its Faust source for editing, and the change is heard in the mix, with its waveform, spectrum and spectrogram.
 
+### [signals-dawapi](https://github.com/casuconsulto/signals-dawapi)
+
+[signals-dawapi](https://github.com/casuconsulto/signals-dawapi) by [casuconsulto](https://github.com/casuconsulto) is a deterministic audio engine in Rust: the core of a DAW exposed as an API and a command line rather than a GUI. It models a song project (tracks, patterns, tempo, placement) in JSON, renders it to WAV, and gives the same output sample for sample from the same inputs; a local web UI with AudioWorklet playback and a terminal UI sit on top. Its instruments and effects are written in Faust: the sources are compiled to WebAssembly by the [faustwasm](https://github.com/grame-cncm/faustwasm) `faust2wasm` script, cached by the hash of their source, and run in a `wasmi` host inside the engine. Seven demo programs (bass, drums, lead, pad, drive, gain, low-pass) play a demo song.
+
 ### [Sonobus](https://sonobus.net)
 
 <div><a href="https://sonobus.net"><img width="50%" class="mx-auto d-block" src="img/sonobus.png"></a>  </div>
