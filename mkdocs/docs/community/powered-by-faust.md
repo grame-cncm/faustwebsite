@@ -1193,6 +1193,12 @@ Welcome to FaustSynth, a AU/VST monophonic synthesizer built with the Faust prog
 
 [faust-tx81z](https://sletz.github.io/faust-tx81z/web/) by [Stéphane Letz](https://github.com/sletz) (GPL-3.0, [source](https://github.com/sletz/faust-tx81z)) ports the TX81Z example of the Cmajor toolkit, a 4-operator FM synthesizer with 8 algorithms, 8 waveshapes and 8 voices, to Faust. The voice in `dsp/tx81z.dsp` reproduces the Cmajor envelope state machine, oscillators and algorithm matrix sample for sample, and differential tests compare it with the original patch rendered by `cmaj render` on 111 cases. The project builds a JUCE plugin with `faust2juce` and a native editor, and a WebAssembly version compiled with faust-rs that runs the original Cmajor panel on the Faust engine. It also compares the CPU cost of the Cmajor and Faust engines in C++ and with their JIT compilers.
 
+### [faust-violin](https://sletz.github.io/faust-violin/web/)
+
+<div><a href="https://sletz.github.io/faust-violin/web/"><img width="60%" class="mx-auto d-block" src="img/faust-violin.jpg" alt="The Cremona page in the browser: a 3D violin and bow, the list of pieces and studies, the knobs of the instrument and a keyboard"></a> </div>
+
+[faust-violin](https://sletz.github.io/faust-violin/web/) by [Stéphane Letz](https://github.com/sletz) (MIT, [source](https://github.com/sletz/faust-violin)) ports [Cremona](https://github.com/georgi/violin), a physically modelled solo violin written as one HTML page, to Faust: four strings as digital waveguides with stick-slip bow friction, run four times per sample, a modal body of 208 resonators, an optional hall, and a simulated player with bow strokes, vibrato, tremolo and pizzicato. `dsp/cremona.dsp` has the ten knobs of the page and its note controls; faust-rs compiles it, with the strings, the control rate and the body under `ondemand`. The port matches the original JavaScript model to the last bits of double precision on 62 cases, and the original page, with its 3D view, pieces and recorded violinist, runs on the Faust program compiled to WebAssembly.
+
 ### [Foo YC20](http://foo-yc20.codeforcode.com/)
 
 <a href="http://foo-yc20.codeforcode.com/"><img class="mx-auto d-block" src="img/yc20.jpg" alt="Card image cap"></a>

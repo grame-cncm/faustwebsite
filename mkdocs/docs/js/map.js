@@ -44,6 +44,7 @@ addMarker(45.7640, 4.8357, '<a href="https://www.grame.fr">Faust born in GRAME</
 addMarker(37.4213, -122.1694, '<a href="https://ccrma.stanford.edu">CCRMA</a>, Stanford University, CA, USA', redIcon);
 
 // Add project markers
+addMarker(45.7640, 4.8357, '<a href="#faust-violin">faust-violin</a>, Lyon, France', blueIcon);
 addMarker(45.7640, 4.8357, '<a href="#faust-ceezy">faust-ceezy</a>, Lyon, France', blueIcon);
 addMarker(60.4720, 8.4689, '<a href="#sonic-dreams-synth-remaster">Sonic Dreams: synth remaster</a>, Norway', blueIcon);
 addMarker(50.9375, 6.9603, '<a href="#vibeplugin">VibePlugin</a>, Cologne, Germany', blueIcon);
