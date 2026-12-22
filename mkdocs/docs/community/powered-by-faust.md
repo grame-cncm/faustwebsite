@@ -1169,6 +1169,12 @@ Drumvoice is a percussion instrument LV2 plugin. Drumvoice can also make lots of
 
 A Minimoog Model D emulation with the DSP portion written in Faust and using [JUCE](https://www.juce.com) framework. Moog + Faust = Faug.
 
+### [faust-ceezy](https://sletz.github.io/faust-ceezy/web/)
+
+<div><a href="https://sletz.github.io/faust-ceezy/web/"><img width="60%" class="mx-auto d-block" src="img/faust-ceezy.jpg" alt="The Ceezy panel in the browser: LCD with the tone name, tone memories, the wave, key follow and envelope sliders of the two lines, performance knobs and a keyboard"></a> </div>
+
+[faust-ceezy](https://sletz.github.io/faust-ceezy/web/) by [Stéphane Letz](https://github.com/sletz) (ISC, [source](https://github.com/sletz/faust-ceezy)) ports [ceezy](https://github.com/kunitoki/ceezy) by kunitoki, a phase distortion synthesizer after the Casio CZ-101 written as a Cmajor patch, to Faust: two lines of oscillators bent by phase distortion with 8-step envelopes for pitch, waveshape and volume, ring modulation or noise, vibrato, portamento, and the 32 tones of the original. `dsp/ceezy.dsp` is one voice with the 144 parameters of the patch, and `dsp/effect.dsp` the output stage; faust-rs compiles them, with the second line under `ondemand`. Differential tests against `cmaj render` match the original within −60 dB on 241 cases, and the port runs in the browser as WebAssembly and as a JUCE plugin with the same panel.
+
 ### [faust-fablesynth](https://sletz.github.io/faust-fablesynth/web/)
 
 <div><a href="https://sletz.github.io/faust-fablesynth/web/"><img width="60%" class="mx-auto d-block" src="img/faust-fablesynth.jpg" alt="The EDIT page of the FableSynth WT-1 plugin: two wavetable oscillators drawn in perspective, the sub and noise, the filter response, amplitude and modulation envelopes, an LFO shape and a keyboard"></a> </div>
