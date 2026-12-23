@@ -2376,6 +2376,10 @@ Put on your headset, flip the switch, and play. A real instrument floats before 
 
 Compilers, architectures, bindings, IDE extensions, frameworks and DSP libraries for developers.
 
+### [alembic](https://github.com/nomos-studio/alembic)
+
+[alembic](https://github.com/nomos-studio/alembic) by [nomos-studio](https://github.com/nomos-studio) (EPL-2.0, as its README states) is a Clojure language for writing DSP signal graphs, part of the nomos-studio live-coding platform. A patch is plain Clojure data, built from oscillators, filters and parameters with their ranges, that can be inspected, transformed and saved as EDN, and drawn in a browser. alembic turns it into Faust: it emits the `.dsp` source and calls the `faust` compiler to get a WebAssembly module, which the platform's kairos-grid engine reloads live from a Clojure REPL, a native CLAP plugin built with its own Faust architecture, or C++ to embed. Its examples include a Karplus-Strong string, a shelving EQ, a waveshaper bank and a Ripples-inspired filter.
+
 ### [Amati](https://github.com/glocq/Amati)
 
 <a href="https://github.com/glocq/Amati"><img width="70%" class="mx-auto d-block" src="img/amati.png"></a>
@@ -2761,6 +2765,10 @@ The [Faust agent kit](https://github.com/grame-cncm/faust-agent-kit) by [GRAME](
 <div><a href="https://github.com/Losera/incant-audio"><img width="50%" class="mx-auto d-block" src="img/incant-audio.png"></a> </div>
 
 Incant Audio turns natural language descriptions into real-time VST3 audio effects and polyphonic synthesizers. A prompt is sent to an LLM (Gemini, Groq, OpenRouter, Ollama or Claude), which generates Faust DSP code; the code is validated, JIT-compiled through `libfaust`/LLVM and swapped into the live audio plugin without stopping playback, with generated parameters instantly exposed as host-automatable controls. If compilation fails, the compiler error is fed back to the LLM for automatic repair, up to three retries.
+
+### [InvDSP](https://zmk5566.github.io/InvDSP/)
+
+[InvDSP](https://zmk5566.github.io/InvDSP/) by [Zhengyang Kenny Ma](https://zmk5566.github.io/) (HKUST), the author of [ShallowGroove](#shallowgroove) (MIT, [source](https://github.com/zmk5566/InvDSP), [paper](https://zmk5566.github.io/InvDSP/paper.pdf)), turns an unknown audio effect into an editable Faust program, from recordings of its input and output. A language model proposes Faust signal graphs with bounded control ranges, helped by an index of the 1,052 functions of the Faust libraries; each candidate is compiled once and its sliders are fitted without gradients against a spectral and modulation loss, and the residuals go back to the model for the next revision. It runs on [faustwasm](https://github.com/grame-cncm/faustwasm), with libfaust's LLVM JIT as an option, and its page plays 24 of the generated Faust programs as WebAssembly plugins.
 
 ### [MAGDA](https://github.com/Conceptual-Machines/magda-core)
 
