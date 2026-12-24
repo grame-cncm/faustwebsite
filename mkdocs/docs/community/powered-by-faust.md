@@ -720,6 +720,12 @@ The paper Faust Model of the Echoplex Tape Delay, included in the repo, provides
 
 elysiera by [azur1s](https://github.com/azur1s) (GPL-3.0) is a shimmer reverb plugin in VST3 and CLAP formats, written in Rust with nih-plug and an egui interface after ValhallaDSP's description of the Eno/Lanois shimmer sound. The whole signal path is the Faust program `faust/dsp.dsp`: low-pass and high-pass state-variable filters (`fi.svf`), an echo (`ef.echo`), two pitch shifters (`ef.transpose`, +12 and +5 semitones by default) whose levels are modulated by sine and cosine oscillators swapped between the channels, a volume modulation, and the `re.zita_rev1_stereo` reverb, joined by constant-power dry/wet mixers. The script `faust2params.py` compiles it to Rust (`faust -lang rust`) and generates the plugin's parameter list.
 
+### [faust-vibereverb](https://sletz.github.io/faust-vibereverb/)
+
+<div><a href="https://sletz.github.io/faust-vibereverb/"><img width="60%" class="mx-auto d-block" src="img/faust-vibereverb.jpg" alt="The plugin: the plan of a basilica with its source and listener, the knobs of the room and the mix controls"></a> </div>
+
+[faust-vibereverb](https://sletz.github.io/faust-vibereverb/) by [Stéphane Letz](https://github.com/sletz) (GPL-3.0, [source](https://github.com/sletz/faust-vibereverb)) ports [VibeReverb](https://github.com/pemaceelectro-cmd/VibeReverb) by Pemace Electro, who also made the organs of [faust-vibeorgan](#faust-vibeorgan), to Faust: a reverb computed from a room, with no recorded impulse response. The plan is drawn (a shoebox or up to 16 walls), the materials chosen among 22, the source and the microphones placed. All the signal processing is in the library `roomreverb.lib`, filter design included: early reflections from image sources up to the second order, filtered by the materials and the air, sparse echoes for what the walls scatter, and a feedback delay network of 4 to 32 lines whose filters set the decay in twelve bands; the designs run under `ondemand` with faust-rs, only while a control moves. `vibereverb.dsp` and its surround (5.1, 7.1) and binaural versions run in an iPlug2 plugin (VST3, CLAP, AU, standalone) and in a web page compiled to WebAssembly.
+
 ### [flatten](https://git.sr.ht/~kdsch/flatten/tree)
 
 <div><a href="https://git.sr.ht/~kdsch/flatten/tree"><img width="30%" class="mx-auto d-block" src="img/flatten.png"></a> </div>
@@ -2654,7 +2660,7 @@ Hypercurve is a library allowing you to combine several curve algorithms into a 
 
 ### Karl Hiner
 
-[Karl Hiner](https://github.com/khiner)'s Faust editors, physical audio models of 3D objects, and a converter of Ableton Live projects to Faust.
+[Karl Hiner](https://github.com/khiner)'s Faust editors, physical audio models of 3D objects, a converter of Ableton Live projects to Faust, and the tree-sitter grammar of Faust.
 
 #### [Ableton2DawDreamer](https://github.com/khiner/Ableton2DawDreamer)
 
@@ -2685,6 +2691,10 @@ The generated audio model can be played in real-time by "striking" (clicking) on
 <div><a href="https://github.com/khiner/MeshEditor"><img width="50%" class="mx-auto d-block" src="img/MeshEditor.jpg"></a> </div>
 
 Real-time mesh viewer and editor, using Vulkan and ImGui, and in-progress rigid body audio model, using Faust to render an object audio model to an audio graph.
+
+#### [tree-sitter-faust](https://github.com/khiner/tree-sitter-faust)
+
+[tree-sitter-faust](https://github.com/khiner/tree-sitter-faust) (MIT) is the [tree-sitter](https://tree-sitter.github.io/) grammar of Faust, with which editors highlight and navigate Faust code by its syntax tree. It follows the lexer and parser of Faust 2.95.4 and aims to accept every valid Faust program, with a test corpus checked in CI, and ships highlight, injection and locals queries. It is published on npm and PyPI, with bindings for C, Go, Node.js, Python and Rust and a WebAssembly playground, and it is the Faust parser of [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter), where Neovim users install it with `:TSInstall faust`.
 
 ### [MarteauFX](https://github.com/Simon-L/MfxFaust.lua)
 
