@@ -899,9 +899,9 @@ Version 1.0 is the [accurate Faust reproduction](https://github.com/mzuther/Scre
 
 This signal mangler features a weird kind of overdrive (see source code for exact formula), a hard-clip distortion, LFO-modulated bit reduction and the possibility of calculating the modulo of a signal.
 
-### Slowbass studio emulations
+### Slowbass plugins
 
-[Slowbass](https://github.com/Slowbass) simulates studio hardware, circuit by circuit, in Faust programs compiled into JUCE plugins.
+[Slowbass](https://github.com/Slowbass) writes the sound of VST3 plugins for Cubase in Faust, compiled to C++ inside JUCE: simulations of studio hardware, circuit by circuit, and synthesizers and effects of its own.
 
 #### [1176A](https://github.com/Slowbass/1176A)
 
@@ -915,11 +915,29 @@ This signal mangler features a weird kind of overdrive (see source code for exac
 
 [CalrecEQ](https://github.com/Slowbass/CalrecEQ) is a JUCE VST3 plugin that simulates the DIY version of the Calrec P1549 equalizer. Its Faust program `dsp/calrec_p1549.dsp` implements the four-band EQ independently for each channel.
 
+#### [Fusee](https://github.com/Slowbass/Fusee)
+
+<div><a href="https://github.com/Slowbass/Fusee"><img width="50%" class="mx-auto d-block" src="img/fusee.jpg" alt="The Fusée panel: oscillator, filter, envelope and LFO/arpeggiator sections with gold knobs and switches"></a> </div>
+
+[Fusee](https://github.com/Slowbass/Fusee) (Fusée) is a monophonic synthesizer in the spirit of the small one-oscillator synths whose oscillator multiplies, such as the Waldorf Rocket, without copying any of them: acid basses, leads, one-key chords and arpeggios. Its oscillators (one to eight saws with detune, intervals and chords, hard sync or pulse width modulation), envelopes, LFO and tempo-synced arpeggiator are C++, run at four times the host rate; its self-oscillating 12 dB/octave low-pass, band-pass and high-pass filter, its Boost saturation and its output level are written in Faust in `dsp/fusee.dsp`.
+
 #### [LA500A](https://github.com/Slowbass/LA500A)
 
 <div><a href="https://github.com/Slowbass/LA500A"><img width="60%" class="mx-auto d-block" src="img/la500a.jpg" alt="LA500A compressor interface with an analog-style meter and compression controls"></a> </div>
 
 [LA500A](https://github.com/Slowbass/LA500A) is a JUCE plugin that simulates the JLM Audio LA500A optical compressor and its BIO500v2 input/output board. The audio processing is written in Faust in `dsp/la500a.dsp` and compiled to C++ for the plugin.
+
+#### [SpectralFX](https://github.com/Slowbass/SpectralFX)
+
+<div><a href="https://github.com/Slowbass/SpectralFX"><img width="60%" class="mx-auto d-block" src="img/spectralfx.jpg" alt="The SpectralFX panel: Spectre, Résonateur, Mouvement and Sortie sections of knobs"></a> </div>
+
+[SpectralFX](https://github.com/Slowbass/SpectralFX) is an experimental effect that turns any source into metallic drones and tuned textures: a phase vocoder in C++ freezes, smears, thins, scatters, stretches or shifts the spectrum, then a "dirty resonator" written in Faust in `dsp/resonateur.dsp` tunes it to a note and a chord, with four resonators per channel (a tuned delay loop with all-pass filters for a metallic sound, a brightness filter and soft saturation inside the loop), followed by saturation. A slow modulator, free or synced to the host tempo, moves the settings and can refreeze the spectrum at each cycle.
+
+#### [Stringmachine](https://github.com/Slowbass/Stringmachine)
+
+<div><a href="https://github.com/Slowbass/Stringmachine"><img width="60%" class="mx-auto d-block" src="img/stringmachine.jpg" alt="The Stringmachine panel: a large Caractère knob, eight smaller knobs and a keyboard"></a> </div>
+
+[Stringmachine](https://github.com/Slowbass/Stringmachine) is an instrument that does only string pads, with eight knobs and a volume; its Caractère knob goes from the warm strings of an analog synthesizer, in the spirit of the Prophet, to the hazy strings of a string machine, in the spirit of the Solina. All its sound is written in Faust in `dsp/stringmachine.dsp`: `process` is one voice (three saws spread in stereo, a pulse and a sub-octave or an upper octave, a 24 dB/octave filter, an envelope and flaws of its own controlled by Âge), and `effect` the worn tape and the three-line ensemble chorus applied to all twelve voices.
 
 ### [SNES Echo Simulator](https://github.com/nyanpasu64-backup/snes-echo)
 
