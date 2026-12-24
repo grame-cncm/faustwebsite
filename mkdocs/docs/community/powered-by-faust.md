@@ -1193,6 +1193,12 @@ Welcome to FaustSynth, a AU/VST monophonic synthesizer built with the Faust prog
 
 [faust-tx81z](https://sletz.github.io/faust-tx81z/web/) by [Stéphane Letz](https://github.com/sletz) (GPL-3.0, [source](https://github.com/sletz/faust-tx81z)) ports the TX81Z example of the Cmajor toolkit, a 4-operator FM synthesizer with 8 algorithms, 8 waveshapes and 8 voices, to Faust. The voice in `dsp/tx81z.dsp` reproduces the Cmajor envelope state machine, oscillators and algorithm matrix sample for sample, and differential tests compare it with the original patch rendered by `cmaj render` on 111 cases. The project builds a JUCE plugin with `faust2juce` and a native editor, and a WebAssembly version compiled with faust-rs that runs the original Cmajor panel on the Faust engine. It also compares the CPU cost of the Cmajor and Faust engines in C++ and with their JIT compilers.
 
+### [faust-vibeorgan](https://sletz.github.io/faust-vibeorgan/)
+
+<div><a href="https://sletz.github.io/faust-vibeorgan/"><img width="60%" class="mx-auto d-block" src="img/faust-vibeorgan.jpg" alt="The console of the plugin, with the drawstops, couplers and keys of the French Romantic organ"></a> </div>
+
+[faust-vibeorgan](https://sletz.github.io/faust-vibeorgan/) by [Stéphane Letz](https://github.com/sletz) (GPL-3.0, [source](https://github.com/sletz/faust-vibeorgan)) ports [VibeOrgan](https://github.com/pemaceelectro-cmd/vibeorgan) by Pemace Electro to Faust: ten physically modelled pipe organs, each in its church, with no sample played. The library `pipeorgan.lib` has flue pipes, whose jet and bore loop runs 4 to 16 times per sample under `ondemand` (compiled by faust-rs), reed pipes, bellows that sag with the pallets held open, a tremulant, and churches made of image sources and feedback delay networks; `church_01.dsp` to `church_10.dsp` are the rooms. The port follows the original's equations sample for sample, and costs about the same CPU. The programs run in an iPlug2 plugin (VST3, CLAP, AU and standalone, released for macOS and Windows) with a console of drawstops and couplers, and in a web page compiled to WebAssembly.
+
 ### [faust-violin](https://sletz.github.io/faust-violin/web/)
 
 <div><a href="https://sletz.github.io/faust-violin/web/"><img width="60%" class="mx-auto d-block" src="img/faust-violin.jpg" alt="The Cremona page in the browser: a 3D violin and bow, the list of pieces and studies, the knobs of the instrument and a keyboard"></a> </div>
