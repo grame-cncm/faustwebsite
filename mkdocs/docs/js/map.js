@@ -44,6 +44,9 @@ addMarker(45.7640, 4.8357, '<a href="https://www.grame.fr">Faust born in GRAME</
 addMarker(37.4213, -122.1694, '<a href="https://ccrma.stanford.edu">CCRMA</a>, Stanford University, CA, USA', redIcon);
 
 // Add project markers
+addMarker(42.8333, 12.8333, '<a href="#swagfaust">SwagFaust</a>, Italy', blueIcon);
+addMarker(42.8333, 12.8333, '<a href="#swaghumanizer">SwagHumanizer</a>, Italy', blueIcon);
+addMarker(42.8333, 12.8333, '<a href="#swaglufs">SwagLUFS</a>, Italy', blueIcon);
 addMarker(45.7640, 4.8357, '<a href="#faust-vibereverb">faust-vibereverb</a>, Lyon, France', blueIcon);
 addMarker(46.2276, 2.2137, '<a href="#1176a">1176A</a>, France', blueIcon);
 addMarker(46.2276, 2.2137, '<a href="#calreceq">CalrecEQ</a>, France', blueIcon);

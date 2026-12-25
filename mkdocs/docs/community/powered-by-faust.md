@@ -1015,6 +1015,22 @@ XY Surround Matrix for one Source (Mono Input) with 4 Outputs (Left, Right, Surr
 
 [Sunsetter](https://github.com/jeremyclarkofficial/sunsetter) by [Jeremy Clark (2182kHz)](https://github.com/jeremyclarkofficial) (AGPL-3.0) is a free multi-band reverb for macOS, as an Audio Unit and a VST3 plugin. It splits the audio into four bands at 200, 700 and 2000 Hz, gives each band its own reverb (room, plate, hall, lush or shimmer) with its own pre-delay, size, decay and mix, and sums the bands into a harmonic saturator. The whole DSP is one Faust program, `Sunsetter.dsp`, built on `re.jpverb` with `fi.lowpass` and `fi.highpass` crossovers, `de.fdelay` pre-delays, `ef.transpose` for the shimmer and a `ma.tanh` saturator; the JUCE wrapper reads the parameters, their ranges and their defaults from the `.dsp` file.
 
+### Swag plug-ins
+
+The [Swag plug-ins](https://github.com/sbOogway/swag-plugins) by [Mattia Papaccioli](https://mattiapapaccioli.com) (no license stated) are three VST3 plugins for Windows, built with [iPlug2](#iplug2) and tried in FL Studio, whose DSP is written in Faust.
+
+#### [SwagFaust](https://github.com/sbOogway/swag-plugins/tree/main/SwagFaust)
+
+SwagFaust is a stereo effect and, as SwagFaust Synth, an instrument, both programmed in Faust while they run. The plugin embeds the Faust compiler: its LLVM backend, called through the C API of `faust.dll`, compiles the code in the background, and iPlug2's `IPlugFaust` swaps the running DSP; an error is shown at its line while the last working version keeps playing. The first 64 sliders, buttons and menus become automatable parameters. In the synth, `process` is one voice played through `freq`, `gain` and `gate` and made polyphonic by `mydsp_poly`, with an optional `effect` after the voices. The editor, built on Scintilla, colours and folds the code with [tree-sitter-faust](#tree-sitter-faust), and completes and documents the functions of the Faust libraries. Its examples include [KBVerb](#kbverb).
+
+#### [SwagHumanizer](https://github.com/sbOogway/swag-plugins/tree/main/SwagHumanizer)
+
+SwagHumanizer gives audio the defects of analog equipment: slow random pitch drift with its own LFOs, timing jitter like the wow and flutter of tape, saturation in the manner of a triode, a push-pull stage, a cassette or a transformer, noise that follows the signal, tape dropouts, vinyl crackle and a spring reverb. All of its DSP is one Faust program, `SwagHumanizer.dsp`. The panels are wired with patch cables drawn on the interface, in series or in parallel, and the plugin keeps the same latency for every patch.
+
+#### [SwagLUFS](https://github.com/sbOogway/swag-plugins/tree/main/SwagLUFS)
+
+SwagLUFS is a loudness meter following EBU R128 and ITU-R BS.1770-4: integrated, short-term and momentary loudness, loudness range and true peak, with a 60-second history. Its per-sample work is done in Faust by `SwagLUFS.dsp`, a K-weighting filter designed for the sample rate and the 4x oversampled true-peak filter, compiled to C++ at build time so that the plugin needs no libfaust; the windows, the gating and the histograms are in C++. A test script checks it against the EBU Tech 3341 and 3342 signals at 44.1, 48 and 96 kHz.
+
 ### [Swanky Amp](https://github.com/resonantdsp/swankyamp)
 
 <a href="https://github.com/resonantdsp/swankyamp"><img width="70%" class="mx-auto d-block" src="img/swankyamp.png"></a>
