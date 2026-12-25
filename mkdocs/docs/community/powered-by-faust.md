@@ -1233,6 +1233,12 @@ A Minimoog Model D emulation with the DSP portion written in Faust and using [JU
 
 Welcome to FaustSynth, a AU/VST monophonic synthesizer built with the Faust programming language. This is the project deliverable for PAT 481: Independent Study in Fall 2023.
 
+### [faust-tonewheel](https://sletz.github.io/faust-tonewheel/)
+
+<div><a href="https://sletz.github.io/faust-tonewheel/"><img width="60%" class="mx-auto d-block" src="img/faust-tonewheel.jpg" alt="The plugin: the horn and drum dials, the percussion, vibrato and amplifier controls, the drawbars of both manuals and the pedals, two keyboards and a pedalboard"></a> </div>
+
+[faust-tonewheel](https://sletz.github.io/faust-tonewheel/) by [Stéphane Letz](https://github.com/sletz) (GPL-3.0, [source](https://github.com/sletz/faust-tonewheel)) ports [setBfree](https://github.com/pantherb/setBfree) by Fredrik Kilander, Robin Gareus, Ken Restivo and Will Panther to Faust, following [Lord of the Rinks](https://github.com/chmaha/DSP-Ports-JSFX), its JSFX version by chmaha: a tonewheel organ and its rotary speaker, computed from a model of their parts, with no recording played, after [faust-wurli](#faust-wurli) and [faust-forklift](#faust-forklift). The library `tonewheel.lib` has 91 wheels shared by all the keys and not quite in tune, nine contacts per key that bounce and make the click, crosstalk between neighbouring wheels, the scanner vibrato and chorus, the percussion, a tube overdrive, and a horn and a drum whose sound reaches two microphones straight and from the walls of the cabinet. It compiles with faust-rs and with the C++ compiler of Faust. An iPlug2 plugin (VST3, CLAP, AU, standalone) with the 110 programs of the original and a WebAssembly page run it.
+
 ### [faust-tx81z](https://sletz.github.io/faust-tx81z/web/)
 
 <div><a href="https://sletz.github.io/faust-tx81z/web/"><img width="60%" class="mx-auto d-block" src="img/faust-tx81z.jpg" alt="The TX81Z panel in the browser: LCD with the voice name, algorithm chart, four operator strips with knobs, envelope faders and curves, and a keyboard"></a> </div>
