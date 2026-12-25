@@ -720,6 +720,12 @@ The paper Faust Model of the Echoplex Tape Delay, included in the repo, provides
 
 elysiera by [azur1s](https://github.com/azur1s) (GPL-3.0) is a shimmer reverb plugin in VST3 and CLAP formats, written in Rust with nih-plug and an egui interface after ValhallaDSP's description of the Eno/Lanois shimmer sound. The whole signal path is the Faust program `faust/dsp.dsp`: low-pass and high-pass state-variable filters (`fi.svf`), an echo (`ef.echo`), two pitch shifters (`ef.transpose`, +12 and +5 semitones by default) whose levels are modulated by sine and cosine oscillators swapped between the channels, a volume modulation, and the `re.zita_rev1_stereo` reverb, joined by constant-power dry/wet mixers. The script `faust2params.py` compiles it to Rust (`faust -lang rust`) and generates the plugin's parameter list.
 
+### [faust-sdn](https://sletz.github.io/faust-sdn/)
+
+<div><a href="https://sletz.github.io/faust-sdn/"><img width="60%" class="mx-auto d-block" src="img/faust-sdn.jpg" alt="The plugin: the scattering delay network of a rotunda seen from above, its nodes and delay lines, the network controls and the mix knobs"></a> </div>
+
+[faust-sdn](https://sletz.github.io/faust-sdn/) by [Stéphane Letz](https://github.com/sletz) (GPL-3.0, [source](https://github.com/sletz/faust-sdn)) ports [SDNReverb](https://github.com/pemaceelectro-cmd/SDNReverb) by Pemace Electro to Faust: the room reverb of [faust-vibereverb](#faust-vibereverb) with its late field computed by a scattering delay network that has the shape of the room. A node stands on each wall, on the ceiling and on the floor, and lossless junctions are joined by delay lines as long as the distances, filtered in twelve bands by the materials and the air: 6 nodes and 30 lines in a shoebox, up to 19 nodes and 342 lines in a rotunda. The library `sdnreverb.lib` designs and runs the network under `ondemand` with faust-rs, and its stereo, surround, binaural and Ambisonics programs run in an iPlug2 plugin (VST3, CLAP, AU, standalone) and a WebAssembly page. The method is patented in the United States.
+
 ### [faust-vibereverb](https://sletz.github.io/faust-vibereverb/)
 
 <div><a href="https://sletz.github.io/faust-vibereverb/"><img width="60%" class="mx-auto d-block" src="img/faust-vibereverb.jpg" alt="The plugin: the plan of a basilica with its source and listener, the knobs of the room and the mix controls"></a> </div>
@@ -1209,6 +1215,12 @@ Drumvoice is a percussion instrument LV2 plugin. Drumvoice can also make lots of
 
 A Minimoog Model D emulation with the DSP portion written in Faust and using [JUCE](https://www.juce.com) framework. Moog + Faust = Faug.
 
+### [faust-acid](https://sletz.github.io/faust-acid/)
+
+<div><a href="https://sletz.github.io/faust-acid/"><img width="60%" class="mx-auto d-block" src="img/faust-acid.jpg" alt="The web page while the demo plays: the response of the filter, the knobs, the sixteen steps and a keyboard"></a> </div>
+
+[faust-acid](https://sletz.github.io/faust-acid/) by [Stéphane Letz](https://github.com/sletz) (GPL-3.0, [source](https://github.com/sletz/faust-acid)) ports [Open303](https://github.com/RobinSchmidt/Open303) by Robin Schmidt to Faust, following [Acid Reign](https://github.com/chmaha/DSP-Ports-JSFX), its JSFX version by chmaha: an acid bass synthesizer and its sixteen-step sequencer, computed from a model of their circuits, with no recording played. The library `acid.lib` holds a saw-to-square oscillator, a four-pole ladder filter with a high-pass in its feedback, oversampled four times, accents that build up, slides between notes, and the sequencer with sixteen patterns, all in Faust. `dsp/acid.dsp` is what the page and the plugin run, `dsp/voice.dsp` the synthesizer alone. It compiles with [faust-rs](https://github.com/grame-cncm/faust-rs) and the C++ compiler, runs as an iPlug2 plugin (VST3, CLAP, AU, standalone) and as a WebAssembly page, and is checked against the original JSFX.
+
 ### [faust-ceezy](https://sletz.github.io/faust-ceezy/web/)
 
 <div><a href="https://sletz.github.io/faust-ceezy/web/"><img width="60%" class="mx-auto d-block" src="img/faust-ceezy.jpg" alt="The Ceezy panel in the browser: LCD with the tone name, tone memories, the wave, key follow and envelope sliders of the two lines, performance knobs and a keyboard"></a> </div>
@@ -1226,6 +1238,12 @@ A Minimoog Model D emulation with the DSP portion written in Faust and using [JU
 <div><a href="https://sletz.github.io/faust-forklift/"><img width="60%" class="mx-auto d-block" src="img/faust-forklift.jpg" alt="The plugin: the row of tines and their pickups, the four instrument buttons, the Tines, Case and Vibrato knobs and a keyboard"></a> </div>
 
 [faust-forklift](https://sletz.github.io/faust-forklift/) by [Stéphane Letz](https://github.com/sletz) (GPL-3.0, [source](https://github.com/sletz/faust-forklift)) ports [Frodhes](https://github.com/leonardoMirabal/frodhes) by Leonardo Mirabal to Faust, following [Fork Lift](https://github.com/chmaha/DSP-Ports-JSFX), its JSFX version by chmaha: a tine electric piano of the 1970s computed from a physical model, with no recording played, the companion of [faust-wurli](#faust-wurli). The library `forklift.lib` models each of the 88 tines with the four partials of the rod and its tone bar, the blow of the hammer, the magnetic pickup whose flux gives loud notes their bark, and the cabinets of four instruments (stage, suitcase, early felt, bright preamplifier) with their vibrato and tremolo. It needs [faust-rs](https://github.com/grame-cncm/faust-rs), which computes what a strike sets in `ondemand`. An iPlug2 plugin (VST3, CLAP, AU, standalone) and a WebAssembly page run it, checked against the original JSFX.
+
+### [faust-kickback](https://sletz.github.io/faust-kickback/)
+
+<div><a href="https://sletz.github.io/faust-kickback/"><img width="55%" class="mx-auto d-block" src="img/faust-kickback.jpg" alt="The web page while the demo plays: the sixteen instruments of the kit 80, their knobs, and the steps of a rhythm"></a> </div>
+
+[faust-kickback](https://sletz.github.io/faust-kickback/) by [Stéphane Letz](https://github.com/sletz) (AGPL-3.0, [source](https://github.com/sletz/faust-kickback)) ports [Kick Back](https://github.com/chmaha/DSP-Ports-JSFX), chmaha's JSFX version of [Mz808](https://github.com/simozzer/Mz808) by Simon Moscrop and of the drum machine of [KoniSynth](https://github.com/k0n1m4k1/KoniSynth) by k0n1m4k1, to Faust: three analog rhythm machines and their sequencer, computed from models of their circuits, the companion of [faust-acid](#faust-acid). In the library `kickback.lib`, a short pulse strikes resonators, six square waves give the metal of the cymbal, cowbell and hats, and the rest is filtered noise; the kit 80 has sixteen instruments, the kits 78 and 66 fifteen each, and the sequencer 29 rhythms with swing and accents, all in Faust. It compiles with [faust-rs](https://github.com/grame-cncm/faust-rs) and the C++ compiler, and runs as an iPlug2 plugin (VST3, CLAP, AU, standalone) and as a WebAssembly page.
 
 ### [FaustSynth](https://github.com/ZhiyuAlexZhang/FaustSynth)
 
