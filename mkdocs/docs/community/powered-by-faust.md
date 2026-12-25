@@ -1221,6 +1221,12 @@ A Minimoog Model D emulation with the DSP portion written in Faust and using [JU
 
 [faust-fablesynth](https://sletz.github.io/faust-fablesynth/web/) by [Stéphane Letz](https://github.com/sletz) (AGPL-3.0, [source](https://github.com/sletz/faust-fablesynth)) ports the WT-1 wavetable synthesizer of [FableSynth](https://github.com/georgi/fablesynth) to Faust: two morphing wavetable oscillators with ten warp modes and unison, two filters, three envelopes, four LFOs, a 16-slot modulation matrix, an effect chain with an 8× oversampled drive, tape echo and reverbs, and the 69 factory presets. `dsp/fablesynth.dsp` is one voice and `dsp/effect.dsp` the effect chain. Both are compiled by faust-rs, and the voice wraps what a patch does not use in `ondemand`, so that it costs a few percent of a core. The port is compared with the original engine on every preset, and runs in the browser as WebAssembly and as a JUCE plugin.
 
+### [faust-forklift](https://sletz.github.io/faust-forklift/)
+
+<div><a href="https://sletz.github.io/faust-forklift/"><img width="60%" class="mx-auto d-block" src="img/faust-forklift.jpg" alt="The plugin: the row of tines and their pickups, the four instrument buttons, the Tines, Case and Vibrato knobs and a keyboard"></a> </div>
+
+[faust-forklift](https://sletz.github.io/faust-forklift/) by [Stéphane Letz](https://github.com/sletz) (GPL-3.0, [source](https://github.com/sletz/faust-forklift)) ports [Frodhes](https://github.com/leonardoMirabal/frodhes) by Leonardo Mirabal to Faust, following [Fork Lift](https://github.com/chmaha/DSP-Ports-JSFX), its JSFX version by chmaha: a tine electric piano of the 1970s computed from a physical model, with no recording played, the companion of [faust-wurli](#faust-wurli). The library `forklift.lib` models each of the 88 tines with the four partials of the rod and its tone bar, the blow of the hammer, the magnetic pickup whose flux gives loud notes their bark, and the cabinets of four instruments (stage, suitcase, early felt, bright preamplifier) with their vibrato and tremolo. It needs [faust-rs](https://github.com/grame-cncm/faust-rs), which computes what a strike sets in `ondemand`. An iPlug2 plugin (VST3, CLAP, AU, standalone) and a WebAssembly page run it, checked against the original JSFX.
+
 ### [FaustSynth](https://github.com/ZhiyuAlexZhang/FaustSynth)
 
 <div><a href="https://github.com/ZhiyuAlexZhang/FaustSynth"><img width="40%" class="mx-auto d-block" src="img/FaustSynth.jpg"></a> </div>
