@@ -2250,6 +2250,12 @@ A piece by [Peter Salomonsen](https://github.com/petersalomonsen), composed on s
 
 [Pharo](https://pharo.org) is a pure object-oriented programming language and a powerful environment, focused on simplicity and immediate feedback (think IDE and OS rolled into one). Phausto allows to use Faust inside Pharo.
 
+### [piezo](https://synth.esse.dev)
+
+<div><a href="https://synth.esse.dev"><img width="60%" class="mx-auto d-block" src="img/piezo.jpg" alt="A patch in piezo: modules on the canvas, cables colored by signal, the module catalog on the left"></a> </div>
+
+[piezo](https://synth.esse.dev) by [Simone Salerno](https://esse.dev/) (MIT, [source](https://github.com/essedev/piezo)) is a modular synthesizer in the browser that a coding agent plays with you over MCP: asked for the music of a video or a loop for a game, the agent writes songs and patches as notes, tracks and curves, timed to the cuts, and changes only what you ask. Patches of 50 modules on an endless canvas make 32 ready voices, and songs of up to 16 tracks export as WAV, FLAC, stems or seamless loops. Its audio engine is C++ and 41 Faust modules (`engine/modules/*.dsp`: oscillators, filters, delay, chorus, compressor, drums...), built on the Faust libraries and compiled to a single WebAssembly file that runs in an AudioWorklet in the page and with wasmtime on the server, so a song renders to the same samples in both.
+
 ### [ProtoFaust](https://github.com/mzuther/ProtoFaust)
 
 <div><a href="https://github.com/mzuther/ProtoFaust"><img width="35%" class="mx-auto d-block" src="img/protofaust.png" alt="The ProtoFaust module in VCV Rack, with its inputs, outputs, knobs and switches"></a> </div>
