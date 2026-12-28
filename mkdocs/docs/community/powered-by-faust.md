@@ -1698,11 +1698,11 @@ tubeAmp Designer by [Oleg Kapitonov](https://kpp-tubeamp.com) (GPL-3.0-or-later)
 
 Typebeat is a virtual groovebox that’s entirely keyboard-operated. Typebeat draws inspiration from two computing environments. Effects are developped in Faust then generated as [Rust modules](https://github.com/kofigumbs/typebeat/tree/main/src/effects).
 
-### [VultureTracker](https://github.com/shadoh420/VultureTracker)
+### [VultureTracker](https://github.com/shadohT1/VultureTracker)
 
-<div><a href="https://github.com/shadoh420/VultureTracker"><img width="60%" class="mx-auto d-block" src="img/vulturetracker.jpg" alt="The VultureTracker pattern view: drum, bass, arpeggio and pad channels, with the tabs of the other views, among them FAUST, at the top"></a> </div>
+<div><a href="https://github.com/shadohT1/VultureTracker"><img width="60%" class="mx-auto d-block" src="img/vulturetracker.jpg" alt="The VultureTracker pattern view: drum, bass, arpeggio and pad channels, with the tabs of the other views, among them FAUST, at the top"></a> </div>
 
-[VultureTracker](https://github.com/shadoh420/VultureTracker) (MIT) is a music tracker for Windows with pattern, score and tablature views, whose songs are readable YAML files compiled to Impulse Tracker modules and played through libopenmpt; an optional agent panel works on the open song. Its sounds can be generated in Faust: the compiler, as the faustwasm package, is fetched on demand, a FAUST tab plays the code live, and `faust:` sample recipes render notes offline into samples, with examples of an acid bass, kick, marimba, nylon guitar, organ, pluck and OPL2-style voice.
+[VultureTracker](https://github.com/shadohT1/VultureTracker) (MIT) is a music tracker for Windows with pattern, score and tablature views, whose songs are readable YAML files compiled to Impulse Tracker modules and played through libopenmpt; an optional agent panel works on the open song. Its sounds can be generated in Faust: the compiler, as the faustwasm package, is fetched on demand, a FAUST tab plays the code live, and `faust:` sample recipes render notes offline into samples, with examples of an acid bass, kick, marimba, nylon guitar, organ, pluck and OPL2-style voice.
 
 ### [Zrythm](https://github.com/zrythm/zrythm)
 
