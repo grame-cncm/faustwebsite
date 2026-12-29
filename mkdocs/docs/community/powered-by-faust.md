@@ -873,6 +873,12 @@ This is a simple implementation of a Regalia-Mitra filter bank using 3rd order C
 
 Pult EQ is a free and open source Pultec style tube EQ VST3 plugin (64bit) for Linux and Windows. Pult EQ is not made for fine detailed work, but for adding mojo and sound coloration. Pult EQ is based on the Pultec EQ example of the [Wave Digital Filter](https://faustlibraries.grame.fr/libs/wdmodels/) model library in FAUST and on the airwindows Tube2 saturation.
 
+### [Racktifier](https://github.com/Varcain/Racktifier.lv2)
+
+<div><a href="https://github.com/Varcain/Racktifier.lv2"><img width="60%" class="mx-auto d-block" src="img/racktifier.jpg" alt="The Racktifier front panel: Channel and Mode switches, then Input, Drive, Low, Mid, High, Presence, Master, Resonance and Output knobs"></a> </div>
+
+[Racktifier](https://github.com/Varcain/Racktifier.lv2) by [Kamil Lulko](https://github.com/Varcain) (GPL-3.0), the author of [DoubleTracker](#doubletracker), is a high-gain guitar amp simulator for Linux, as an LV2 plugin with an X11 interface and a MODGUI, and as a VST3. It has two channels, Orange and Red, three modes, Vintage, Raw and Modern, and a front panel of Input, Drive, three-band tone stack, Presence, Master, Resonance and Output. The whole amp is written in Faust and oversampled four times (`faust/racktifier.dsp`): an input stage, 12AX7 triode stages on the Koren tube model with their Miller capacitance, a cathode follower, a tone stack whose capacitor states are solved together with the loaded Master, and a push-pull 6L6 power stage with its phase inverter, output transformer, negative feedback and a full-wave rectifier and choke supply, each in its own library. Its interface is built with DPF.
+
 ### [RCVerb ("ReaClassical Verb")](https://github.com/chmaha/RCverb)
 
 <div><a href="https://github.com/chmaha/RCverb"><img width="80%" class="mx-auto d-block" src="img/RCVerb.png"></a> </div>
