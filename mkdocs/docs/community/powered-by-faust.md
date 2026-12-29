@@ -1867,6 +1867,12 @@ React Web Audio Guitar Studio is an online real-time Web Audio based all-in-one 
 
 [Sourdaw](https://www.sourdaw.studio/) is an open-source digital audio workstation for desktop Chromium browsers, with an Electron desktop shell. It combines multitrack recording and arrangement, MIDI editing, a mixer, routing, automation, built-in instruments and effects, and peer-to-peer collaboration. An integrated AI agent can assist with production tasks through natural-language requests. Its Faust instruments and effects, including FM synthesis, electric piano, reverbs, delays and dynamics processors, are compiled on demand to WebAssembly AudioWorklets using [faustwasm](https://github.com/grame-cncm/faustwasm).
 
+### [Speaker Test](https://www.akari-audio.de/en/speaker-test/)
+
+<div><a href="https://www.akari-audio.de/en/speaker-test/"><img width="45%" class="mx-auto d-block" src="img/speaker-test.jpg" alt="Two loudspeakers on stands with a measurement microphone between them"></a> </div>
+
+[Speaker Test](https://www.akari-audio.de/en/speaker-test/) by [Akari Events](https://www.akari-audio.de/en/), a sound system rental company in Berlin (MIT, [source](https://github.com/akarievents/speaker-test)), is a loudspeaker test in the browser, in English and German: left and right, pink noise, a test tone from 20 Hz to 20 kHz, a 30-second sweep, bass steps and a polarity check. All the signals come from one short Faust program, `testtones.dsp` (`no.pink_noise`, `os.osc`, a logarithmic sweep, low-passed noise for the polarity check), with the same RMS level so that nothing jumps when switching; it is compiled to a WebAssembly module of 8 KB that runs in an AudioWorklet, and a Node script measures the level, frequency and polarity of each signal.
+
 ### [Stellate](https://stellate.app)
 
 <div><a href="https://stellate.app"><img width="55%" class="mx-auto d-block" src="img/stellate.jpg" alt="Stellate in the browser: a globe centered on Rome for Gregorian chant in 600, above a list of genres with their date and city, and a transport bar"></a> </div>
