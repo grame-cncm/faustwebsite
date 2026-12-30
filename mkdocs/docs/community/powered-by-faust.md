@@ -2349,12 +2349,6 @@ Snd-RT is the realtime extension for the sound editor SND and consists of two pa
 - the RT Engine - An engine for doing realtime signal processing.
 - the RT Compiler - A compiler for a scheme-like programming language to generate realtime-safe code understood by the RT Engine.
 
-### [Sonular](https://sonular.app)
-
-<div><a href="https://sonular.app"><img width="55%" class="mx-auto d-block" src="img/sonular.jpg" alt="Sonular in the browser with the Welcome! patch: sequencers, oscillators, VCAs, envelope, mixer, delay and reverb modules joined by cables, module browser on the left"></a> </div>
-
-[Sonular](https://sonular.app) by [BenDS1984](https://github.com/BenDS1984) (GPL-3.0, [source](https://github.com/BenDS1984/sonular)) is a modular DAW that runs in the browser, online and, once installed as a Progressive Web App, offline: modules are patched together with cables, and arranging the result on a timeline is planned. The interface is written in Svelte and TypeScript, and the DSP in Faust, compiled to WebAssembly at build time and hosted by a single engine in an AudioWorklet, where modules that are not heard are not computed. The project is in early development: it has its first modules, and notes on writing a module in Faust. The same author's [Project X](https://github.com/BenDS1984/ProjectX) (GPL-3.0) is an Android synthesizer for tablets, also early, with two wavetable oscillators: its sound engine is a Faust program, `voice.dsp`, with audio output through Oboe and an interface in Jetpack Compose.
-
 ### [SuperCollider sc3-plugins](https://supercollider.github.io/sc3-plugins/)
 
 <div><a href="https://github.com/supercollider/sc3-plugins/tree/main/source/DEINDUGens"><img width="60%" class="mx-auto d-block" src="img/sc3-plugins.jpg" alt="Block diagram of the Greyhole reverb, drawn by the Faust compiler: three diffusers in series and two modulated feedback delay lines"></a> </div>
@@ -3369,3 +3363,4 @@ Projects whose page has disappeared, kept here with a link to an archived copy w
 - **Dynamic PedalBoard**, a guitar pedal board for the browser from the WASABI project at Université Côte d'Azur (Michel Buffa and others, Web Audio Conference 2018), whose Web Audio plugins included Faust effects such as the Zita reverb, GreyHole and pitch shifters: its [page](https://wasabi.i3s.unice.fr/dynamicPedalboard/) still opens but no longer shows its plugins or pedal board, as it relied on HTML Imports, which current browsers have dropped ([source](https://github.com/guizmo2000/TER-Pedalboard-creation/tree/dynamicLoading), [archived copy](http://web.archive.org/web/20220308033259/https://wasabi.i3s.unice.fr/dynamicPedalboard/)).
 - **Greek Freq** by +/Minus, an Audio Unit and VST3 filter plugin whose engine was a single Faust program: repository deleted in 2026, no archived copy.
 - **Joué Music Instruments**, the Joué Play expressive MIDI controller, part of whose audio effects were coded in Faust: [archived copy](http://web.archive.org/web/20250209205822/https://jouemusic.com/en) (the company closed at the end of 2024).
+- **Sonular** by BenDS1984, a modular DAW for the browser whose modules were Faust programs compiled to WebAssembly and run in one AudioWorklet: [archived copy](http://web.archive.org/web/20261116220126/https://sonular.app/) (site and repository gone in December 2026). The same author's [Project X](https://github.com/BenDS1984/ProjectX), an Android synthesizer whose sound engine is a Faust program, is still online.
