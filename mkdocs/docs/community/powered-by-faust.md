@@ -675,10 +675,6 @@ XUiDesigner could now parse faust (.dsp) files and generate a full LV2 Bundle fo
 
 [Why Cry?](https://github.com/dataforte-audio/why-cry) is a switchless inductor wah, with a modgui, played from a MIDI expression pedal: it engages when the treadle moves and returns to bypass when it is parked at the heel. It carries six traced circuits, among them the Vox V847, the Clyde McCoy, the Dunlop GCB-95 and the Colorsound wah. A Python script solves each circuit symbolically into a fifth-order transfer function of the treadle position; the wrapper evaluates it once per block and hands the coefficients of one biquad and three first-order sections to the Faust DSP, `src/whycry.dsp`.
 
-### [DoubleTracker](https://github.com/Varcain/doubletracker.lv2)
-
-[DoubleTracker](https://github.com/Varcain/doubletracker.lv2) by [Kamil Lulko](https://github.com/Varcain) (GPL-3.0) is an LV2 plugin that simulates, from a single take, a guitar part played twice and panned hard left and right. The mono input goes dry to the left channel, and to the right goes a copy made to differ from it: a slowly wandering micro-delay of 5 to 60 ms for the timing, eight first-order all-pass filters with LFO-modulated coefficients for the phase, a noise-modulated delay line for a pitch drift that grows on sustained notes through onset detection, a wandering high shelf, asymmetric saturation and a transient softener. The plugin is a single Faust program compiled with `faust2lv2`, and its four controls are the timing, the push (depth and speed of the phase modulation), the onset sensitivity and the output gain.
-
 ### [DPF-Fadeli](https://github.com/DISTRHO/Fadeli)
 
 An experiment with Faust Demo Library content as DPF plugins. Basically glueing a few different projects together, to compile Faust DSP programs in several plugins format: LADSPA, LV2, VST2, VST3, [CLAP](https://www.bitwig.com/stories/clap-the-new-audio-plug-in-standard-201/):
@@ -791,6 +787,26 @@ A classic analog phaser effect. This is an analog phaser with similarity to the 
 
 This is a virtual-analog string ensemble synthesizer. The implementation is based on a digital model designed by Peter Whiting. The improvement of the model adds various abilities, in particular a virtual-analog emulation of the bucket brigade delay circuit. Most of the [DSP code](https://github.com/jpcima/string-machine/tree/master/sources/dsp) is developed using Faust. Three VST or LV2 are generated: **string-machine**, **string-machine-chorus** and **string-machine-chorus-stereo**.
 
+### Kamil Lulko
+
+Guitar plugins for Linux by [Kamil Lulko](https://github.com/Varcain) (GPL-3.0), each written entirely in Faust and built with `faust2lv2`: a double-tracking effect and two high-gain amp simulators, the amps also as VST3, with an interface built with DPF and a MODGUI.
+
+#### [California Modern](https://github.com/Varcain/california-modern.lv2)
+
+<div><a href="https://github.com/Varcain/california-modern.lv2"><img width="60%" class="mx-auto d-block" src="img/california-modern.jpg" alt="The California Modern front panel on diamond plate: Power switch with its red light, then Input, Gain, Bass, Mid, Treble, Presence, Master and Output knobs"></a> </div>
+
+[California Modern](https://github.com/Varcain/california-modern.lv2) is a mono high-gain guitar amp for Linux x86-64, as an LV2 plugin with an X11 interface and a MODGUI, and as a VST3, with Input, Gain, Bass, Mid, Treble, Presence, Master and Output controls. The whole amp is written in Faust and compiled in double precision (`faust/california_modern.dsp` and fifteen libraries): triode stages oversampled through halfband filter pairs, the Gain pot with its bright capacitor, a cathode follower, tone stack, Master and phase inverter input solved together, a push-pull 6L6 stage with its screen resistors driving a reflected speaker load, and a diode-rectified supply whose reservoirs and choke sag with the current drawn. It reports its 36 frames of latency to the host and crossfades its bypass over 5 ms.
+
+#### [DoubleTracker](https://github.com/Varcain/doubletracker.lv2)
+
+[DoubleTracker](https://github.com/Varcain/doubletracker.lv2) is an LV2 plugin that simulates, from a single take, a guitar part played twice and panned hard left and right. The mono input goes dry to the left channel, and to the right goes a copy made to differ from it: a slowly wandering micro-delay of 5 to 60 ms for the timing, eight first-order all-pass filters with LFO-modulated coefficients for the phase, a noise-modulated delay line for a pitch drift that grows on sustained notes through onset detection, a wandering high shelf, asymmetric saturation and a transient softener. The plugin is a single Faust program compiled with `faust2lv2`, and its four controls are the timing, the push (depth and speed of the phase modulation), the onset sensitivity and the output gain.
+
+#### [Racktifier](https://github.com/Varcain/Racktifier.lv2)
+
+<div><a href="https://github.com/Varcain/Racktifier.lv2"><img width="60%" class="mx-auto d-block" src="img/racktifier.jpg" alt="The Racktifier front panel: Channel and Mode switches, then Input, Drive, Low, Mid, High, Presence, Master, Resonance and Output knobs"></a> </div>
+
+[Racktifier](https://github.com/Varcain/Racktifier.lv2) is a high-gain guitar amp simulator for Linux, as an LV2 plugin with an X11 interface and a MODGUI, and as a VST3. It has two channels, Orange and Red, three modes, Vintage, Raw and Modern, and a front panel of Input, Drive, three-band tone stack, Presence, Master, Resonance and Output. The whole amp is written in Faust and oversampled four times (`faust/racktifier.dsp`): an input stage, 12AX7 triode stages on the Koren tube model with their Miller capacitance, a cathode follower, a tone stack whose capacitor states are solved together with the loaded Master, and a push-pull 6L6 power stage with its phase inverter, output transformer, negative feedback and a full-wave rectifier and choke supply, each in its own library. Its interface is built with DPF.
+
 ### [Kapitonov Plugins Pack](https://github.com/olegkapitonov/Kapitonov-Plugins-Pack)
 
 <div><a href="https://github.com/olegkapitonov/Kapitonov-Plugins-Pack"><img width="45%" class="mx-auto d-block" src="img/Kapitonov.jpg"></a>  </div>
@@ -872,12 +888,6 @@ This is a simple implementation of a Regalia-Mitra filter bank using 3rd order C
 <div><a href="https://github.com/consint/Pult-EQ"><img width="60%" class="mx-auto d-block" src="img/pulteq.png"></a> </div>
 
 Pult EQ is a free and open source Pultec style tube EQ VST3 plugin (64bit) for Linux and Windows. Pult EQ is not made for fine detailed work, but for adding mojo and sound coloration. Pult EQ is based on the Pultec EQ example of the [Wave Digital Filter](https://faustlibraries.grame.fr/libs/wdmodels/) model library in FAUST and on the airwindows Tube2 saturation.
-
-### [Racktifier](https://github.com/Varcain/Racktifier.lv2)
-
-<div><a href="https://github.com/Varcain/Racktifier.lv2"><img width="60%" class="mx-auto d-block" src="img/racktifier.jpg" alt="The Racktifier front panel: Channel and Mode switches, then Input, Drive, Low, Mid, High, Presence, Master, Resonance and Output knobs"></a> </div>
-
-[Racktifier](https://github.com/Varcain/Racktifier.lv2) by [Kamil Lulko](https://github.com/Varcain) (GPL-3.0), the author of [DoubleTracker](#doubletracker), is a high-gain guitar amp simulator for Linux, as an LV2 plugin with an X11 interface and a MODGUI, and as a VST3. It has two channels, Orange and Red, three modes, Vintage, Raw and Modern, and a front panel of Input, Drive, three-band tone stack, Presence, Master, Resonance and Output. The whole amp is written in Faust and oversampled four times (`faust/racktifier.dsp`): an input stage, 12AX7 triode stages on the Koren tube model with their Miller capacitance, a cathode follower, a tone stack whose capacitor states are solved together with the loaded Master, and a push-pull 6L6 power stage with its phase inverter, output transformer, negative feedback and a full-wave rectifier and choke supply, each in its own library. Its interface is built with DPF.
 
 ### [RCVerb ("ReaClassical Verb")](https://github.com/chmaha/RCverb)
 
