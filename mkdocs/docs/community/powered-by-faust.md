@@ -1815,11 +1815,11 @@ It uses the WebAudio API for sound generation and the [Faust language](http://bl
 
 A virtual harpsichord based on Karplus-Strong string synthesis, implemented [in Faust](https://github.com/spaskalev/karpsichord/blob/main/karpsichord.dsp) and once [running in the Web](http://web.archive.org/web/20220601104831/https://spaskalev.com/Karpsichord/) (archived copy).
 
-### [live-mix](https://kieranklaassen.github.io/live-mix/)
+### [live-mix](https://kieranklaassen.github.io/kkfonie-studio/)
 
-<div><a href="https://kieranklaassen.github.io/live-mix/"><img width="60%" class="mx-auto d-block" src="img/live-mix.jpg" alt="Ten live-mix effects drawn as pedals with their knobs and displays: Shimmer, Tape Echo, Underwater, Seasons, Constellation, Prism, Rotary, Fog, Howl and Octaves"></a> </div>
+<div><a href="https://kieranklaassen.github.io/kkfonie-studio/"><img width="60%" class="mx-auto d-block" src="img/live-mix.jpg" alt="Ten live-mix effects drawn as pedals with their knobs and displays: Shimmer, Tape Echo, Underwater, Seasons, Constellation, Prism, Rotary, Fog, Howl and Octaves"></a> </div>
 
-[live-mix](https://kieranklaassen.github.io/live-mix/) by [Kieran Klaassen](http://www.kieranklaassen.com) (MIT, [source](https://github.com/kieranklaassen/live-mix)) is a mixing engine for the browser, a TypeScript library on Web Audio and AudioWorklet: tracks, groups, sends and returns feed a master with a limiter and LUFS meters, a transport schedules clips, automation lanes and modulators move any parameter, and every capability is a tool that an AI agent can call. Its devices can be native Web Audio nodes, WAM 2.0 plugins, or WebAssembly modules built from C++ or Faust behind one flat C interface in an AudioWorklet; among its stock devices, the hall reverb and the FET limiter are Faust programs compiled to C++ and then to WebAssembly.
+[live-mix](https://kieranklaassen.github.io/kkfonie-studio/) by [Kieran Klaassen](http://www.kieranklaassen.com) (MIT, [source](https://github.com/kieranklaassen/kkfonie-studio)) is a mixing engine for the browser, a TypeScript library on Web Audio and AudioWorklet: tracks, groups, sends and returns feed a master with a limiter and LUFS meters, a transport schedules clips, automation lanes and modulators move any parameter, and every capability is a tool that an AI agent can call. Its devices can be native Web Audio nodes, WAM 2.0 plugins, or WebAssembly modules built from C++ or Faust behind one flat C interface in an AudioWorklet; among its stock devices, the hall reverb and the FET limiter are Faust programs compiled to C++ and then to WebAssembly.
 
 ### [Melofably](https://github.com/AboubakarArisar/Melofably)
 
