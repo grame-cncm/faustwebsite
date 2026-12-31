@@ -204,6 +204,8 @@ faustilogue by [Nick Smallbone](https://smallbone.se/) (no license stated) conve
 
 ### labeth
 
+<div><a href="https://labeth.github.io/open-helixlt/"><img width="60%" class="mx-auto d-block" src="img/labeth.jpg" alt="Sound Studio: the sound library sorted by kind on the left, a list of drives with their waveforms and DSP use in the middle, and the knobs of Dual Drive on the right"></a> </div>
+
 Open-source tools and sounds by [labeth](https://github.com/labeth) for the Analog Devices SHARC DSPs found in effects processors, written from the public manuals: a compiler toolchain that takes Faust programs, a library of sounds written in Faust and a studio to make them, the last two for the unofficial [open-helixlt](https://labeth.github.io/open-helixlt/) firmware of the Line 6 Helix LT and for the HX Stomp. The sounds and the studio have run in a simulator only, never on a real unit.
 
 #### [open-sharc-sounds](https://github.com/labeth/open-sharc-sounds)
