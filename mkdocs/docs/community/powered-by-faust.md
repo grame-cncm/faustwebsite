@@ -202,6 +202,22 @@ faustilogue by [Nick Smallbone](https://smallbone.se/) (no license stated) conve
 
 <span class="badge badge-success">Commercial</span> The Hothouse DSP Platform Kit by Cleveland Music Co. is a DIY kit designed for creating custom digital audio effects pedals. It embeds the Electrosmith [Daisy Seed](https://docs.daisy.audio/hardware/Seed/) processor and has stereo I/O, MIDI compatibility, and support for custom code development. This open-source platform is ideal for hobbyists and developers seeking to experiment with DSP algorithms. Thanks fo the [faust2hothouse](https://github.com/grame-cncm/faust/tree/master-dev/architecture/hothouse) script, the pedal can be programmed with Faust.
 
+### labeth
+
+Open-source tools and sounds by [labeth](https://github.com/labeth) for the Analog Devices SHARC DSPs found in effects processors, written from the public manuals: a compiler toolchain that takes Faust programs, a library of sounds written in Faust and a studio to make them, the last two for the unofficial [open-helixlt](https://labeth.github.io/open-helixlt/) firmware of the Line 6 Helix LT and for the HX Stomp. The sounds and the studio have run in a simulator only, never on a real unit.
+
+#### [open-sharc-sounds](https://github.com/labeth/open-sharc-sounds)
+
+[open-sharc-sounds](https://github.com/labeth/open-sharc-sounds) (GPL-3.0-or-later) is the sound layer of this firmware: a library of amplifiers, cabinets, drives, delays, modulations, reverbs, synthesizers, keyboards and drum kits as modules, the compiler `soundc` that makes a module (`.ohx`) from a Faust or C program, measures its cycles and memory on the simulated DSP and refuses it over its limits, and a converter for the player's own amplifier models (NAM) and impulse responses. The library is 216 Faust programs in `library/`, with shared libraries of its own (`fx_reverb.lib`, `guitar.lib`...); `soundc` has Faust write C (`-lang c -single`) with standard libraries patched for the DSP, the sample rate fixed at 48 kHz and sines computed instead of read from a table.
+
+#### [open-sharc-toolchain](https://github.com/labeth/open-sharc-toolchain)
+
+[open-sharc-toolchain](https://github.com/labeth/open-sharc-toolchain) (GPL-3.0 for the tools, MIT for the code they put in a program) is an open-source compiler toolchain for the SHARC DSPs found in effects processors, mixers and synthesizers (ADSP-2146x and SHARC+ ADSP-2156x), written in Rust: C compiler, assembler, linker, boot-stream builder, simulator and verification tools. A Faust program is one more input to `sharc-build`: a new Faust backend, `faust -lang sir`, writes the toolchain's intermediate representation instead of C and passes on what Faust knows (non-overlapping buffers, ring-buffer delay lines, values that change only on events) so the SHARC backend can make faster code. It also checks the licenses of the Faust library functions a program uses.
+
+#### [open-sound-studio](https://github.com/labeth/open-sound-studio)
+
+[open-sound-studio](https://github.com/labeth/open-sound-studio) (GPL-3.0-or-later) is Sound Studio, a web page that is also a native app (Tauri), to make, collect, audition and export the modules of [open-sharc-sounds](#open-sharc-sounds), with a one-click trial on an HX Stomp by a RAM run over WebUSB that writes nothing to the unit's memory. A new sound starts from a Faust template (amp, cab, delay, drive, drums, keys...); the Faust compiler, built to WebAssembly, runs in a worker of the page with the library's files, so that the sound is compiled and heard in the browser before it is exported.
+
 ### [M0SS-101 virtual analog monosynth](https://www.kickstarter.com/projects/andrewjohnmarch/m0ss-101-a-virtual-analog-monosynth)
 
 <div><a href="https://www.kickstarter.com/projects/andrewjohnmarch/m0ss-101-a-virtual-analog-monosynth"><img width="40%" class="mx-auto d-block" src="img/moss101.png"></a> </div>
@@ -303,10 +319,6 @@ Nemesis by [Arev Imer](https://arevemreimer.com) is a multichannel DSP platform 
 <div><a href="https://monome.org/docs/norns/"><img width="50%" class="mx-auto d-block" src="img/norns.jpg" alt="The grey norns sound computer seen from the front: its screen, three keys and three encoders"></a> </div>
 
 <span class="badge badge-success">Commercial</span> [norns](https://github.com/monome/norns) by [monome](https://monome.org) (GPL-3.0) is a sound computer, built around a Raspberry Pi, that is "many sound instruments": scripts in Lua and DSP engines define its behavior, and it connects to grids, MIDI and other controllers. In its audio system, crone, the system mixer's Zita-Rev1 reverb and stereo compressor are Faust programs (`crone/dsp/ZitaReverb.dsp`, `StereoCompressor.dsp`), compiled to C++ with the Faust compiler and built into the mixer.
-
-### [open-sharc-toolchain](https://github.com/labeth/open-sharc-toolchain)
-
-[open-sharc-toolchain](https://github.com/labeth/open-sharc-toolchain) by [labeth](https://github.com/labeth) (GPL-3.0 for the tools, MIT for the code they put in a program) is an open-source compiler toolchain for the Analog Devices SHARC DSPs found in effects processors, mixers and synthesizers (ADSP-2146x and SHARC+ ADSP-2156x), written in Rust from the public manuals: C compiler, assembler, linker, boot-stream builder, simulator and verification tools. A Faust program is one more input to `sharc-build`: a new Faust backend, `faust -lang sir`, writes the toolchain's intermediate representation instead of C and passes on what Faust knows (non-overlapping buffers, ring-buffer delay lines, values that change only on events) so the SHARC backend can make faster code. It also checks the licenses of the Faust library functions a program uses.
 
 ### [PUCA DSP](https://www.crowdsupply.com/ohmic/puca-dsp)
 
@@ -2748,9 +2760,9 @@ Hypercurve is a library allowing you to combine several curve algorithms into a 
 
 [Karl Hiner](https://github.com/khiner)'s Faust editors, physical audio models of 3D objects, a converter of Ableton Live projects to Faust, and the tree-sitter grammar of Faust.
 
-#### [Ableton2DawDreamer](https://github.com/khiner/Ableton2DawDreamer)
+#### [Ableton2DawDreamer](https://github.com/khiner/ALS2DawDreamer)
 
-[Ableton2DawDreamer](https://github.com/khiner/Ableton2DawDreamer) (MIT) converts the Arrangement of an Ableton Live 12 Set (`.als`) into an editable [DawDreamer](#dawdreamer) project that renders without Live: an `arrangement.json` with the notes, device settings, levels, pans and sends, a `render.py` script and copies of the audio. Python schedules the MIDI, and Faust approximates Live's stock devices: about thirty `.dsp` programs and their libraries model the Operator and Drift synthesizers, Simpler and Drum Sampler, EQ Eight, Auto Filter, Compressor and Gate with sidechain, Delay, Chorus-Ensemble, Reverb, Saturator, Redux, Shifter and others, each run by DawDreamer's Faust processor.
+[Ableton2DawDreamer](https://github.com/khiner/ALS2DawDreamer) (MIT) converts the Arrangement of an Ableton Live 12 Set (`.als`) into an editable [DawDreamer](#dawdreamer) project that renders without Live: an `arrangement.json` with the notes, device settings, levels, pans and sends, a `render.py` script and copies of the audio. Python schedules the MIDI, and Faust approximates Live's stock devices: about thirty `.dsp` programs and their libraries model the Operator and Drift synthesizers, Simpler and Drum Sampler, EQ Eight, Auto Filter, Compressor and Gate with sidechain, Delay, Chorus-Ensemble, Reverb, Saturator, Redux, Shifter and others, each run by DawDreamer's Faust processor.
 
 #### [FaustLens](https://github.com/khiner/faustlens)
 
