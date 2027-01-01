@@ -1293,6 +1293,12 @@ Welcome to FaustSynth, a AU/VST monophonic synthesizer built with the Faust prog
 
 [faust-tx81z](https://sletz.github.io/faust-tx81z/web/) by [Stéphane Letz](https://github.com/sletz) (GPL-3.0, [source](https://github.com/sletz/faust-tx81z)) ports the TX81Z example of the Cmajor toolkit, a 4-operator FM synthesizer with 8 algorithms, 8 waveshapes and 8 voices, to Faust. The voice in `dsp/tx81z.dsp` reproduces the Cmajor envelope state machine, oscillators and algorithm matrix sample for sample, and differential tests compare it with the original patch rendered by `cmaj render` on 111 cases. The project builds a JUCE plugin with `faust2juce` and a native editor, and a WebAssembly version compiled with faust-rs that runs the original Cmajor panel on the Faust engine. It also compares the CPU cost of the Cmajor and Faust engines in C++ and with their JIT compilers.
 
+### [faust-vibebrass](https://sletz.github.io/faust-vibebrass/)
+
+<div><a href="https://sletz.github.io/faust-vibebrass/"><img width="60%" class="mx-auto d-block" src="img/faust-vibebrass.jpg" alt="The plugin: the eight chairs of a brass octet, the hall plan with its microphones, the articulations and mutes of the trumpet, a keyboard and rows of knobs"></a> </div>
+
+[faust-vibebrass](https://sletz.github.io/faust-vibebrass/) by [Stéphane Letz](https://github.com/sletz) (GPL-3.0, [source](https://github.com/sletz/faust-vibebrass)) ports [VibeBrass](https://github.com/pemaceelectro-cmd/vibebrass) by Pemace Electro to Faust, after [faust-vibeorgan](#faust-vibeorgan) and [faust-vibestrings](#faust-vibestrings): five physically modelled brass instruments (trumpet, double horn, tenor and bass trombones, tuba) with their mutes, and bands of up to eight players in four halls, with no sample played. The library `vibebrass.lib` has the lips, the mouthpipe and the tube where loud notes steepen into a brassy wave, the bells and mutes, a player and the halls; the bells and halls run under `ondemand` (compiled by faust-rs). The programs run in an iPlug2 plugin (standalone, VST3, CLAP, AU) and in a web page compiled to WebAssembly, and `make parity` subtracts their sound from the original's.
+
 ### [faust-vibeorgan](https://sletz.github.io/faust-vibeorgan/)
 
 <div><a href="https://sletz.github.io/faust-vibeorgan/"><img width="60%" class="mx-auto d-block" src="img/faust-vibeorgan.jpg" alt="The console of the plugin, with the drawstops, couplers and keys of the French Romantic organ"></a> </div>
